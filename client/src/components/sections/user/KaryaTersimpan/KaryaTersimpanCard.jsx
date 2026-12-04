@@ -19,7 +19,7 @@ function KaryaTersimpanCard({ item, onRemove }) {
 
   function handleOpen(e) {
     e.preventDefault()
-    navigate(`/karya/${categorySlug}/${item.slug || item.id}`)
+    navigate(`/karya/produk-unggulan/${categorySlug}/${item.slug || item.id}`)
   }
 
   function handleUnbookmark(e) {

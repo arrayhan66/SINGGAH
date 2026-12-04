@@ -90,9 +90,7 @@ export default function ManageProjectsSection() {
 
   return (
     <>
-      {loading && projects.length === 0 ? (
-        <AdminProjectsSkeleton />
-      ) : (
+      {loading && projects.length === 0 ? null : (
         <>
           <AdminProjectsHero
             stats={stats}

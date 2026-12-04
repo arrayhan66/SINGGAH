@@ -1,15 +1,15 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { Sprout, BookMarked, Glasses, Building2, Medal, Microscope, HandHeart, Search, ChevronDown } from "lucide-react"
+import { Sprout, BookMarked, Glasses, Building2, Medal, Microscope, HandHeart, Search, ChevronDown, Check } from "lucide-react"
 import foto1 from "../../../assets/images/hero/poliban.jpg"
 import foto2 from "../../../assets/images/hero/poliban1.jpeg"
 import foto3 from "../../../assets/images/hero/poliban2.jpeg"
 
 // angka kedua makin besar = bagian bawah foto makin terlihat
 const SLIDES = [
-  { src: foto1, position: "50% 55%", alt: "Gedung utama Politeknik Negeri Banjarmasin" },
-  { src: foto2, position: "50% 85%", alt: "Gerbang dan atap khas Politeknik Negeri Banjarmasin" },
-  { src: foto3, position: "50% 60%", alt: "Kampus Politeknik Negeri Banjarmasin" },
+  { src: foto1, width: 2560, height: 1280, position: "50% 55%", alt: "Gedung utama Politeknik Negeri Banjarmasin" },
+  { src: foto2, width: 1421, height: 710, position: "50% 85%", alt: "Gerbang dan atap khas Politeknik Negeri Banjarmasin" },
+  { src: foto3, width: 10240, height: 5120, position: "50% 60%", alt: "Kampus Poliban" },
 ]
 
 const TAHUN_OPTIONS = (() => {
@@ -21,7 +21,6 @@ const YEAR_ITEMS = [
   { value: "", label: "Semua" },
   ...TAHUN_OPTIONS.map((t) => ({ value: t, label: t })),
 ]
-
 const INTERVAL_MS = 3000
 
 const GLASS = {
@@ -100,6 +99,7 @@ export default function HeroPhoto() {
   const [progress, setProgress] = useState(0)
   const [year, setYear] = useState("")
   const [yearOpen, setYearOpen] = useState(false)
+  const [yearMounted, setYearMounted] = useState(false)
   const [activeYearIndex, setActiveYearIndex] = useState(0)
   const [isLg, setIsLg] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches
@@ -112,6 +112,7 @@ export default function HeroPhoto() {
   )
   const [inView, setInView] = useState(true)
   const [heroEntered, setHeroEntered] = useState(false)
+  const [heroReady, setHeroReady] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -120,6 +121,7 @@ export default function HeroPhoto() {
   const [barH, setBarH] = useState(72)
   const barRef = useRef(null)
   const cardRef = useRef(null)
+  const firstSlideRef = useRef(null)
   const yearRef = useRef(null)
   const dotRefs = useRef([])
   const elapsedRef = useRef(0)
@@ -163,6 +165,10 @@ export default function HeroPhoto() {
   }, [])
 
   useEffect(() => {
+    if (firstSlideRef.current?.complete) setHeroReady(true)
+  }, [])
+
+  useEffect(() => {
     if (!yearOpen) return
     const onDown = (e) => {
       if (yearRef.current && !yearRef.current.contains(e.target)) setYearOpen(false)
@@ -177,6 +183,21 @@ export default function HeroPhoto() {
       document.removeEventListener("keydown", onKey)
     }
   }, [yearOpen])
+
+  useEffect(() => {
+    if (yearOpen || reducedMotion) {
+      let cancelled = false
+      queueMicrotask(() => {
+        if (!cancelled) setYearMounted(yearOpen)
+      })
+      return () => {
+        cancelled = true
+      }
+    }
+    if (!yearMounted) return
+    const id = setTimeout(() => setYearMounted(false), 200)
+    return () => clearTimeout(id)
+  }, [yearOpen, reducedMotion, yearMounted])
 
   useLayoutEffect(() => {
     const el = barRef.current
@@ -268,7 +289,7 @@ export default function HeroPhoto() {
     if (jurusan) params.set("jurusan", jurusan)
     if (tahun) params.set("tahun", tahun)
     const qs = params.toString()
-    navigate(qs ? `/karya?${qs}` : "/karya")
+    navigate(qs ? `/karya/produk-unggulan?${qs}` : "/karya/produk-unggulan")
   }
 
   const half = barH / 2
@@ -332,19 +353,118 @@ export default function HeroPhoto() {
             -webkit-appearance: none;
             display: none;
           }
-          .hero-year-option:hover {
+          /* YRLOCK-START */
+          html .hero-year-panel {
+            display: flex !important;
+            flex-direction: row !important;
+            width: auto !important;
+            max-width: calc(100vw - 32px) !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            background: #fff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 12px !important;
+            color: #0f172a !important;
+            transform-origin: top right !important;
+          }
+          html .hero-year-panel::before {
+            content: none !important;
+            display: none !important;
+          }
+          html .hero-year-panel .hero-year-icon {
+            display: none !important;
+          }
+          html .hero-year-panel .hero-year-option {
+            cursor: pointer !important;
+            min-height: 44px !important;
+            padding: 0 16px !important;
+            display: flex !important;
+            align-items: center !important;
+            white-space: nowrap !important;
+            border-right: 1px solid #e2e8f0 !important;
+            border-radius: 0 !important;
+            font-size: 15px !important;
+            font-weight: 500 !important;
+            color: #0f172a !important;
+            background: transparent !important;
+          }
+          html .hero-year-panel .hero-year-option:last-child {
+            border-right: 0 !important;
+          }
+          html .hero-year-panel .hero-year-option:not([aria-selected="true"]):hover {
+            cursor: pointer !important;
             background-color: #f1f5f9 !important;
           }
-          /* HEROIN-START */
-          html .hero-enter { opacity: 0; translate: 0 10px; }
-          html .hero-enter.is-in { animation: hero-in-up 0.6s ease-out both; animation-delay: var(--hero-delay, 0ms); }
-          html .hero-enter-fade { opacity: 0; translate: 0 10px; }
-          html .hero-enter-fade.is-in { animation: hero-enter-rise 0.6s ease-out both; animation-delay: var(--hero-delay, 0ms); }
-          @keyframes hero-in-up { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
-          @keyframes hero-enter-rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
-          @media (prefers-reduced-motion: reduce) {
-            html .hero-enter, html .hero-enter-fade { opacity: 1 !important; translate: none !important; animation: none !important; }
+          html .hero-year-panel .hero-year-option[aria-selected="true"] {
+            cursor: pointer !important;
+            background: #0f172a !important;
+            color: #fff !important;
+            font-weight: 500 !important;
           }
+          html .hero-year-panel .hero-year-option:focus-visible {
+            cursor: pointer !important;
+            outline: 2px solid var(--color-accent-primary) !important;
+            outline-offset: -2px !important;
+          }
+          html:not(.light) .hero-year-panel {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+          }
+          html:not(.light) .hero-year-panel .hero-year-option {
+            cursor: pointer !important;
+            color: #e2e8f0 !important;
+          }
+          html:not(.light) .hero-year-panel .hero-year-option:not([aria-selected="true"]):hover {
+            cursor: pointer !important;
+            background-color: #1e293b !important;
+          }
+          @media (max-width: 520px) {
+            html .hero-year-panel {
+              flex-wrap: wrap !important;
+              max-width: calc(100vw - 32px) !important;
+            }
+          }
+          html .hero-year-panel[data-state="open"] {
+            animation: hero-year-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+            will-change: opacity, translate, scale !important;
+          }
+          html .hero-year-panel[data-state="closing"] {
+            animation: hero-year-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards !important;
+            will-change: opacity, translate, scale !important;
+            pointer-events: none !important;
+          }
+          @keyframes hero-year-in {
+            from { opacity: 0; translate: 0 -8px; scale: 0.97; }
+            to { opacity: 1; translate: 0 0; scale: 1; }
+          }
+          @keyframes hero-year-out {
+            from { opacity: 1; translate: 0 0; scale: 1; }
+            to { opacity: 0; translate: 0 -6px; scale: 0.98; }
+          }
+          @keyframes hero-year-item-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+          }
+          html .hero-year-panel[data-state="open"] .hero-year-option {
+            animation: hero-year-item-in 200ms ease-out both !important;
+          }
+          html .hero-year-panel[data-state="open"] .hero-year-option:nth-child(1) { animation-delay: 20ms !important; }
+          html .hero-year-panel[data-state="open"] .hero-year-option:nth-child(2) { animation-delay: 40ms !important; }
+          html .hero-year-panel[data-state="open"] .hero-year-option:nth-child(3) { animation-delay: 60ms !important; }
+          html .hero-year-panel[data-state="open"] .hero-year-option:nth-child(4) { animation-delay: 80ms !important; }
+          html .hero-year-panel[data-state="open"] .hero-year-option:nth-child(5) { animation-delay: 100ms !important; }
+          html .hero-year-panel[data-state="open"] .hero-year-option:nth-child(6) { animation-delay: 120ms !important; }
+          html .hero-year-panel[data-state="open"] .hero-year-option:nth-child(7) { animation-delay: 140ms !important; }
+          @media (prefers-reduced-motion: reduce) {
+            html .hero-year-panel, html .hero-year-panel .hero-year-option { animation: none !important; transition: none !important; will-change: auto !important; }
+          }
+          /* YRLOCK-END */
+          /* HEROIN-START */
+          html .hero-enter, html .hero-enter-fade { opacity: 0; translate: 0 24px; }
+          html .hero-enter.is-in, html .hero-enter-fade.is-in { animation: hero-fade-up 0.6s ease-out both; animation-delay: var(--hero-delay, 0ms); }
+          @keyframes hero-fade-up { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+          @media (prefers-reduced-motion: reduce) { html .hero-enter, html .hero-enter-fade { opacity: 1 !important; translate: none !important; animation: none !important; } }
           /* HEROIN-END */
         `}
       </style>
@@ -359,17 +479,21 @@ export default function HeroPhoto() {
         >
           <div
             className="absolute inset-0 overflow-hidden rounded-[20px] md:rounded-[28px]"
-            style={{ background: "#0f172a" }}
+            style={{ background: "#f2f6fb" }}
           >
             {SLIDES.map((s, i) => (
               <img
                 key={s.src}
                 src={s.src}
+                width={s.width}
+                height={s.height}
                 alt={s.alt}
                 draggable={false}
                 loading="eager"
                 decoding="async"
                 {...(i === 0 ? { fetchPriority: "high" } : {})}
+                ref={i === 0 ? firstSlideRef : undefined}
+                onLoad={i === 0 ? () => setHeroReady(true) : undefined}
                 aria-hidden={i === current ? undefined : true}
                 className="absolute inset-0 h-full w-full object-cover"
                 style={{
@@ -384,6 +508,8 @@ export default function HeroPhoto() {
               style={{
                 background:
                   "linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.88) 100%), linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.25) 100%)",
+                opacity: heroReady ? 1 : 0,
+                transition: reducedMotion ? "none" : "opacity 300ms ease-out",
               }}
             />
           </div>
@@ -483,17 +609,17 @@ export default function HeroPhoto() {
                 }}
               >
                 <li>
-                  <TagLink to="/karya?kategori=produk-unggulan" icon={Building2}>
+                  <TagLink to="/karya/produk-unggulan" icon={Building2}>
                     Gedung Virtual
                   </TagLink>
                 </li>
                 <li>
-                  <TagLink to="/karya?kategori=inovasi" icon={Sprout}>
+                  <TagLink to="/karya/produk-unggulan" icon={Sprout}>
                     Inovasi
                   </TagLink>
                 </li>
                 <li>
-                  <TagLink to="/karya?kategori=publikasi-ilmiah" icon={BookMarked}>
+                  <TagLink to="/karya/publikasi-ilmiah" icon={BookMarked}>
                     Publikasi Ilmiah
                   </TagLink>
                 </li>
@@ -579,7 +705,7 @@ export default function HeroPhoto() {
             role="search"
             aria-label="Cari karya mahasiswa"
             onSubmit={onSubmit}
-            className={`hero-enter-fade hero-search-form absolute bottom-0 left-1/2 z-[3] flex flex-col md:flex-row md:items-center${heroEntered ? " is-in" : ""}`}
+            className="hero-search-form absolute bottom-0 left-1/2 z-[3] flex flex-col md:flex-row md:items-center"
             style={{
               height: isMd ? 72 : "auto",
               width: isMd ? "min(100% - 32px, 880px)" : "min(100% - 24px, 520px)",
@@ -589,7 +715,6 @@ export default function HeroPhoto() {
               boxShadow: "0 12px 32px -8px rgba(15,23,42,0.18)",
               padding: isMd ? "8px 8px 8px 28px" : 8,
               transform: "translate(-50%, 50%)",
-              "--hero-delay": "0ms",
             }}
           >
             <div className="hp-seg flex h-[60px] flex-1 flex-col justify-center px-4 md:h-full md:px-3">
@@ -661,42 +786,64 @@ export default function HeroPhoto() {
                   <span style={HERO_LABEL}>Tahun</span>
                   <span className="flex items-center gap-1" style={{ fontSize: 16, fontWeight: 500, color: "#334155" }}>
                     {year || "Semua"}
-                    <ChevronDown size={14} aria-hidden="true" style={{ color: "#94a3b8" }} />
+                    <ChevronDown
+                      size={14}
+                      aria-hidden="true"
+                      style={{
+                        color: "#94a3b8",
+                        transform: yearOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        transition: reducedMotion ? "none" : "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      }}
+                    />
                   </span>
                 </button>
-                {yearOpen && (
+                {(yearOpen || yearMounted) && (
                   <ul
                     id={`${uid}-tahun-list`}
                     role="listbox"
                     aria-label="Pilih tahun"
-                    className="absolute right-0 z-20 min-w-[160px] p-1.5"
+                    data-state={yearOpen ? "open" : "closing"}
+                    className="hero-year-panel absolute right-0 z-20"
                     style={{
-                      bottom: "calc(100% + 10px)",
-                      background: "#fff",
-                      border: "none",
-                      borderRadius: 16,
+                      top: "calc(100% + 8px)",
+                      bottom: "auto",
                       boxShadow: "0 12px 32px -8px rgba(15,23,42,0.18)",
+                    }}
+                    onAnimationEnd={(e) => {
+                      if (
+                        e.target === e.currentTarget &&
+                        !yearOpen &&
+                        e.animationName === "hero-year-out"
+                      ) {
+                        setYearMounted(false)
+                      }
                     }}
                   >
                     {YEAR_ITEMS.map((item, i) => {
                       const selected = item.value === year
+                      const isAll = item.value === ""
                       return (
                         <li
                           key={item.value || "all"}
                           id={`${uid}-tahun-opt-${i}`}
                           role="option"
                           aria-selected={selected}
-                          className="hero-year-option flex h-10 cursor-pointer items-center px-3"
-                          style={{
-                            borderRadius: 10,
-                            fontSize: 15,
-                            fontWeight: selected ? 600 : 400,
-                            color: selected ? "var(--color-accent-primary)" : "#334155",
-                            background: i === activeYearIndex && !selected ? "#f1f5f9" : "transparent",
-                          }}
+                          tabIndex={0}
+                          className={`hero-year-option ${isAll ? "hero-year-all" : "hero-year-year"}${selected ? " is-selected" : ""}${!selected && i === activeYearIndex && yearOpen ? " is-active" : ""}`}
                           onClick={() => selectYear(item.value)}
+                          onKeyDown={(ev) => {
+                            if (ev.key === "Enter" || ev.key === " ") {
+                              ev.preventDefault()
+                              selectYear(item.value)
+                            }
+                          }}
                         >
-                          {item.label}
+                          <span>{item.label}</span>
+                          {isAll ? (
+                            <span className="hero-year-icon" aria-hidden="true">
+                              {selected ? <Check size={16} strokeWidth={2} /> : null}
+                            </span>
+                          ) : null}
                         </li>
                       )
                     })}

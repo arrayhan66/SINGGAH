@@ -272,13 +272,7 @@ function EditKaryaSection({ redirectPath = "/my-karya" }) {
   }
 
   if (loading) {
-    return (
-      <section className="relative min-h-screen overflow-hidden bg-brand-dark px-4 py-10 sm:py-12 md:px-8 lg:px-12 2xl:px-16 3xl:px-20 4xl:px-24">
-        <GlowBackground />
-        <DustBackground />
-        <EditKaryaFormSkeleton />
-      </section>
-    )
+    return null
   }
 
   if (fetchError) {

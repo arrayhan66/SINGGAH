@@ -1,8 +1,114 @@
+/* NOENTER2-START */
 import { useCallback, useEffect, useRef, useState } from "react";
+/* NOENTER2-END */
 import { DOSEN } from "./dosenData";
 import "./DosenCarousel.css";
+// SLIDEUP-START
+import { useSlideUp } from "../../hooks/useSlideUp";
+// SLIDEUP-END
+/* DSREVEAL-START */
+/* NOFLASH-START */
+/* NOENTER2-START */
+/* NOENTER2-END */
+/* NOFLASH-END */
 
+function jadwalIdle(fn) {
+  if (typeof window === "undefined") return () => {};
+  let selesai = false;
+  let idleId = 0;
+  let timerId = 0;
+  const jalankan = () => {
+    if (selesai) return;
+    selesai = true;
+    if (idleId && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+    clearTimeout(timerId);
+    fn();
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    idleId = window.requestIdleCallback(jalankan, { timeout: 200 });
+  }
+  timerId = setTimeout(jalankan, 250);
+  return () => {
+    selesai = true;
+    if (idleId && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+    clearTimeout(timerId);
+  };
+}
+
+/* NOENTER2-START */
+function FotoDosen({ dosen, indeks }) {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="dc-placeholder"
+        style={{ backgroundColor: dosen.warna }}
+      />
+      <img
+        className="dc-img"
+        src={dosen.foto}
+        alt=""
+        draggable={false}
+        loading="eager"
+        fetchPriority={indeks < 2 ? "high" : "low"}
+        decoding="async"
+        width={dosen.fotoW}
+        height={dosen.fotoH}
+      />
+    </>
+  );
+}
+/* NOENTER2-END */
 export default function DosenCarousel() {
+  /* NOENTER2-START */
+  /* NOENTER2-END */
+  // SLIDEUP-START
+  const slideUpRef = useSlideUp();
+  // SLIDEUP-END
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+    const links = DOSEN.slice(0, 2).filter((d) => d.foto).map((d) => {
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "image";
+      link.href = d.foto;
+      link.fetchPriority = "high";
+      document.head.appendChild(link);
+      return link;
+    });
+    return () => links.forEach((link) => link.remove());
+  }, []);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    let dibatalkan = false;
+    const images = [];
+    const daftar = DOSEN.map((d, i) => ({ d, i })).filter(({ d }) => d.foto);
+    let batalBerikut = () => {};
+    const pasang = (mulai) => {
+      if (dibatalkan) return;
+      for (const { d } of daftar.slice(mulai, mulai + 3)) {
+        const img = new Image();
+        img.decoding = "async";
+        img.fetchPriority = "high";
+        img.src = d.foto;
+        images.push(img);
+        try {
+          if (typeof img.decode === "function") img.decode().catch(() => {});
+        } catch (error) {
+          void error;
+        }
+      }
+      const berikut = mulai + 2;
+      if (berikut < daftar.length) batalBerikut = jadwalIdle(() => pasang(berikut));
+    };
+    const batalPertama = jadwalIdle(() => pasang(0));
+    return () => {
+      dibatalkan = true;
+      batalPertama();
+      batalBerikut();
+      images.length = 0;
+    };
+  }, []);
   const trackRef = useRef(null);
   const [edges, setEdges] = useState({ prev: true, next: false });
   const inisial = (nama) => {
@@ -84,10 +190,14 @@ export default function DosenCarousel() {
     if (e.key === "ArrowRight") { e.preventDefault(); geser(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); geser(-1); }
   };
+  /* NOENTER2-START */
   return (
     <section className="dc" aria-labelledby="dc-title">
+      {/* SLIDEUP */}
+      <div ref={slideUpRef}>
       <div className="px-3 min-[350px]:px-5 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
         <div className="dc-wrap">
+        {/* NOENTER2-START */}
         <header className="dc-header">
           <div className="dc-heading">
             <span className="dc-tag">Dosen &amp; Peneliti</span>
@@ -99,10 +209,16 @@ export default function DosenCarousel() {
             <button type="button" aria-label="Berikutnya" onClick={() => geser(1)} disabled={edges.next}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></button>
           </div>
         </header>
+        {/* NOENTER2-END */}
         <ul className="dc-track" ref={trackRef} onScroll={updateEdges} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onPointerLeave={endDrag} onClickCapture={onClickCapture} onKeyDown={onKeyDown} tabIndex={0} aria-label="Daftar dosen">
-          {DOSEN.map((d) => (
-            <li key={d.id} className="dc-card">
-              {d.foto ? <img className="dc-img" src={d.foto} alt="" loading="lazy" draggable={false} /> : <span className="dc-initials" aria-hidden="true">{inisial(d.nama)}</span>}
+          {DOSEN.map((d, i) => (
+            <li
+              key={d.id}
+              className="dc-card"
+              style={d.foto ? { "--dc-placeholder": d.warna } : undefined}
+            >
+              {/* NOENTER2-START */}
+              {d.foto ? <FotoDosen dosen={d} indeks={i} /> : <span className="dc-initials" aria-hidden="true">{inisial(d.nama)}</span>}
               <p className="dc-group">{d.kelompok}</p>
               <div className="dc-body">
                 <p className="dc-num">{d.angka}</p>
@@ -118,8 +234,12 @@ export default function DosenCarousel() {
                   </a>
                 </div>
               </div>
+              {/* NOENTER2-END */}
             </li>
           ))}
-        </ul></div></div></section>
+        </ul></div></div></div>
+    </section>
     );
+  /* NOENTER2-END */
 }
+/* DSREVEAL-END */

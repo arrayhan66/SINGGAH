@@ -1,6 +1,12 @@
 import "./three/polyfills/forceWebgl2";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { preload } from "react-dom";
+import heroFirst from "./assets/images/hero/poliban.jpg";
+import navLogo from "./assets/icons/logo.webp";
+import karyaMahasiswa from "./assets/images/hero/karyaMahasiswa.webp";
+import turVirtual from "./assets/images/hero/tur-virtual.webp";
+import { KATEGORI_PRELOAD_IMAGES, prefetchKategoriData } from "./utils/kategoriCache";
 import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import "./styles/global-light.css";
@@ -8,6 +14,15 @@ import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { NotificationProvider } from "./context/NotificationContext";
+
+preload(heroFirst, { as: "image", fetchPriority: "high" });
+preload(navLogo, { as: "image", fetchPriority: "high" });
+preload(karyaMahasiswa, { as: "image" });
+preload(turVirtual, { as: "image" });
+KATEGORI_PRELOAD_IMAGES.forEach((src, i) => {
+  preload(src, { as: "image", fetchPriority: i < 2 ? "high" : "auto" });
+});
+prefetchKategoriData();
 
 const MESSAGE_PORT_NOISE = /message port closed/i;
 

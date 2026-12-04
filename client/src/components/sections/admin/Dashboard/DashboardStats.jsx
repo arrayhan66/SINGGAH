@@ -100,18 +100,7 @@ function DashboardStats() {
               className="dashboard-stat-card relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-5 text-left backdrop-blur-xl md:p-6"
             >
               <div className={`absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b ${ACCENT_GRADIENT} rounded-l-2xl`} />
-              {loading ? (
-                <div className="flex items-center justify-between gap-2 pl-4 min-w-0">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-11 w-11 shrink-0 animate-pulse rounded-xl bg-white/10" />
-                    <div className="h-8 w-16 animate-pulse rounded-lg bg-white/10" />
-                  </div>
-                  <div className="flex flex-col items-end gap-1.5 shrink-0">
-                    <div className="h-7 w-[72px] animate-pulse rounded bg-white/10" />
-                    <div className="h-3 w-24 animate-pulse rounded bg-white/10" />
-                  </div>
-                </div>
-              ) : (
+              {loading ? null : (
               <div className="flex items-start justify-between gap-2 pl-4 min-w-0">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="stat-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 shadow-lg shadow-cyan-500/20">

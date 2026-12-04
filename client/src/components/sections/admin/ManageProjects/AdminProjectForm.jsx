@@ -380,14 +380,7 @@ function AdminProjectForm() {
           )}
         </div>
 
-        {dataLoading && !existing ? (
-          <div className="flex items-center justify-center py-20">
-            <div className="flex flex-col items-center gap-3">
-              <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
-              <p className="text-sm text-slate-400">Memuat karya...</p>
-            </div>
-          </div>
-        ) : existing ? (
+        {dataLoading && !existing ? null : existing ? (
           <EditKaryaSection redirectPath={fromPath} />
         ) : (
           <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/60 px-6 py-14 text-center backdrop-blur-xl">

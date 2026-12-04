@@ -45,6 +45,7 @@ export default defineConfig({
           if (p.includes('framer-motion')) return 'motion'
           if (p.includes('lucide')) return 'icons'
           if (p.includes('tiptap') || p.includes('@tiptap')) return 'editor'
+          if (p.includes('/gsap/')) return
           if (p.includes('/react/') || p.includes('/react-dom/') || p.includes('/scheduler/')) return 'react'
           if (p.includes('zustand')) return 'state'
           return 'vendor'

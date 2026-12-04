@@ -248,7 +248,7 @@ function AdminBeritaForm() {
         )}
 
         {isEditMode && loading && !saving ? (
-          <AdminNewsFormSkeleton />
+          null
         ) : (
           <>
         <button

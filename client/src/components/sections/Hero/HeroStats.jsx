@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+/* HSFIX-START */
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+/* HSFIX-END */
 import {
   Layers,
   LayoutGrid,
@@ -9,30 +11,105 @@ import api from "../../../services/api";
 
 const COUNT_DURATION = 1000;
 
-function useInView() {
-  const ref = useRef(null);
+/* HSFIX-START */
+function useInView(el, dataKey, reduced) {
   const [inView, setInView] = useState(false);
+  const [menunggu, setMenunggu] = useState(false);
+  const [paksa, setPaksa] = useState(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setInView(true);
-            io.disconnect();
-          }
+  useLayoutEffect(() => {
+    if (!el || inView) return undefined;
+
+    const terlihat = () => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.9 && r.bottom > 0;
+    };
+    let selesai = false;
+    let pernahTerlihat = terlihat();
+    let pengaman = 0;
+    let io = null;
+
+    const bersih = () => {
+      window.clearTimeout(pengaman);
+      window.removeEventListener("load", cek);
+      window.removeEventListener("pageshow", cek);
+      window.removeEventListener("resize", cek);
+      window.removeEventListener("scroll", cek, true);
+      if (io) io.disconnect();
+    };
+    const nyalakan = (langsung = false) => {
+      if (selesai) return;
+      selesai = true;
+      if (langsung || reduced) {
+        queueMicrotask(() => {
+          setPaksa(true);
+          setInView(true);
         });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+      } else {
+        queueMicrotask(() => {
+          setMenunggu(false);
+          setInView(true);
+        });
+      }
+      bersih();
+    };
+    const jadwalkanPengaman = () => {
+      if (pengaman || selesai) return;
+      pengaman = window.setTimeout(() => nyalakan(true), 2500);
+    };
+    const cek = () => {
+      if (selesai) return;
+      if (terlihat()) {
+        pernahTerlihat = true;
+        jadwalkanPengaman();
+        nyalakan();
+      }
+    };
 
-  return [ref, inView];
+    if (pernahTerlihat) {
+      jadwalkanPengaman();
+      queueMicrotask(() => {
+        if (!selesai) setInView(true);
+      });
+      return () => {
+        selesai = true;
+        bersih();
+      };
+    }
+    if (reduced) {
+      nyalakan(true);
+      return () => {
+        selesai = true;
+        bersih();
+      };
+    }
+    queueMicrotask(() => {
+      if (!selesai) setMenunggu(true);
+    });
+    if (typeof IntersectionObserver === "undefined") {
+      nyalakan(true);
+      return () => {
+        selesai = true;
+        bersih();
+      };
+    }
+    io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) cek();
+    }, { threshold: 0.15, rootMargin: "0px 0px -10% 0px" });
+    io.observe(el);
+    window.addEventListener("load", cek);
+    window.addEventListener("pageshow", cek);
+    window.addEventListener("resize", cek);
+    window.addEventListener("scroll", cek, true);
+    return () => {
+      selesai = true;
+      bersih();
+    };
+  }, [el, dataKey, reduced, inView]);
+
+  return [inView, menunggu && !paksa, paksa];
 }
+/* HSFIX-END */
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(
@@ -51,23 +128,27 @@ function useReducedMotion() {
   return reduced;
 }
 
+/* HSFIX-START */
 function formatCount(value) {
-  const num = Number(String(value ?? "").replace(/\D/g, ""));
+  const teks = String(value ?? "");
+  if (!/\d/.test(teks)) return null;
+  const num = Number(teks.replace(/\D/g, ""));
   return Number.isFinite(num) ? num : null;
 }
 
-function Counter({ value, className = "", active = false }) {
+function Counter({ value, className = "", active = false, langsung = false }) {
   const reduced = useReducedMotion();
   const target = useMemo(() => formatCount(value), [value]);
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (target === null || !active) return undefined;
-    let raf;
-    if (reduced) {
-      raf = requestAnimationFrame(() => setDisplay(target));
+    if (target === null) return undefined;
+    if (langsung || reduced) {
+      const raf = requestAnimationFrame(() => setDisplay(target));
       return () => cancelAnimationFrame(raf);
     }
+    if (!active) return undefined;
+    let raf;
     const start = performance.now();
     const tick = (now) => {
       const p = Math.min(1, (now - start) / COUNT_DURATION);
@@ -77,7 +158,8 @@ function Counter({ value, className = "", active = false }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, reduced, active]);
+  }, [target, reduced, active, langsung]);
+/* HSFIX-END */
 
   if (target === null) {
     return <span className={`${className}`}>{value}</span>;
@@ -110,6 +192,8 @@ const KANAN = [
 ];
 
 function HeroStats() {
+/* HSFIX-START */
+  const reduced = useReducedMotion();
   const [stats, setStats] = useState({
     projectsCount: "–",
     categoriesCount: "–",
@@ -185,16 +269,24 @@ function HeroStats() {
     },
   ];
 
-  const [gridRef, inView] = useInView();
+  const dataKey = `${stats.projectsCount}|${stats.categoriesCount}|${stats.visitorsCount}|${stats.usersCount}`;
+  const [gridEl, setGridEl] = useState(null);
+  const setGridRef = useCallback((node) => setGridEl(node), []);
+  const [inView, menunggu, paksa] = useInView(gridEl, dataKey, reduced);
+  const kelasMasuk = `stats-masuk${menunggu ? " hs-tunggu" : ""}${paksa ? " hs-paksa" : ""}${inView ? " is-in" : ""}`;
+/* HSFIX-END */
 
   return (
-    <div ref={gridRef} className="stats-jaring relative w-full">
+    <div ref={setGridRef} className="stats-jaring relative w-full">
                       <style>{`
+/* HSFIX-START */
 .stats-jaring{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .stats-baris{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;max-width:520px}
 .stats-sambung,.stats-kipas{display:none}
-.stats-masuk{display:block;opacity:0;transform:translate3d(0,14px,0);transition:opacity 600ms cubic-bezier(0.22,1,0.36,1),transform 800ms cubic-bezier(0.22,1,0.36,1);transition-delay:var(--d,0ms)}
-.stats-masuk.is-in{opacity:1;transform:translate3d(0,0,0)}
+html .stats-masuk,html.light .stats-masuk,html:not(.light) .stats-masuk{display:block!important;opacity:1!important;transform:translate3d(0,0,0)!important;transition:opacity 600ms cubic-bezier(0.22,1,0.36,1),transform 800ms cubic-bezier(0.22,1,0.36,1)!important;transition-delay:var(--d,0ms)!important}
+html .stats-masuk.hs-tunggu,html.light .stats-masuk.hs-tunggu,html:not(.light) .stats-masuk.hs-tunggu{opacity:0!important;transform:translate3d(0,14px,0)!important}
+html .stats-masuk.hs-tunggu.is-in,html.light .stats-masuk.hs-tunggu.is-in,html:not(.light) .stats-masuk.hs-tunggu.is-in{opacity:1!important;transform:translate3d(0,0,0)!important}
+html .stats-masuk.hs-paksa,html.light .stats-masuk.hs-paksa,html:not(.light) .stats-masuk.hs-paksa{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}
 .stats-chip{position:relative;z-index:1;box-sizing:border-box;display:flex;align-items:center;gap:0;height:52px;padding:0 18px;border-radius:0;white-space:nowrap}
 .stats-terang{background:var(--color-accent-primary);border:1px solid var(--color-accent-primary);color:#0f172a;border-radius:0;box-shadow:none;transition:background-color 200ms ease,border-color 200ms ease}
 .stats-terang:hover,.stats-terang:focus-visible{background-color:#1d4ed8;border-color:#1d4ed8}
@@ -221,10 +313,12 @@ function HeroStats() {
 .stats-kipas-kanan{left:calc(100% + 10px)}
 }
 @media (prefers-reduced-motion: reduce){
-.stats-masuk,.stats-terang{transition:none}
-.stats-masuk{opacity:1;transform:none;transition-delay:0ms}
+html .stats-masuk,html .stats-masuk.hs-tunggu,html .stats-masuk.hs-tunggu.is-in,html.light .stats-masuk,html.light .stats-masuk.hs-tunggu,html.light .stats-masuk.hs-tunggu.is-in,html:not(.light) .stats-masuk,html:not(.light) .stats-masuk.hs-tunggu,html:not(.light) .stats-masuk.hs-tunggu.is-in{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}
+.stats-terang{transition:none}
 }
+/* HSFIX-END */
 `}</style>
+      {/* HSFIX-START */}
       {items.map((c, i) => {
         const Icon = c.icon;
         return (
@@ -254,13 +348,13 @@ function HeroStats() {
                 />
               ))}
             </svg>
-            <div className={`stats-masuk ${inView ? "is-in" : ""}`} style={{ "--d": `${i * 120 + 0 * 60}ms` }}>
+            <div className={kelasMasuk} style={{ "--d": `${i * 120 + 0 * 60}ms` }}>
               <div className="stats-chip stats-redup">
                 {c.kiri}
               </div>
             </div>
             <span className="stats-sambung" aria-hidden="true" />
-            <div className={`stats-masuk ${inView ? "is-in" : ""}`} style={{ "--d": `${i * 120 + 1 * 60}ms` }}>
+            <div className={kelasMasuk} style={{ "--d": `${i * 120 + 1 * 60}ms` }}>
               <div className={`stats-chip stats-terang${c.varian === "gelap" ? " stats-gelap" : ""}`}>
                 <Icon
                   className="stats-icon"
@@ -272,6 +366,7 @@ function HeroStats() {
                 <Counter
                   value={c.value}
                   active={inView}
+                  langsung={paksa}
                   className="stats-angka tabular-nums"
                 />
                 <span className="stats-label font-sans">
@@ -280,7 +375,7 @@ function HeroStats() {
               </div>
             </div>
             <span className="stats-sambung" aria-hidden="true" />
-            <div className={`stats-masuk ${inView ? "is-in" : ""}`} style={{ "--d": `${i * 120 + 2 * 60}ms` }}>
+            <div className={kelasMasuk} style={{ "--d": `${i * 120 + 2 * 60}ms` }}>
               <div className="stats-chip stats-redup">
                 {c.kanan}
               </div>
@@ -307,6 +402,7 @@ function HeroStats() {
           </div>
         );
       })}
+      {/* HSFIX-END */}
     </div>
   );
 }

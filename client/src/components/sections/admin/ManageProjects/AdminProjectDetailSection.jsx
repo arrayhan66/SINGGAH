@@ -104,16 +104,7 @@ function AdminProjectDetailSection() {
   }
 
   if (loading) {
-    return (
-      <section className="karya-projectdetail-page relative min-h-screen overflow-hidden bg-brand-dark pb-10 sm:pb-12 md:pb-16">
-        <DustBackground />
-        <GlowBackground />
-        <div className="pt-6 sm:pt-8">
-          <ProjectDetailSkeleton />
-          <CommentsSkeleton />
-        </div>
-      </section>
-    )
+    return null
   }
 
   if (!project) {

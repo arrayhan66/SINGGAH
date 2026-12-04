@@ -115,6 +115,31 @@
 
 html {
   scroll-behavior: smooth;
+  --navbar-h: 68px;
+}
+
+@media (min-width: 350px) {
+  html {
+    --navbar-h: 76px;
+  }
+}
+
+@media (min-width: 640px) {
+  html {
+    --navbar-h: 80px;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    --navbar-h: 92px;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    --navbar-h: 104px;
+  }
 }
 
 html.no-scroll,
@@ -1800,3 +1825,52 @@ html.light .hero-karya-showcase .badge-accent {
 @utility animate-karta-pulse-slow {
   animation: karta-pulse 9s ease-in-out infinite;
 }
+
+/* SLIDEUP-START */
+html .slideup, html.light .slideup, html:not(.light) .slideup {
+  opacity: 0 !important;
+  translate: 0 32px !important;
+  transition: opacity 500ms ease-out, translate 700ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity, translate !important;
+}
+html .slideup.is-in, html.light .slideup.is-in, html:not(.light) .slideup.is-in {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+}
+html .slideup.is-settled, html.light .slideup.is-settled, html:not(.light) .slideup.is-settled {
+  translate: none !important;
+  will-change: auto !important;
+}
+html .slideup .sf-col, html.light .slideup .sf-col, html:not(.light) .slideup .sf-col {
+  opacity: 0 !important;
+  translate: 0 32px !important;
+  transition: opacity 500ms ease-out, translate 700ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: var(--sl-d, 0ms) !important;
+  will-change: opacity, translate !important;
+}
+html .slideup.is-in .sf-col, html.light .slideup.is-in .sf-col, html:not(.light) .slideup.is-in .sf-col {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+}
+html .slideup.is-in .sf-col.is-settled, html.light .slideup.is-in .sf-col.is-settled, html:not(.light) .slideup.is-in .sf-col.is-settled {
+  translate: none !important;
+  will-change: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html .slideup, html.light .slideup, html:not(.light) .slideup,
+  html .slideup.is-in, html.light .slideup.is-in, html:not(.light) .slideup.is-in,
+  html .slideup.is-settled, html.light .slideup.is-settled, html:not(.light) .slideup.is-settled {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  html .slideup .sf-col, html.light .slideup .sf-col, html:not(.light) .slideup .sf-col,
+  html .slideup.is-in .sf-col, html.light .slideup.is-in .sf-col, html:not(.light) .slideup.is-in .sf-col {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+/* SLIDEUP-END */

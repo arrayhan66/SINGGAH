@@ -12,7 +12,7 @@ export default function DashboardSection() {
   const { loading: beritaLoading } = useBerita()
 
   if (projectsLoading || beritaLoading) {
-    return <AdminDashboardSkeleton />
+    return null
   }
 
   return (

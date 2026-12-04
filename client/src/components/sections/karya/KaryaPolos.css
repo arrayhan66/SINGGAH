@@ -1,0 +1,35 @@
+/* KARYAPOLOS-START */
+body[data-karya-polos] {
+  background-image: none !important;
+}
+
+html.light body[data-karya-polos] {
+  background-color: #ffffff !important;
+}
+
+html:not(.light) body[data-karya-polos] {
+  background-color: #041d38 !important;
+}
+
+body[data-karya-polos] .karya-page #karya.bg-brand-dark {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+html:not(.light) body[data-karya-polos] .karya-page #karya.bg-brand-dark {
+  background-color: #041d38 !important;
+  background-image: none !important;
+}
+
+body[data-karya-polos] .karya-page #karya::before,
+body[data-karya-polos] .karya-page #karya::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+body[data-karya-polos] #karya > div.pointer-events-none.absolute {
+  display: none !important;
+}
+/* KARYAPOLOS-END */

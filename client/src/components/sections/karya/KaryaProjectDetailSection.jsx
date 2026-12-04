@@ -80,7 +80,7 @@ function KaryaProjectDetailSection() {
       <section className="relative overflow-hidden bg-brand-dark py-32 text-center">
         <p className="text-slate-300">Karya tidak ditemukan.</p>
         <button
-          onClick={() => navigate("/karya")}
+          onClick={() => navigate("/karya/produk-unggulan")}
           className="mt-6 cursor-pointer rounded-xl border border-slate-200 bg-white px-5 py-3 text-slate-700 transition hover:bg-slate-50"
         >
           Kembali ke Karya

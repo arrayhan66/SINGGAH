@@ -85,7 +85,7 @@ function KaryaProjectSection() {
             Kategori tidak ditemukan.
           </p>
           <button
-            onClick={() => navigate("/karya")}
+            onClick={() => navigate("/karya/produk-unggulan")}
             className="mt-5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50 sm:mt-6 sm:px-5 sm:py-3 sm:text-sm md:text-base lg:mt-8 lg:px-6 lg:py-3.5 3xl:px-8 3xl:py-4 3xl:text-lg 4xl:text-xl"
           >
             Kembali ke Daftar Kategori
@@ -107,7 +107,7 @@ function KaryaProjectSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8 lg:px-10 xl:px-12 relative xl:max-w-[1280px] 3xl:max-w-[1600px] 3xl:px-14 4xl:max-w-[2000px] 4xl:px-16">
         <div className="mb-2 flex sm:-mb-2 lg:-mb-4 3xl:-mb-6 4xl:-mb-8">
           <Link
-            to="/karya"
+            to="/karya/produk-unggulan"
             aria-label="Kembali"
             className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-[7px] pl-[15px] pr-[17px] text-xs text-slate-300 backdrop-blur-sm transition-colors duration-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-300 cursor-pointer"
           >

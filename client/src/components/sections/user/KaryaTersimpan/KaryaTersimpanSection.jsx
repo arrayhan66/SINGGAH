@@ -81,9 +81,7 @@ function KaryaTersimpanSection() {
       <DustBackground />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8 relative 2xl:max-w-[1440px] 2xl:px-12 3xl:max-w-[1800px] 3xl:px-16 4xl:max-w-[2200px] 4xl:px-20">
-        {loading ? (
-          <SavedKaryaPageSkeleton />
-        ) : (
+        {loading ? null : (
           <>
             {/* Title */}
             <div className="text-center">

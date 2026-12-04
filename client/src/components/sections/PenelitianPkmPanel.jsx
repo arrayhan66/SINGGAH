@@ -1,4 +1,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+// SLIDEUP-START
+import { useSlideUp } from "../../hooks/useSlideUp";
+// SLIDEUP-END
 import { Link } from "react-router-dom";
 import { ArrowRight, Plus } from "lucide-react";
 import photoPenelitian from "../../assets/images/penelitian-pkm/penelitian.jpg";
@@ -6,6 +9,7 @@ import photoDiseminasi from "../../assets/images/penelitian-pkm/desiminasi.jpeg"
 import photoPkm from "../../assets/images/penelitian-pkm/pkm.jpeg";
 import photoBuletin from "../../assets/images/penelitian-pkm/bulletin.jpg";
 
+// PNORDER-START
 const PANELS = [
   {
     no: "01",
@@ -21,15 +25,15 @@ const PANELS = [
   },
   {
     no: "02",
-    title: "Diseminasi",
-    summary: "Manfaat yang nyata",
+    title: "Buletin",
+    summary: "Arsip yang terbuka",
     description:
-      "Hasil riset dibawa ke forum dan kegiatan terbuka supaya langsung bisa dipakai",
-    button: "Lihat Diseminasi",
-    photo: photoDiseminasi,
-    fokus: "center 40%",
-    tags: ["Berbagi", "Forum", "Manfaat", "Jangkauan"],
-    link: "/pkm/diseminasi",
+      "Rangkuman riset prodi yang terbit rutin dan cocok dibaca sebelum menelusuri penelitian lengkap",
+    button: "Lihat Buletin",
+    photo: photoBuletin,
+    fokus: "center 30%",
+    tags: ["Terbit", "Rutin", "Ringkas", "Arsip"],
+    link: "/penelitian/buletin",
   },
   {
     no: "03",
@@ -45,17 +49,18 @@ const PANELS = [
   },
   {
     no: "04",
-    title: "Buletin",
-    summary: "Arsip yang terbuka",
+    title: "Diseminasi",
+    summary: "Manfaat yang nyata",
     description:
-      "Rangkuman riset prodi yang terbit rutin dan cocok dibaca sebelum menelusuri penelitian lengkap",
-    button: "Lihat Buletin",
-    photo: photoBuletin,
-    fokus: "center 30%",
-    tags: ["Terbit", "Rutin", "Ringkas", "Arsip"],
-    link: "/penelitian/buletin",
+      "Hasil riset dibawa ke forum dan kegiatan terbuka supaya langsung bisa dipakai",
+    button: "Lihat Diseminasi",
+    photo: photoDiseminasi,
+    fokus: "center 40%",
+    tags: ["Berbagi", "Forum", "Manfaat", "Jangkauan"],
+    link: "/pkm/diseminasi",
   },
 ];
+// PNORDER-END
 
 const Panel = memo(function Panel({
   panel,
@@ -129,6 +134,9 @@ const Panel = memo(function Panel({
 });
 
 export default function PenelitianPkmPanel() {
+  // SLIDEUP-START
+  const slideUpRef = useSlideUp();
+  // SLIDEUP-END
   const [active, setActive] = useState(0);
   const refs = useRef([]);
 
@@ -193,7 +201,12 @@ export default function PenelitianPkmPanel() {
 
   return (
     <section className="pp-section">
+      {/* SLIDEUP */}
+      {/* PNFADE */}
+      <div ref={slideUpRef}>
+      {/* PNORDER */}
       <style>{`
+        /* PNUP-START */
         .pp-section { padding-top: 0; padding-bottom: 96px; }
         @media (max-width: 767px) { .pp-section { padding-top: 0; padding-bottom: 64px; } }
         .pp-header { max-width: 640px; }
@@ -227,9 +240,9 @@ export default function PenelitianPkmPanel() {
         .pp-tags { position: absolute; top: 20px; right: 20px; z-index: 6; display: flex; flex-wrap: wrap; flex-direction: row-reverse; justify-content: flex-end; gap: 6px; max-width: calc(100% - 120px); margin: 0; padding: 0; list-style: none; pointer-events: none; }
         .pp-panel[data-pos="before"] .pp-tags, .pp-panel[data-pos="after"] .pp-tags { pointer-events: none; }
         .pp-panel[data-pos="active"] .pp-tag { pointer-events: auto; }
-        .pp-tag-wrap { opacity: 0; transform: translate3d(14px, 0, 0); pointer-events: none; transition: opacity 250ms ease; }
-        .pp-panel[data-pos="before"] .pp-tag-wrap, .pp-panel[data-pos="after"] .pp-tag-wrap { opacity: 0; transform: translate3d(14px, 0, 0); pointer-events: none; transition: opacity 250ms ease; }
-        .pp-panel[data-pos="active"] .pp-tag-wrap { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; transition: opacity 250ms ease 200ms; }
+        .pp-tag-wrap { opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; transition: opacity 250ms ease; }
+        .pp-panel[data-pos="before"] .pp-tag-wrap, .pp-panel[data-pos="after"] .pp-tag-wrap { opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; transition: opacity 250ms ease; }
+        .pp-panel[data-pos="active"] .pp-tag-wrap { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; transition: opacity 250ms ease 200ms, transform 250ms ease 200ms; }
         .pp-tag { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 4px; background: rgba(15,23,42,0.18); border: 1px solid rgba(255,255,255,0.55); color: #ffffff; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,0.35); font-family: inherit; }
         .pp-panel[data-pos="active"] .pp-tag:hover { background-color: #ffffff; color: #0f172a; border-color: #ffffff; text-shadow: none; transform: translate3d(0, -2px, 0); transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1), color 350ms cubic-bezier(0.22, 1, 0.36, 1), border-color 350ms cubic-bezier(0.22, 1, 0.36, 1), transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
         .pp-section-tag { display: inline-block; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; font-size: 13px; font-weight: 500; color: #334155; padding: 4px 12px; margin-bottom: 12px; }
@@ -245,13 +258,13 @@ export default function PenelitianPkmPanel() {
         .pp-panel:hover .pp-plusicon { color: #0f172a; transform: rotate(90deg); }
         .pp-text { position: absolute; left: 28px; bottom: 28px; width: min(440px, calc(100cqw - 312px - 56px)); z-index: 9; pointer-events: none; }
         .pp-active-title { font-family: var(--font-headline); font-size: clamp(32px, 3.2vw, 44px); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; color: #ffffff; margin: 0; opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; transition: opacity 250ms ease; }
-        .pp-panel[data-pos="active"] .pp-active-title { opacity: 1; transform: translate3d(0, 0, 0); text-shadow: 0 1px 6px rgba(0,0,0,0.6); transition: opacity 250ms ease 200ms; }
+        .pp-panel[data-pos="active"] .pp-active-title { opacity: 1; transform: translate3d(0, 0, 0); text-shadow: 0 1px 6px rgba(0,0,0,0.6); transition: opacity 250ms ease 200ms, transform 250ms ease 200ms; }
         .pp-active-summary { font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: #fff; opacity: 0; transform: translate3d(0, 14px, 0); margin-top: 12px; pointer-events: none; transition: opacity 250ms ease; }
-        .pp-panel[data-pos="active"] .pp-active-summary { opacity: 0.88; transform: translate3d(0, 0, 0); text-shadow: 0 1px 6px rgba(0,0,0,0.6); transition: opacity 250ms ease 200ms; }
+        .pp-panel[data-pos="active"] .pp-active-summary { opacity: 0.88; transform: translate3d(0, 0, 0); text-shadow: 0 1px 6px rgba(0,0,0,0.6); transition: opacity 250ms ease 200ms, transform 250ms ease 200ms; }
         .pp-active-desc { font-size: 15px; font-weight: 500; line-height: 1.55; letter-spacing: 0; color: #fff; opacity: 0; transform: translate3d(0, 14px, 0); margin-top: 12px; max-width: 440px; pointer-events: none; transition: opacity 250ms ease; }
-        .pp-panel[data-pos="active"] .pp-active-desc { opacity: 0.92; transform: translate3d(0, 0, 0); text-shadow: 0 1px 6px rgba(0,0,0,0.6); transition: opacity 250ms ease 200ms; }
+        .pp-panel[data-pos="active"] .pp-active-desc { opacity: 0.92; transform: translate3d(0, 0, 0); text-shadow: 0 1px 6px rgba(0,0,0,0.6); transition: opacity 250ms ease 200ms, transform 250ms ease 200ms; }
         .pp-cta-wrap { display: inline-block; opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; transition: opacity 250ms ease; }
-        .pp-panel[data-pos="active"] .pp-cta-wrap { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; transition: opacity 250ms ease 200ms; }
+        .pp-panel[data-pos="active"] .pp-cta-wrap { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; transition: opacity 250ms ease 200ms, transform 250ms ease 200ms; }
         .pp-cta { display: inline-flex; align-items: center; gap: 0; height: 44px; padding: 0 8px 0 20px; border-radius: 999px; background: #ffffff; color: #0f172a; font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 22px; border: 1px solid #ffffff; pointer-events: auto; position: relative; z-index: 8; box-shadow: 0 4px 14px -6px rgba(15,23,42,0.35); transition: background-color 400ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
         .pp-cta:hover, .pp-cta:focus-visible { background-color: #0f172a; color: #ffffff; border-color: #ffffff; transform: translate3d(0, -2px, 0); box-shadow: 0 16px 30px -12px rgba(15,23,42,0.65); }
         .pp-cta:active { transform: translate3d(0, 0, 0); transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1); }
@@ -285,6 +298,101 @@ export default function PenelitianPkmPanel() {
           .pp-panel, .pp-img, .pp-scrim, .pp-cover, .pp-bottomshade, .pp-num, .pp-vtitle, .pp-plus, .pp-plusicon, .pp-text *, .pp-tag, .pp-tag-wrap, .pp-cta-wrap, .pp-cta, .pp-cta-ikon, .pp-cta-ikon svg { transition: none !important; transform: none !important; }
           .pp-plus-fill { transition: none !important; }
         }
+        /* PNUP-END */
+        /* PNFADE-START */
+        html .pp-section > div.slideup.slideup,
+        html.light .pp-section > div.slideup.slideup,
+        html:not(.light) .pp-section > div.slideup.slideup,
+        html .pp-section > div.slideup.slideup.is-in,
+        html.light .pp-section > div.slideup.slideup.is-in,
+        html:not(.light) .pp-section > div.slideup.slideup.is-in {
+          opacity: 1 !important;
+          translate: 0 0 !important;
+        }
+        html .pp-section > div.slideup.slideup.is-settled,
+        html.light .pp-section > div.slideup.slideup.is-settled,
+        html:not(.light) .pp-section > div.slideup.slideup.is-settled {
+          translate: none !important;
+          will-change: auto !important;
+        }
+        html .pp-section > div.slideup.slideup,
+        html.light .pp-section > div.slideup.slideup,
+        html:not(.light) .pp-section > div.slideup.slideup {
+          opacity: 0 !important;
+          translate: 0 24px !important;
+          transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), translate 600ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+          will-change: opacity, translate !important;
+        }
+        html .pp-section .pp-panel[data-pos="active"] .pp-active-title,
+        html.light .pp-section .pp-panel[data-pos="active"] .pp-active-title,
+        html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-active-title,
+        html .pp-section .pp-panel[data-pos="active"] .pp-active-summary,
+        html.light .pp-section .pp-panel[data-pos="active"] .pp-active-summary,
+        html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-active-summary,
+        html .pp-section .pp-panel[data-pos="active"] .pp-active-desc,
+        html.light .pp-section .pp-panel[data-pos="active"] .pp-active-desc,
+        html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-active-desc,
+        html .pp-section .pp-panel[data-pos="active"] .pp-cta-wrap,
+        html.light .pp-section .pp-panel[data-pos="active"] .pp-cta-wrap,
+        html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-cta-wrap,
+        html .pp-section .pp-panel[data-pos="active"] .pp-tag-wrap,
+        html.light .pp-section .pp-panel[data-pos="active"] .pp-tag-wrap,
+        html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-tag-wrap {
+          transform: none !important;
+          transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) 200ms, transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 200ms !important;
+        }
+        html .pp-section .pp-panel:not([data-pos="active"]) .pp-active-title,
+        html.light .pp-section .pp-panel:not([data-pos="active"]) .pp-active-title,
+        html:not(.light) .pp-section .pp-panel:not([data-pos="active"]) .pp-active-title,
+        html .pp-section .pp-panel:not([data-pos="active"]) .pp-active-summary,
+        html.light .pp-section .pp-panel:not([data-pos="active"]) .pp-active-summary,
+        html:not(.light) .pp-section .pp-panel:not([data-pos="active"]) .pp-active-summary,
+        html .pp-section .pp-panel:not([data-pos="active"]) .pp-active-desc,
+        html.light .pp-section .pp-panel:not([data-pos="active"]) .pp-active-desc,
+        html:not(.light) .pp-section .pp-panel:not([data-pos="active"]) .pp-active-desc,
+        html .pp-section .pp-panel:not([data-pos="active"]) .pp-cta-wrap,
+        html.light .pp-section .pp-panel:not([data-pos="active"]) .pp-cta-wrap,
+        html:not(.light) .pp-section .pp-panel:not([data-pos="active"]) .pp-cta-wrap,
+        html .pp-section .pp-panel:not([data-pos="active"]) .pp-tag-wrap,
+        html.light .pp-section .pp-panel:not([data-pos="active"]) .pp-tag-wrap,
+        html:not(.light) .pp-section .pp-panel:not([data-pos="active"]) .pp-tag-wrap {
+          transition: opacity 80ms linear !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html .pp-section > div.slideup.slideup,
+          html.light .pp-section > div.slideup.slideup,
+          html:not(.light) .pp-section > div.slideup.slideup,
+          html .pp-section > div.slideup.slideup.is-in,
+          html.light .pp-section > div.slideup.slideup.is-in,
+          html:not(.light) .pp-section > div.slideup.slideup.is-in,
+          html .pp-section > div.slideup.slideup.is-settled,
+          html.light .pp-section > div.slideup.slideup.is-settled,
+          html:not(.light) .pp-section > div.slideup.slideup.is-settled {
+            opacity: 1 !important;
+            translate: none !important;
+            transition: none !important;
+            will-change: auto !important;
+          }
+          html .pp-section .pp-panel[data-pos="active"] .pp-active-title,
+          html.light .pp-section .pp-panel[data-pos="active"] .pp-active-title,
+          html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-active-title,
+          html .pp-section .pp-panel[data-pos="active"] .pp-active-summary,
+          html.light .pp-section .pp-panel[data-pos="active"] .pp-active-summary,
+          html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-active-summary,
+          html .pp-section .pp-panel[data-pos="active"] .pp-active-desc,
+          html.light .pp-section .pp-panel[data-pos="active"] .pp-active-desc,
+          html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-active-desc,
+          html .pp-section .pp-panel[data-pos="active"] .pp-cta-wrap,
+          html.light .pp-section .pp-panel[data-pos="active"] .pp-cta-wrap,
+          html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-cta-wrap,
+          html .pp-section .pp-panel[data-pos="active"] .pp-tag-wrap,
+          html.light .pp-section .pp-panel[data-pos="active"] .pp-tag-wrap,
+          html:not(.light) .pp-section .pp-panel[data-pos="active"] .pp-tag-wrap {
+            transform: none !important;
+            transition: none !important;
+          }
+        }
+        /* PNFADE-END */
       `}</style>
       <div className="px-3 min-[350px]:px-5 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
         <div className="mx-auto w-full max-w-[1700px]">
@@ -318,6 +426,7 @@ export default function PenelitianPkmPanel() {
             })}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

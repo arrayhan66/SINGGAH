@@ -30,8 +30,8 @@ export default function CategoryCard({ cat, onEdit, onDelete, onToggleActive, to
       <div className="flex items-start justify-between gap-2 sm:gap-3">
         <div className="flex min-w-0 items-center gap-3 min-[300px]:gap-4">
           <div className="admin-category-icon relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-inner transition-transform duration-300 group-hover:scale-105 min-[300px]:h-12 min-[300px]:w-12 min-[300px]:rounded-xl sm:h-14 sm:w-14 3xl:h-16 3xl:w-16 4xl:h-20 4xl:w-20">
-            {iconLoading && <Skeleton className="absolute inset-0 rounded-none" />}
-            {createElement(IconComponent, { size: 24, key: cardKey, className: `relative ${iconLoading ? "opacity-0" : ""}` })}
+            {null}
+            {createElement(IconComponent, { size: 24, key: cardKey, className: "relative" })}
           </div>
           <div className="min-w-0">
             <h3 className="truncate text-sm font-bold text-white min-[300px]:text-base 3xl:text-lg 4xl:text-xl">

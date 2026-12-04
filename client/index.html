@@ -5,63 +5,21 @@
 
     <meta name="darkreader-lock" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#041d38" />
+    <meta name="theme-color" content="#f2f6fb" />
 
     <link rel="icon" type="image/webp" href="/src/assets/icons/logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Singgah - Sistem Informasi Galeri Gagasan dan Hasil Karya</title>
     <script src="/theme-init.js"></script>
+    <!-- latar awal sebelum CSS termuat -->
     <style>
-      @keyframes singgah-spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      #singgah-splash {
-        position: fixed;
-        inset: 0;
-        z-index: 50;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1.25rem;
-        background: #0b1220;
-      }
-      .splash-title {
-        font-size: 1.875rem;
-        font-weight: 800;
-        letter-spacing: 0.025em;
-        color: #7dd3fc;
-      }
-      .splash-spinner {
-        width: 2rem;
-        height: 2rem;
-        border-radius: 9999px;
-        border: 2px solid transparent;
-        border-top-color: #22d3ee;
-        border-right-color: rgba(34, 211, 238, 0.5);
-        animation: singgah-spin 1.2s linear infinite;
-      }
-      html.light #singgah-splash {
-        background: #f3f5f8;
-      }
-      html.light .splash-title {
-        color: #1b2a4a;
-      }
-      html.light .splash-spinner {
-        border-top-color: #0284c7;
-        border-right-color: rgba(2, 132, 199, 0.5);
-      }
+      html { background: #041d38; }
+      html.light { background: #f2f6fb; }
     </style>
   </head>
   <body>
     <div id="root">
-      <div id="singgah-splash">
-        <div class="splash-title">Singgah</div>
-        <div class="splash-spinner"></div>
-      </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

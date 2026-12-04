@@ -4,6 +4,9 @@ import { ArrowUpRight, Loader2, MousePointer2 } from "lucide-react";
 import api from "../../services/api";
 import { cloudinarySrc, isBrokenImage } from "../../utils/imageUrl";
 import "./PlanetaryOrbitGallery.css";
+// SLIDEUP-START
+import { useSlideUp } from "../../hooks/useSlideUp";
+// SLIDEUP-END
 
 const CARD_W = { DESKTOP: 300, MOBILE: 190 };
 const CARD_H = {
@@ -75,7 +78,7 @@ function projectHref(project) {
       ? project.category
       : project?.category?.slug);
   const key = project?.slug || project?.id;
-  return category && key ? `/karya/${category}/${key}` : "/karya";
+  return category && key ? `/karya/produk-unggulan/${category}/${key}` : "/karya/produk-unggulan";
 }
 
 function normalizeProject(project) {
@@ -183,6 +186,9 @@ export default function PlanetaryOrbitGallery() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  // SLIDEUP-START
+  const slideUpRef = useSlideUp();
+  // SLIDEUP-END
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined"
       ? window.matchMedia("(min-width: 768px)").matches
@@ -705,7 +711,7 @@ export default function PlanetaryOrbitGallery() {
       </div>
 
       <div
-        ref={wrapRef}
+        ref={(node) => { wrapRef.current = node; slideUpRef.current = node; }}
         role="region"
         aria-roledescription="galeri 3D"
         aria-label="Galeri karya 3D"

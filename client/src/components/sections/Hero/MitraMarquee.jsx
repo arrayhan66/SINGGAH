@@ -37,6 +37,25 @@ const CSS = `
 .mitra-sel:hover{background-color:#f8fafc !important}
 .mitra-sel:hover .mitra-logo{filter:none !important;opacity:1 !important}
 }
+
+/* MITRABTN-START */
+html .mitra-sel, html.light .mitra-sel, html:not(.light) .mitra-sel {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: block !important;
+  padding: 0 !important;
+  font: inherit !important;
+  color: inherit !important;
+  text-align: inherit !important;
+  border: 0 !important;
+  border-right: 1px solid #e2e8f0 !important;
+  cursor: pointer !important;
+}
+html .mitra-sel:focus-visible, html.light .mitra-sel:focus-visible, html:not(.light) .mitra-sel:focus-visible {
+  outline: 2px solid var(--color-accent-primary) !important;
+  outline-offset: -2px !important;
+}
+/* MITRABTN-END */
 `
 
 function Strip() {
@@ -136,16 +155,32 @@ function Strip() {
         <div ref={trackRef} className="mitra-track">
           <div ref={setRef} className="mitra-set">
             {SATU_SET.map((m) => (
-              <div key={m.kunci} className="mitra-sel">
+              <button
+                key={m.kunci}
+                type="button"
+                className="mitra-sel"
+                aria-label={m.nama}
+                onClick={() => {}}
+              >
+                {/* TODO: tujuan klik mitra */}
                 <img className="mitra-logo" src={m.src} alt={m.nama} draggable="false" />
-              </div>
+              </button>
             ))}
           </div>
           <div className="mitra-set" aria-hidden="true">
             {SATU_SET.map((m) => (
-              <div key={m.kunci} className="mitra-sel">
+              <button
+                key={m.kunci}
+                type="button"
+                className="mitra-sel"
+                aria-label={m.nama}
+                aria-hidden="true"
+                tabIndex={-1}
+                onClick={() => {}}
+              >
+                {/* TODO: tujuan klik mitra */}
                 <img className="mitra-logo" src={m.src} alt="" draggable="false" />
-              </div>
+              </button>
             ))}
           </div>
         </div>

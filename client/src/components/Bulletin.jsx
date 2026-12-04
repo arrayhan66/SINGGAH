@@ -3,6 +3,9 @@ import "./sections/DosenCarousel.css";
 
 import BulletinBook from "./BulletinBook";
 import { Link } from "react-router-dom";
+// SLIDEUP-START
+import { useSlideUp } from "../hooks/useSlideUp";
+// SLIDEUP-END
 import blImage from "../assets/images/bulletin/bulletin-image.jpg";
 import blImage2 from "../assets/images/bulletin/bulletin2.jpg";
 import blStageBg from "../assets/images/coverbuku/flipbook-backround.jpeg";
@@ -23,8 +26,13 @@ const BL_IMAGE_2 = blImage2;
 const BL_LINK = "/penelitian/buletin";
 
 export default function Bulletin() {
+  // SLIDEUP-START
+  const slideUpRef = useSlideUp();
+  // SLIDEUP-END
   return (
     <section id="bulletin" className="bl" aria-labelledby="bulletin-title">
+      {/* SLIDEUP */}
+      <div ref={slideUpRef}>
       <div className="px-3 min-[350px]:px-5 md:px-8 lg:px-10 xl:px-12 2xl:px-16">
         <div className="bl-wrap">
           <div className="bl-showcase">
@@ -126,6 +134,7 @@ export default function Bulletin() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

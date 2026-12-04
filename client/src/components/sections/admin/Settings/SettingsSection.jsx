@@ -25,7 +25,7 @@ export default function SettingsSection() {
   } = useSettings()
 
   if (loading) {
-    return <AdminSettingsSkeleton />
+    return null
   }
 
   return (

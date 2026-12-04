@@ -25,18 +25,12 @@ import {
   Calculator,
   Briefcase,
   Star,
-  Lightbulb,
   BookOpen,
   FlaskConical,
-  HandHeart,
   Image as ImageIcon,
-  Microscope,
-  Newspaper,
-  Megaphone,
 } from "lucide-react";
 import logo from "../../assets/icons/logo.webp";
 import { applyNavbarFont } from "../../utils/navbarFont";
-import SmartImage from "../ui/SmartImage";
 
 const LOGO_BRAND = {
   fontFamily: "var(--font-body)",
@@ -77,16 +71,16 @@ import imgDosen from "../../assets/images/navbarSupports/daftar-dosen.webp";
 import imgPenelitian from "../../assets/images/navbarSupports/penilitian&gif.gif";
 import imgPublikasi from "../../assets/images/navbarSupports/publikasi.webp";
 import imgKaryaUnggulan from "../../assets/images/navbarSupports/karyaunggulan.webp";
-import imgInovasi from "../../assets/images/navbarSupports/inovasi.webp";
 
 // DUMMY: pemilik akan mengganti judul; gambar sudah diisi lewat import Vite.
+// ROUTEKARYA-START
 const KARYA_MENU = [
   {
     key: "unggulan",
     icon: Star,
-    title: "Produk Unggulan",
+    title: "Produk Unggulan & Inovasi",
     desc: "Karya yang sudah siap ditampilkan",
-    href: "/karya?kategori=produk-unggulan",
+    href: "/karya/produk-unggulan",
     preview: {
       label: "Produk Unggulan",
       title: "Absensi arisan RT lewat WhatsApp",
@@ -96,25 +90,11 @@ const KARYA_MENU = [
     },
   },
   {
-    key: "inovasi",
-    icon: Lightbulb,
-    title: "Inovasi",
-    desc: "Gagasan Baru yang dikembangkan",
-    href: "/karya?kategori=inovasi",
-    preview: {
-      label: "Inovasi",
-      title: "Sensor kualitas air kolam tambak",
-      tag: "Teknik Informatika",
-      src: imgInovasi,
-      alt: "",
-    },
-  },
-  {
     key: "publikasi",
     icon: BookOpen,
     title: "Publikasi Ilmiah",
     desc: "Tulisan yang sudah diterbitkan",
-    href: "/karya?kategori=publikasi-ilmiah",
+    href: "/karya/publikasi-ilmiah",
     preview: {
       label: "Publikasi Ilmiah",
       title: "Pemetaan genangan di bantaran Martapura",
@@ -123,6 +103,7 @@ const KARYA_MENU = [
       alt: "",
     },
   },
+// ROUTEKARYA-END
 ];
 
 const NAMA_MENU_PENELITIAN = "Penelitian & PkM";
@@ -135,13 +116,11 @@ const MENU_PENELITIAN = [
         label: "Kegiatan Penelitian",
         desc: "Penelitian yang sedang berjalan",
         to: "/penelitian/kegiatan",
-        ikon: Microscope,
       },
       {
         label: "Buletin",
         desc: "Terbitan berkala hasil riset prodi",
         to: "/penelitian/buletin",
-        ikon: Newspaper,
       },
     ],
   },
@@ -152,19 +131,18 @@ const MENU_PENELITIAN = [
         label: "Kegiatan PkM",
         desc: "Kegiatan prodi di tengah masyarakat",
         to: "/pkm/kegiatan",
-        ikon: HandHeart,
       },
       {
         label: "Diseminasi",
         desc: "Penyebaran hasil riset ke masyarakat",
         to: "/pkm/diseminasi",
-        ikon: Megaphone,
       },
     ],
   },
 ];
 
 const SNAV_CSS = `
+html{--snav-font:"Google Sans Flex","Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .snav-link,.snav-menu,.snav-mobile,.snav-ink,.snav-auth{--snav-c:#475569;--snav-h:#0f172a;--snav-a:var(--color-accent-primary);--snav-bg:#fff;--snav-bd:rgba(148,163,184,.35);--snav-hov:var(--color-accent-soft);--snav-sh:rgba(15,23,42,.22);--snav-mono:ui-monospace,"JetBrains Mono","IBM Plex Mono",Consolas,Menlo,monospace}
 .snav-link.snav-link{position:relative;z-index:1;display:inline-flex;align-items:center;padding:clamp(4px,0.8vw,8px) clamp(2px,0.4vw,4px);font-family:var(--snav-font,var(--snav-mono));font-size:clamp(11px,1.2vw,15px);line-height:1.5;font-weight:500;color:#334155;text-decoration:none;cursor:pointer;border:0;background:transparent;transition:color 150ms ease;white-space:nowrap}
 @media (min-width:2560px){.snav-link.snav-link{font-size:clamp(15px,1.5vw,22px);padding:clamp(8px,1vw,14px) clamp(4px,0.6vw,8px)}}
@@ -176,19 +154,16 @@ const SNAV_CSS = `
 .snav-ink::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:0;z-index:1;background:linear-gradient(90deg,transparent 0%,var(--snav-a) 22%,var(--snav-a) 78%,transparent 100%)}
 html.light .snav-ink::before{background:color-mix(in srgb,var(--snav-a) 35%,transparent)}
 .snav-chev{margin-left:5px;transition:transform .28s cubic-bezier(.22,1,.36,1)}
-.snav-dd.is-open .snav-chev{transform:rotate(180deg)}
-.snav-dd>.snav-link .snav-chev{color:#94a3b8;margin-left:4px}
-.snav-dd.is-open>.snav-link .snav-chev{color:var(--snav-a)}
 .snav-dd{position:static}
 .snav-dd>.snav-link::after{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:44px}
 .snav-dd:not(.is-open)>.snav-link::after{pointer-events:none !important}
-.snav-menu{position:absolute;top:calc(100% + 14px);left:var(--panel-left,0px);width:min(840px,100%);font-family:var(--snav-font,var(--snav-mono));display:grid;grid-template-columns:220px minmax(0,1fr) 260px;column-gap:32px;padding:28px 28px 28px 32px;border-radius:16px;background:var(--snav-bg);border:1px solid var(--snav-bd);box-shadow:0 2px 6px -2px var(--snav-sh);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity 70ms linear,transform 70ms linear,visibility 0s linear 70ms;z-index:60}
+.snav-menu{position:absolute;top:calc(100% + 14px);left:var(--panel-left,0px);width:min(840px,100%);font-family:var(--snav-font,var(--snav-mono));display:grid;grid-template-columns:220px minmax(0,1fr) 260px;column-gap:32px;padding:28px 28px 28px 32px;border-radius:var(--snav-radius,8px);background:var(--snav-bg);border:1px solid var(--snav-bd);box-shadow:0 2px 6px -2px var(--snav-sh);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity 70ms linear,transform 70ms linear,visibility 0s linear 70ms;z-index:60}
 .snav-dd.is-open .snav-menu{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity 160ms cubic-bezier(.22,1,.36,1) 40ms,transform 160ms cubic-bezier(.22,1,.36,1) 40ms,visibility 0s}
 nav:has(.snav-dd.is-open) .snav-dd:not(.is-open) .snav-menu{transition:none !important}
 .snav-dd:not(.is-open)>.snav-menu,.snav-dd:not(.is-open)>.snav-menu *{pointer-events:none !important}
 .snav-dd.is-open>.snav-menu{pointer-events:auto !important}
 .snav-menu.snav-menu--noimg{grid-template-columns:220px minmax(0,1fr)}
-.snav-menu.snav-menu--mega{display:block;left:var(--panel-left,0px);right:auto;margin-left:0;margin-right:0;width:max-content;max-width:calc(100% - 64px);padding:36px 40px 38px;border-radius:20px;box-shadow:0 20px 40px -28px var(--snav-sh)}
+.snav-menu.snav-menu--mega{display:block;left:var(--panel-left,0px);right:auto;margin-left:0;margin-right:0;width:max-content;max-width:calc(100% - 64px);padding:36px 40px 38px;border-radius:var(--snav-radius,8px);box-shadow:0 20px 40px -28px var(--snav-sh)}
 .snav-menu--mega,.snav-menu--mega *{font-family:var(--font-body)}
 .snav-mega-scroll{max-height:calc(100dvh - var(--navbar-h) - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .snav-mega-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:40px;align-items:stretch}
@@ -273,8 +248,8 @@ nav:has(.snav-dd.is-open) .snav-dd:not(.is-open) .snav-menu{transition:none !imp
 @media (min-width:1200px){.snav-login.snav-login,.snav-cta.snav-cta{height:40px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.snav-link.snav-link,.snav-login,.snav-cta,.snav-ink,.snav-chev,.snav-menu,.snav-mm-img img,.snav-burger span,.snav-mobile,.snav-acc,.snav-mega-tile,.snav-mega-link,.snav-mega-cimg{transition:none!important;animation:none!important}}
 @media (prefers-reduced-motion:reduce){.snav-mega-tile,.snav-mega-link,.snav-mega-cimg{transform:none!important}}
-.snav-menu.snav-about-panel{width:700px;max-width:calc(100vw - 24px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:stretch;padding:20px;border-radius:14px;background:#ffffff;border:1px solid #cbd5e1;box-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06)}
-.snav-menu.snav-duo-panel{width:880px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;padding:0;border-radius:16px;background:var(--snav-bg);border:1px solid var(--snav-bd);box-shadow:0 12px 32px rgba(15,23,42,.10)}
+.snav-menu.snav-about-panel{width:700px;max-width:calc(100vw - 24px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:stretch;padding:20px;border-radius:var(--snav-radius,8px);background:#ffffff;border:1px solid #cbd5e1;box-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06)}
+.snav-menu.snav-duo-panel{width:880px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;padding:0;border-radius:var(--snav-radius,8px);background:var(--snav-bg);border:1px solid var(--snav-bd);box-shadow:0 12px 32px rgba(15,23,42,.10)}
 .snav-menu.snav-about-panel::before{background:#ffffff}
 .snav-about-media{min-height:240px;overflow:hidden;border-radius:0;border:1px solid #e2e8f0}
 .snav-about-media img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;transform:scale(1);transform-origin:center;will-change:transform;transition:transform 500ms cubic-bezier(.22,1,.36,1)}
@@ -291,7 +266,7 @@ nav:has(.snav-dd.is-open) .snav-dd:not(.is-open) .snav-menu{transition:none !imp
 .snav-about-desc{display:block;font-size:13px;font-weight:400;line-height:1.45;color:#64748b;white-space:normal}
 .snav-about-arrow{position:absolute;right:0;top:50%;margin-top:-8px;width:16px;height:16px;color:#0f172a;pointer-events:none;opacity:0;transform:translateX(-8px);will-change:transform;transition:opacity 220ms ease,transform 300ms cubic-bezier(.16,1,.3,1)}
 .snav-about-row:hover .snav-about-arrow,.snav-about-row:focus-visible .snav-about-arrow{opacity:1;transform:translateX(0)}
-.snav-duo-shell{display:flex;flex-direction:column;overflow:hidden;border-radius:16px}
+.snav-duo-shell{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--snav-radius,8px)}
 .snav-duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .snav-duo-cell{display:flex;flex-direction:column;padding:20px 24px 24px 24px;overflow:hidden;background:var(--snav-bg);text-decoration:none}
 .snav-duo-cell+.snav-duo-cell{border-left:1px solid var(--snav-bd)}
@@ -319,7 +294,7 @@ nav:has(.snav-dd.is-open) .snav-dd:not(.is-open) .snav-menu{transition:none !imp
 .snav-duo-btn-arrow{flex:none;margin-left:-14px;opacity:0;transform:translateX(-6px);transition:opacity 140ms ease,transform 160ms cubic-bezier(.22,1,.36,1),margin-left 160ms cubic-bezier(.22,1,.36,1)!important}
 .snav-duo-bar-btn:hover .snav-duo-btn-arrow,.snav-duo-bar-btn:focus-visible .snav-duo-btn-arrow{margin-left:6px;opacity:1;transform:translateX(0)}
 @media (prefers-reduced-motion:reduce){.snav-about-title,.snav-about-arrow,.snav-duo-cell,.snav-duo-title,.snav-duo-bar-btn,.snav-duo-media img,.snav-duo-btn-arrow,.snav-duo-arrow-icon{transition:none!important}.snav-about-arrow{transform:none!important}}
-.snav-menu.snav-preview-panel{width:700px;max-width:calc(100vw - 24px);display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:stretch;padding:16px;border-radius:14px;background:#fff;border:1px solid #cbd5e1;box-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06)}
+.snav-menu.snav-preview-panel{width:700px;max-width:calc(100vw - 24px);display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:stretch;padding:16px;border-radius:var(--snav-radius,8px);background:#fff;border:1px solid #cbd5e1;box-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06)}
 .snav-menu.snav-preview-panel::before{background:#fff;border-left-color:#cbd5e1;border-top-color:#cbd5e1}
 .snav-kl-list{position:relative;display:flex;flex-direction:column;gap:0;min-width:0;height:100%;align-self:stretch;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#ffffff}
 .snav-pv-item{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex:1 1 0;min-height:60px;box-sizing:border-box;padding:0 18px;text-decoration:none;outline:none;border:0;border-bottom:1px solid #cbd5e1;border-radius:0;background:transparent;transition:background-color 150ms ease-out,border-color 150ms ease-out}
@@ -328,14 +303,12 @@ nav:has(.snav-dd.is-open) .snav-dd:not(.is-open) .snav-menu{transition:none !imp
 .snav-pv-item:focus-visible{outline:none!important;box-shadow:none!important}
 .snav-kl-in{display:flex;align-items:center;gap:12px;min-width:0;flex:1;transform:translateX(0);will-change:transform;transition:transform 200ms cubic-bezier(.22,1,.36,1)}
 .snav-pv-item.is-active .snav-kl-in,.snav-pv-item:hover .snav-kl-in{transform:translateX(10px)}
-.snav-karya-arrow{position:absolute;right:16px;top:50%;margin-top:-8px;color:#0f172a;opacity:0;transform:translateX(-8px);transition:opacity 220ms ease,transform 300ms cubic-bezier(.16,1,.3,1);will-change:transform;pointer-events:none}
-.snav-pv-item.is-active .snav-karya-arrow,.snav-pv-item:hover .snav-karya-arrow,.snav-pv-item:focus-visible .snav-karya-arrow{opacity:1;transform:translateX(0)}
 .snav-pv-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;padding-right:40px}
 .snav-pv-title{font-size:16px;font-weight:500;line-height:1.3;color:#0f172a!important}
 .snav-pv-desc{font-size:13.5px;font-weight:400;line-height:1.4;color:#64748b!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .snav-pv-card{position:relative;display:flex;flex-direction:column;padding:0;border-radius:0;background:#ffffff;text-decoration:none;outline:none;border:0;overflow:hidden}
 .snav-pv-card:focus-visible{outline:none!important;box-shadow:0 0 0 2px var(--color-accent-primary)!important}
-.snav-pv-media{position:relative;flex:1 1 auto;min-height:120px;display:grid;overflow:hidden;border:0!important;border-radius:0;background:#e2e8f0}
+.snav-pv-media{position:relative;flex:0 0 180px;height:180px;min-height:0;display:grid;overflow:hidden;border:0!important;border-radius:0;background:#e2e8f0}
 .snav-pv-photo{grid-area:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border:0!important;will-change:opacity;opacity:0;z-index:1;pointer-events:none;transition:opacity 0s linear 220ms}
 .snav-pv-photo[data-active="true"]{opacity:1;z-index:2;pointer-events:auto;transition:opacity 220ms ease-out}
 .snav-pv-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 400ms cubic-bezier(.22,1,.36,1)}
@@ -348,40 +321,456 @@ nav:has(.snav-dd.is-open) .snav-dd:not(.is-open) .snav-menu{transition:none !imp
 .snav-pv-arrow{position:absolute;top:12px;right:12px;z-index:3;pointer-events:none;color:#ffffff!important}
 .snav-pv-card:hover .snav-pv-arrow{transform:rotate(0deg)!important}
 @media (max-width:949px){.snav-menu.snav-preview-panel{grid-template-columns:minmax(0,1fr)}.snav-pv-card{display:none}}
-.snav-menu.snav-pn-panel{width:760px;max-width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto;column-gap:24px;row-gap:0;padding:0;align-items:stretch;background:#fff;border:1px solid #cbd5e1;border-radius:14px;box-shadow:0 16px 40px -12px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.06)}
-.snav-menu.snav-pn-panel::before{background:#fff;border-left-color:#cbd5e1;border-top-color:#cbd5e1}
-.snav-pn-main{display:flex;flex-direction:column;min-width:0;padding:20px 24px 20px 20px}
-.snav-pn-tabs{display:flex;width:100%;gap:0;margin:0 0 8px 0;padding:0;border:0;border-bottom:1px solid #e2e8f0;background:transparent}
-.snav-pn-tab{position:relative;flex:1 1 0;min-width:0;height:40px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;outline:none!important;overflow:visible;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#64748b;line-height:1}
-.snav-pn-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#cbd5e1;transform:scaleX(0);transform-origin:center;transition:transform 220ms cubic-bezier(.22,1,.36,1),background-color 160ms ease}
-.snav-pn-tab-label{position:relative;z-index:1;transition:color 160ms ease}
-.snav-pn-tab[aria-selected="true"]{color:var(--color-accent-primary)!important}
-.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label{color:var(--color-accent-primary)!important}
-.snav-pn-tab[aria-selected="true"]::after{background:var(--color-accent-primary);transform:scaleX(1)}
-.snav-pn-tab:hover:not([aria-selected="true"]),.snav-pn-tab:focus-visible:not([aria-selected="true"]){color:#0f172a}
-.snav-pn-tab:hover:not([aria-selected="true"]) .snav-pn-tab-label,.snav-pn-tab:focus-visible:not([aria-selected="true"]) .snav-pn-tab-label{color:#0f172a!important}
-.snav-pn-tab:hover:not([aria-selected="true"])::after,.snav-pn-tab:focus-visible:not([aria-selected="true"])::after{background:#cbd5e1;transform:scaleX(1)}
-.snav-pn-tab:focus-visible{outline:none!important}
-.snav-pn-body{display:grid;min-width:0;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;padding:0!important;margin:0!important;z-index:auto!important}
-.snav-pn-sub{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);transition:opacity 90ms ease-in,transform 90ms ease-in,visibility 0s linear 90ms}
-.snav-pn-sub[data-active="true"]{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity 160ms ease-out 90ms,transform 160ms ease-out 90ms,visibility 0s}
-.snav-pn-list{display:flex;flex-direction:column;gap:0}
-.snav-pn-item{position:relative;display:flex;align-items:center;padding:16px 0;margin:0;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:0!important;text-decoration:none;outline:none;background:transparent!important;box-shadow:none!important}
-.snav-pn-item:last-child{border-bottom:0!important}
-.snav-pn-item:hover,.snav-pn-item:focus-visible{background:transparent!important;outline:none!important;box-shadow:none!important}
-.snav-pn-texts{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto;padding-right:0;transform:translateX(0);transition:transform 200ms cubic-bezier(.22,1,.36,1)}
-.snav-pn-copy{min-width:0;flex:1 1 auto}
-.snav-pn-title{display:block;font-size:15px;font-weight:600;line-height:1.3;color:#0f172a;white-space:normal;overflow:visible;text-overflow:clip}
-.snav-pn-desc{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.4;color:#64748b;white-space:normal;overflow:visible;text-overflow:clip}
-.snav-pn-icon{flex:0 0 24px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;margin-top:0;color:#334155;background:none;border:none;border-radius:0}
-.snav-pn-arrow{position:relative;margin-left:auto;align-self:center;right:auto;top:auto;color:#0f172a;opacity:0;transform:translateX(-8px);transition:opacity 220ms ease,transform 300ms cubic-bezier(.16,1,.3,1);will-change:transform;pointer-events:none}
-.snav-pn-item:hover .snav-pn-texts,.snav-pn-item:focus-visible .snav-pn-texts{transform:translateX(4px)}
-.snav-pn-item:hover .snav-pn-arrow,.snav-pn-item:focus-visible .snav-pn-arrow{opacity:1;transform:translateX(0)}
-.snav-pn-figure{display:flex;align-self:stretch;min-width:0;border:0!important;border-left:1px solid #e2e8f0!important;border-radius:0!important;overflow:hidden!important;background:#ffffff!important;margin:0!important;padding:20px 20px 20px 24px!important}
-.snav-pn-figure img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover;border:1px solid #e2e8f0!important;border-radius:0!important}
-@media (max-width:949px){.snav-menu.snav-pn-panel{grid-template-columns:1fr}}
-.snav-menu img,.snav-duo-media,.snav-duo-media img{border-radius:0!important}
+/* PNFINAL-START */
+html .snav-menu.snav-pn-panel{width:700px;max-width:calc(100vw - 24px);display:grid;grid-template-columns:minmax(0,1fr) 232px;grid-template-areas:"tabs tabs" "list preview";column-gap:12px;row-gap:0;padding:16px;align-items:stretch;overflow:visible;border-radius:var(--snav-radius,8px);background:#fff;border:1px solid #cbd5e1;box\x2dshadow:none!important}
+html .snav-menu.snav-pn-panel::before{background:#fff;border-left-color:#cbd5e1;border-top-color:#cbd5e1}
+html .snav-pn-tabs{grid-area:tabs;display:flex;align-items:center;width:100%;gap:22px;margin:0 0 14px;padding:0;border:0!important;background:transparent}
+html .snav-pn-tab{position:relative;flex:0 0 auto;min-width:0;height:auto;margin:0;padding:0;background:transparent;border:0!important;border-radius:0;box\x2dshadow:none;outline:none!important;cursor:pointer;display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;font-family:var(--snav-font,var(--snav-mono));font-size:15px;font-weight:400;color:#64748b;line-height:1.4}
+html .snav-pn-tab::before{content:"";display:none;flex:0 0 auto;width:6px;height:6px;border-radius:999px;background:var(--color-accent-primary)}
+html .snav-pn-tab[aria-selected="true"]::before{display:block}
+html .snav-pn-tab::after{content:none!important;display:none!important}
+html .snav-pn-tab-label{display:block;min-width:0}
+html .snav-pn-tab[aria-selected="true"],html .snav-pn-tab[aria-selected="true"] .snav-pn-tab-label{color:var(--color-accent-primary)!important;font-weight:500}
+html .snav-pn-tab:hover:not([aria-selected="true"]),html .snav-pn-tab:focus-visible:not([aria-selected="true"]),html .snav-pn-tab:hover:not([aria-selected="true"]) .snav-pn-tab-label,html .snav-pn-tab:focus-visible:not([aria-selected="true"]) .snav-pn-tab-label{color:#64748b!important}
+html .snav-pn-tab:focus-visible{outline:none!important}
+html .snav-pn-body{grid-area:list;display:grid;min-width:0;height:100%;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;padding:0!important;margin:0!important;z-index:auto!important}
+html .snav-pn-sub{grid-area:1/1;display:none;min-width:0;height:100%}
+html .snav-pn-sub[data-active="true"]{display:block}
+html .snav-pn-list{counter-reset:pn-card;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:178px;height:100%}
+html .snav-pn-item{counter-increment:pn-card;position:relative;display:flex;align-items:center;box-sizing:border-box;flex:1 1 0;min-height:0;width:100%;padding:16px 64px 16px 18px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;text-decoration:none;outline:none;transition:background-color 180ms ease-out,border-color 180ms ease-out}
+html .snav-pn-item:hover,html .snav-pn-item:focus-visible{background:var(--color-accent-soft);border-color:var(--color-accent-primary)}
+html .snav-pn-item:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:2px!important}
+html .snav-pn-texts{display:block;min-width:0;width:100%;padding-right:0}
+html .snav-pn-copy{display:block;min-width:0}
+html .snav-pn-copy::before{content:counter(pn-card,decimal-leading-zero);display:block;margin-bottom:6px;font-size:12px;font-weight:500;line-height:1;letter-spacing:0.06em;color:var(--color-accent-primary)}
+html .snav-pn-title{display:block;font-size:17px;font-weight:500;line-height:1.25;letter-spacing:-0.01em;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .snav-pn-desc{display:block;margin-top:4px;font-size:13.5px;font-weight:400;line-height:1.4;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .snav-pn-item::after{content:"↗";position:absolute;right:16px;top:50%;width:32px;height:32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--color-accent-primary);border-radius:999px;background:transparent;color:var(--color-accent-primary);font-family:var(--snav-font,var(--snav-mono));font-size:16px;line-height:1;transform:translateY(-50%);transition:background-color 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out,transform 180ms ease-out;pointer-events:none}
+html .snav-pn-item:hover::after,html .snav-pn-item:focus-visible::after{background:var(--color-accent-primary);border-color:var(--color-accent-primary);color:#fff;transform:translateY(-50%) translate(2px,-2px)}
+html .snav-pn-figure{grid-area:preview;position:relative;display:block;width:100%;height:100%;min-width:0;margin:0;padding:0;border:0!important;border-radius:14px;overflow:visible;background:transparent!important}
+html .snav-pn-figure::before{content:"";position:absolute;inset:0;z-index:0;transform:translate(6px,6px);border-radius:14px;background:var(--color-accent-soft)}
+html .snav-pn-figure img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:0!important;border-radius:14px}
+@media (max-width:949px){html .snav-menu.snav-pn-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "list"}html .snav-pn-figure{display:none}}
+@media (prefers-reduced-motion:reduce){html .snav-pn-item,html .snav-pn-item::after{transition:none!important}html .snav-pn-item:hover::after,html .snav-pn-item:focus-visible::after{transform:translateY(-50%)!important}}
+/* PNFINAL-END */
+/* PNLOCK-START */
+html .snav-menu.snav-pn-panel{--pv2-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E")}
+html .snav-menu.snav-pn-panel .snav-pn-item::after{content:""!important;position:absolute;right:20px;top:50%;width:26px;height:26px;box-sizing:border-box;display:block;border:0!important;border-radius:0!important;background-color:currentColor;-webkit-mask:var(--pv2-arrow) center/contain no-repeat;mask:var(--pv2-arrow) center/contain no-repeat;transform:translateY(-50%);opacity:1!important;pointer-events:none;transition:transform 180ms ease-out,background-color 180ms ease-out}
+html .snav-menu.snav-pn-panel .snav-pn-item:hover::after,html .snav-menu.snav-pn-panel .snav-pn-item:focus-visible::after{transform:translateY(-50%) translateX(4px)}
+html .snav-menu.snav-pn-panel .snav-pn-item{transition:background-color 180ms ease-out,border-color 180ms ease-out,color 180ms ease-out}
+html .snav-menu.snav-pn-panel .snav-pn-copy::before{content:none!important}
+
+html .snav-menu.snav-pn-panel .snav-pn-list{border:1px solid #cbd5e1;border-radius:16px;overflow:hidden;gap:0;background:#fff}
+html .snav-menu.snav-pn-panel .snav-pn-item{padding:18px 72px 18px 22px;border:0!important;border-bottom:1px solid #cbd5e1!important;border-radius:0!important;background:transparent}
+html .snav-menu.snav-pn-panel .snav-pn-item:last-child{border-bottom:0!important}
+html .snav-menu.snav-pn-panel .snav-pn-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--color-accent-primary);transition:width 150ms ease-out}
+html .snav-menu.snav-pn-panel .snav-pn-item:hover::before,html .snav-menu.snav-pn-panel .snav-pn-item:focus-visible::before{width:3px}
+html .snav-menu.snav-pn-panel .snav-pn-item::after{color:#0f172a}
+html .snav-menu.snav-pn-panel .snav-pn-item:hover,html .snav-menu.snav-pn-panel .snav-pn-item:focus-visible{background:#f8fafc}
+html .snav-menu.snav-pn-panel .snav-pn-tab::before{content:none!important}
+html .snav-menu.snav-pn-panel .snav-pn-tab[aria-selected="true"]{color:#0f172a!important}
+html .snav-menu.snav-pn-panel .snav-pn-figure::before{content:none!important}
+html .snav-menu.snav-pn-panel .snav-pn-figure img{border:1px solid #cbd5e1;border-radius:16px}
+
+@media (prefers-reduced-motion:reduce){html .snav-menu.snav-pn-panel .snav-pn-item,html .snav-menu.snav-pn-panel .snav-pn-item::before,html .snav-menu.snav-pn-panel .snav-pn-item::after{transition:none!important}html .snav-menu.snav-pn-panel .snav-pn-item:hover::after,html .snav-menu.snav-pn-panel .snav-pn-item:focus-visible::after{transform:translateY(-50%)!important}}
+/* PNLOCK-END */
+/* PNTUNE-START */
+html .snav-menu.snav-pn-panel .snav-pn-item{padding:0 18px}
+html .snav-menu.snav-pn-panel .snav-pn-texts{padding-right:40px}
+html .snav-menu.snav-pn-panel .snav-pn-title{font-size:16px;font-weight:500;line-height:1.3;letter-spacing:normal}
+html .snav-menu.snav-pn-panel .snav-pn-desc{font-size:13.5px;font-weight:400;line-height:1.4;color:#64748b}
+html .snav-menu.snav-pn-panel .snav-pn-item::after{width:16px;height:16px;right:20px;top:50%;background-color:#0f172a;color:#0f172a;transform:translateY(-50%)}
+html .snav-menu.snav-pn-panel .snav-pn-item:hover::after,html .snav-menu.snav-pn-panel .snav-pn-item:focus-visible::after{transform:translateY(-50%) translateX(4px)}
+html .snav-menu.snav-pn-panel .snav-pn-figure,html .snav-menu.snav-pn-panel .snav-pn-figure::before{border-radius:0}
+html .snav-menu.snav-pn-panel .snav-pn-figure img{border:1px solid #cbd5e1;border-radius:0}
+html .snav-menu.snav-pn-panel .snav-pn-tab{padding:6px 14px;border-radius:8px;background:transparent;color:#64748b;font-size:15px;font-weight:500;line-height:1.4;transition:background-color 160ms ease-out,color 160ms ease-out}
+html .snav-menu.snav-pn-panel .snav-pn-tab::before{content:none!important;display:none!important}
+html .snav-menu.snav-pn-panel .snav-pn-tab::after{content:none!important;display:none!important}
+html .snav-menu.snav-pn-panel .snav-pn-tab[aria-selected="true"]{background:var(--color-accent-soft);color:var(--color-accent-primary)!important;font-weight:500}
+html .snav-menu.snav-pn-panel .snav-pn-tab[aria-selected="true"] .snav-pn-tab-label{color:var(--color-accent-primary)!important;font-weight:500}
+html .snav-menu.snav-pn-panel .snav-pn-tab:hover:not([aria-selected="true"]),html .snav-menu.snav-pn-panel .snav-pn-tab:focus-visible:not([aria-selected="true"]){background:#f1f5f9;color:#0f172a!important}
+html .snav-menu.snav-pn-panel .snav-pn-tab:hover:not([aria-selected="true"]) .snav-pn-tab-label,html .snav-menu.snav-pn-panel .snav-pn-tab:focus-visible:not([aria-selected="true"]) .snav-pn-tab-label{color:#0f172a!important}
+@media (prefers-reduced-motion:reduce){html .snav-menu.snav-pn-panel .snav-pn-item,html .snav-menu.snav-pn-panel .snav-pn-item::before,html .snav-menu.snav-pn-panel .snav-pn-item::after,html .snav-menu.snav-pn-panel .snav-pn-tab{transition:none!important}}
+/* PNTUNE-END */
+/* PNARROW-START */
+html .snav-pn-panel .snav-pn-item::after{right:20px!important;width:16px!important;height:16px!important;top:50%!important;transform:none!important;translate:0 -50%!important;rotate:-45deg!important;background-color:#0f172a!important;color:#0f172a!important;transition:rotate 220ms cubic-bezier(0.22,1,0.36,1),translate 220ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out!important}
+html.light .snav-pn-panel .snav-pn-item::after{right:20px!important;width:16px!important;height:16px!important;top:50%!important;transform:none!important;translate:0 -50%!important;rotate:-45deg!important;background-color:#0f172a!important;color:#0f172a!important;transition:rotate 220ms cubic-bezier(0.22,1,0.36,1),translate 220ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out!important}
+html:not(.light) .snav-pn-panel .snav-pn-item::after{right:20px!important;width:16px!important;height:16px!important;top:50%!important;transform:none!important;translate:0 -50%!important;rotate:-45deg!important;background-color:#0f172a!important;color:#0f172a!important;transition:rotate 220ms cubic-bezier(0.22,1,0.36,1),translate 220ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease-out!important}
+@media (hover:hover){html .snav-pn-panel .snav-pn-item:hover::after{transform:none!important;rotate:0deg!important;translate:4px -50%!important}html.light .snav-pn-panel .snav-pn-item:hover::after{transform:none!important;rotate:0deg!important;translate:4px -50%!important}html:not(.light) .snav-pn-panel .snav-pn-item:hover::after{transform:none!important;rotate:0deg!important;translate:4px -50%!important}}
+html .snav-pn-panel .snav-pn-item:focus-visible::after{transform:none!important;rotate:0deg!important;translate:4px -50%!important}
+html.light .snav-pn-panel .snav-pn-item:focus-visible::after{transform:none!important;rotate:0deg!important;translate:4px -50%!important}
+html:not(.light) .snav-pn-panel .snav-pn-item:focus-visible::after{transform:none!important;rotate:0deg!important;translate:4px -50%!important}
+@media (prefers-reduced-motion:reduce){html .snav-pn-panel .snav-pn-item::after{transition:none!important}html.light .snav-pn-panel .snav-pn-item::after{transition:none!important}html:not(.light) .snav-pn-panel .snav-pn-item::after{transition:none!important}}
+/* PNARROW-END */
+/* TABLOCK-START */
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs{grid-area:tabs!important;position:relative!important;display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;column-gap:0!important;row-gap:0!important;width:100%!important;margin:0 0 14px!important;padding:0!important;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:0!important;background:transparent!important;counter-reset:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs{grid-area:tabs!important;position:relative!important;display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;column-gap:0!important;row-gap:0!important;width:100%!important;margin:0 0 14px!important;padding:0!important;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:0!important;background:transparent!important;counter-reset:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs{grid-area:tabs!important;position:relative!important;display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;column-gap:0!important;row-gap:0!important;width:100%!important;margin:0 0 14px!important;padding:0!important;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:0!important;background:transparent!important;counter-reset:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab{position:relative!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;min-width:0!important;min-height:40px!important;height:auto!important;margin:0!important;padding:10px 14px!important;border:0!important;border-bottom:0!important;border-radius:0!important;background:transparent!important;color:#64748b!important;font-family:var(--snav-font,var(--snav-mono))!important;font-size:15px!important;font-weight:500!important;line-height:1.4!important;text-align:center!important;text-decoration:none!important;cursor:pointer!important;outline:none!important;transform:none!important;transition:color 300ms cubic-bezier(0.65,0,0.35,1)!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab{position:relative!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;min-width:0!important;min-height:40px!important;height:auto!important;margin:0!important;padding:10px 14px!important;border:0!important;border-bottom:0!important;border-radius:0!important;background:transparent!important;color:#64748b!important;font-family:var(--snav-font,var(--snav-mono))!important;font-size:15px!important;font-weight:500!important;line-height:1.4!important;text-align:center!important;text-decoration:none!important;cursor:pointer!important;outline:none!important;transform:none!important;transition:color 300ms cubic-bezier(0.65,0,0.35,1)!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab{position:relative!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;min-width:0!important;min-height:40px!important;height:auto!important;margin:0!important;padding:10px 14px!important;border:0!important;border-bottom:0!important;border-radius:0!important;background:transparent!important;color:#94a3b8!important;font-family:var(--snav-font,var(--snav-mono))!important;font-size:15px!important;font-weight:500!important;line-height:1.4!important;text-align:center!important;text-decoration:none!important;cursor:pointer!important;outline:none!important;transform:none!important;transition:color 300ms cubic-bezier(0.65,0,0.35,1)!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"],html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"]:hover,html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"]:focus-visible{color:var(--color-accent-primary)!important;font-weight:500!important;background:transparent!important;border:0!important;border-bottom:0!important;margin-bottom:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"],html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"]:hover,html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"]:focus-visible{color:var(--color-accent-primary)!important;font-weight:500!important;background:transparent!important;border:0!important;border-bottom:0!important;margin-bottom:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"],html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"]:hover,html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"]:focus-visible{color:var(--color-accent-primary)!important;font-weight:500!important;background:transparent!important;border:0!important;border-bottom:0!important;margin-bottom:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label,html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label:hover,html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label:focus-visible{color:var(--color-accent-primary)!important;font-weight:500!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label,html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label:hover,html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label:focus-visible{color:var(--color-accent-primary)!important;font-weight:500!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label,html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label:hover,html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab[aria-selected="true"] .snav-pn-tab-label.snav-pn-tab-label:focus-visible{color:var(--color-accent-primary)!important;font-weight:500!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:hover:not([aria-selected="true"]),html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:focus-visible:not([aria-selected="true"]){color:#334155!important;font-weight:500!important;background:transparent!important;border-bottom:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:hover:not([aria-selected="true"]),html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:focus-visible:not([aria-selected="true"]){color:#334155!important;font-weight:500!important;background:transparent!important;border-bottom:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:hover:not([aria-selected="true"]),html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:focus-visible:not([aria-selected="true"]){color:#e2e8f0!important;font-weight:500!important;background:transparent!important;border-bottom:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:hover:not([aria-selected="true"]) .snav-pn-tab-label.snav-pn-tab-label,html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:focus-visible:not([aria-selected="true"]) .snav-pn-tab-label.snav-pn-tab-label{color:#334155!important;font-weight:500!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:hover:not([aria-selected="true"]) .snav-pn-tab-label.snav-pn-tab-label,html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:focus-visible:not([aria-selected="true"]) .snav-pn-tab-label.snav-pn-tab-label{color:#334155!important;font-weight:500!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:hover:not([aria-selected="true"]) .snav-pn-tab-label.snav-pn-tab-label,html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab.snav-pn-tab:focus-visible:not([aria-selected="true"]) .snav-pn-tab-label.snav-pn-tab-label{color:#e2e8f0!important;font-weight:500!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab::before{content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab::before{content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab::before{content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab[aria-selected="true"]::before{content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab[aria-selected="true"]::before{content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab[aria-selected="true"]::before{content:none!important;display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs::after{content:""!important;position:absolute!important;left:0!important;right:auto!important;bottom:-1px!important;width:50%!important;height:2px!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:var(--color-accent-primary)!important;transform:none!important;translate:0 0!important;transition:translate 420ms cubic-bezier(0.65,0,0.35,1)!important;will-change:translate!important;backface-visibility:hidden!important;pointer-events:none!important;z-index:1!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs::after{content:""!important;position:absolute!important;left:0!important;right:auto!important;bottom:-1px!important;width:50%!important;height:2px!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:var(--color-accent-primary)!important;transform:none!important;translate:0 0!important;transition:translate 420ms cubic-bezier(0.65,0,0.35,1)!important;will-change:translate!important;backface-visibility:hidden!important;pointer-events:none!important;z-index:1!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs::after{content:""!important;position:absolute!important;left:0!important;right:auto!important;bottom:-1px!important;width:50%!important;height:2px!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:var(--color-accent-primary)!important;transform:none!important;translate:0 0!important;transition:translate 420ms cubic-bezier(0.65,0,0.35,1)!important;will-change:translate!important;backface-visibility:hidden!important;pointer-events:none!important;z-index:1!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs:has(.snav-pn-tab[aria-selected="true"]:last-child)::after{translate:100% 0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs:has(.snav-pn-tab[aria-selected="true"]:last-child)::after{translate:100% 0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs:has(.snav-pn-tab[aria-selected="true"]:last-child)::after{translate:100% 0!important}
+@media (prefers-reduced-motion:reduce){html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs::after{transition:none!important}html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs::after{transition:none!important}html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs::after{transition:none!important}html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab{transition:none!important}html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab{transition:none!important}html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-tabs .snav-pn-tab{transition:none!important}}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item{background-image:none!important;padding-left:18px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item{background-image:none!important;padding-left:18px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item{background-image:none!important;padding-left:18px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:hover{background-image:none!important;padding-left:18px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:hover{background-image:none!important;padding-left:18px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:hover{background-image:none!important;padding-left:18px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible{background-image:none!important;padding-left:18px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible{background-image:none!important;padding-left:18px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible{background-image:none!important;padding-left:18px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.active{background-image:none!important;padding-left:18px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.active{background-image:none!important;padding-left:18px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.active{background-image:none!important;padding-left:18px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[aria-current]{background-image:none!important;padding-left:18px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[aria-current]{background-image:none!important;padding-left:18px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[aria-current]{background-image:none!important;padding-left:18px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[data-active-item="true"]{background-image:none!important;padding-left:18px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[data-active-item="true"]{background-image:none!important;padding-left:18px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[data-active-item="true"]{background-image:none!important;padding-left:18px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.is-hover{background-image:none!important;padding-left:18px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.is-hover{background-image:none!important;padding-left:18px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.is-hover{background-image:none!important;padding-left:18px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:hover::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:hover::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:hover::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.active::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.active::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.active::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[aria-current]::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[aria-current]::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[aria-current]::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[data-active-item="true"]::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[data-active-item="true"]::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item[data-active-item="true"]::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.is-hover::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.is-hover::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.is-hover::before{content:none!important;display:none!important;width:0!important;height:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:transparent!important;background-image:none!important;border-left:0!important;box-shadow:none!important;transform:none!important;pointer-events:none!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+/* TABLOCK-END */
+/* PNSQUARE-START */
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-list.snav-pn-list{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-list.snav-pn-list{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-list.snav-pn-list{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:hover{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:hover{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:hover{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:focus-visible{border-radius:0!important;outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:focus-visible{border-radius:0!important;outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:focus-visible{border-radius:0!important;outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:first-child{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:first-child{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:first-child{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:last-child{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:last-child{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item:last-child{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item.active{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item.active{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item.active{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item[aria-current]{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item[aria-current]{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item[aria-current]{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item[data-active-item="true"]{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item[data-active-item="true"]{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item[data-active-item="true"]{border-radius:0!important}
+html .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item.is-hover{border-radius:0!important}
+html.light .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item.is-hover{border-radius:0!important}
+html:not(.light) .snav-pn-panel.snav-pn-panel.snav-pn-panel .snav-pn-item.snav-pn-item.is-hover{border-radius:0!important}
+/* PNSQUARE-END */
+/* KRSQUARE-START */
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list{border-radius:0!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list{border-radius:0!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list{border-radius:0!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item{border-radius:0!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item{border-radius:0!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item{border-radius:0!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:hover{border-radius:0!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:hover{border-radius:0!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:hover{border-radius:0!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:focus-visible{border-radius:0!important;outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:focus-visible{border-radius:0!important;outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:focus-visible{border-radius:0!important;outline:2px solid var(--color-accent-primary)!important;outline-offset:-2px!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:first-child{border-radius:0!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:first-child{border-radius:0!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:first-child{border-radius:0!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:last-child{border-radius:0!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:last-child{border-radius:0!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item:last-child{border-radius:0!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item.is-active{border-radius:0!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item.is-active{border-radius:0!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item.is-active{border-radius:0!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item[aria-current]{border-radius:0!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item[aria-current]{border-radius:0!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list .snav-pv-item.snav-pv-item[aria-current]{border-radius:0!important}
+/* KRSQUARE-END */
+/* KRHOVARROW-START */
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item{padding-right:40px!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item{padding-right:40px!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item{padding-right:40px!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{position:absolute!important;right:20px!important;top:50%!important;width:16px!important;height:16px!important;margin:0!important;color:#0f172a!important;background:none!important;pointer-events:none!important;opacity:0!important;transform:none!important;rotate:0deg!important;translate:-8px -50%!important;transition:opacity 160ms ease-out,translate 220ms cubic-bezier(.22,1,.36,1)!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{position:absolute!important;right:20px!important;top:50%!important;width:16px!important;height:16px!important;margin:0!important;color:#0f172a!important;background:none!important;pointer-events:none!important;opacity:0!important;transform:none!important;rotate:0deg!important;translate:-8px -50%!important;transition:opacity 160ms ease-out,translate 220ms cubic-bezier(.22,1,.36,1)!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{position:absolute!important;right:20px!important;top:50%!important;width:16px!important;height:16px!important;margin:0!important;color:#f1f5f9!important;background:none!important;pointer-events:none!important;opacity:0!important;transform:none!important;rotate:0deg!important;translate:-8px -50%!important;transition:opacity 160ms ease-out,translate 220ms cubic-bezier(.22,1,.36,1)!important}
+@media (hover:hover){
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item:hover .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item:hover .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item:hover .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item.is-active .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item.is-active .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item.is-active .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item:focus-visible .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item:focus-visible .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item:focus-visible .snav-kl-harrow.snav-kl-harrow{opacity:1!important;translate:0 -50%!important}
+@media (hover:none){
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{opacity:0!important;translate:-8px -50%!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{opacity:0!important;translate:-8px -50%!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{opacity:0!important;translate:-8px -50%!important}
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item.is-active .snav-kl-harrow.snav-kl-harrow{opacity:0!important;translate:-8px -50%!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item.is-active .snav-kl-harrow.snav-kl-harrow{opacity:0!important;translate:-8px -50%!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item.is-active .snav-kl-harrow.snav-kl-harrow{opacity:0!important;translate:-8px -50%!important}
+}
+@media (prefers-reduced-motion:reduce){
+html .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{transition:none!important}
+html.light .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{transition:none!important}
+html:not(.light) .snav-preview-panel.snav-preview-panel .snav-kl-list.snav-kl-list .snav-pv-item.snav-pv-item .snav-kl-harrow.snav-kl-harrow{transition:none!important}
+}
+/* KRHOVARROW-END */
+/* ZALOCK-START */
+html .snav-zona .snav-mm-div{display:none!important}
+html .snav-zona .snav-mm-item{position:relative;transition:color 160ms ease-out,background-color 160ms ease-out,border-color 160ms ease-out!important}
+html .snav-zona .snav-mm-list{gap:8px}
+html .snav-zona .snav-mm-item{height:auto;padding:12px 16px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px!important}
+html .snav-zona .snav-mm-item.is-hover{background:var(--color-accent-soft)!important;border-color:var(--color-accent-primary)!important;color:var(--color-accent-primary)!important;font-weight:500!important}
+html .snav-zona .snav-mm-title{font-size:22px!important}
+html .snav-zona .snav-mm-tags span{border:1px solid #cbd5e1!important;background:#fff!important;border-radius:10px!important;color:#0f172a!important}
+@media (prefers-reduced-motion:reduce){html .snav-zona,html .snav-zona *,html .snav-zona *::before,html .snav-zona *::after{transition:none!important;transform:none!important}}
+/* ZALOCK-END */
+/* ZATUNE-START */
+html .snav-zona .snav-mm-item svg{position:absolute;right:16px;top:50%;margin-top:-8px;width:16px;height:16px;color:#0f172a!important;pointer-events:none;flex:none}
+html .snav-zona .snav-mm-item.is-hover svg,html .snav-zona .snav-mm-item:hover svg,html .snav-zona .snav-mm-item:focus-visible svg{color:var(--color-accent-primary)!important}
+html .snav-zona .snav-mm-title svg{width:16px;height:16px;flex:none;color:inherit!important;stroke:currentColor!important}
+html .snav-zona .snav-mm-img{border-radius:0!important;border:1px solid #e2e8f0!important}
+html .snav-zona .snav-mm-img img{border-radius:0!important}
+/* ZATUNE-END */
+/* ZAMERGE-START */
+html .snav-zona .snav-mm-list.snav-mm-list,html.light .snav-zona .snav-mm-list.snav-mm-list,html:not(.light) .snav-zona .snav-mm-list.snav-mm-list{display:flex!important;flex-direction:column!important;gap:0!important;border:1px solid #cbd5e1!important;border-radius:12px!important;overflow:hidden!important;background:#fff!important;align-self:start!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{display:flex!important;align-items:center!important;position:relative!important;min-height:58px!important;height:auto!important;margin:0!important;padding:0 16px 0 18px!important;border:0!important;border-radius:0!important;background:transparent!important;gap:0!important;font-size:16px!important;font-weight:500!important;color:#334155!important;text-decoration:none!important;box-sizing:border-box!important;transition:background-color 160ms ease-out,color 160ms ease-out!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover,html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible{background:var(--color-accent-soft)!important;color:var(--color-accent-primary)!important;font-weight:600!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg{position:absolute!important;right:16px!important;top:50%!important;margin-top:0!important;translate:0 -50%!important;transform:none!important;width:16px!important;height:16px!important;color:#94a3b8!important;pointer-events:none!important;flex:none!important;transition:translate 180ms cubic-bezier(0.22,1,0.36,1),color 160ms ease-out!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover svg,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover svg,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover svg,html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover svg,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover svg,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover svg,html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible svg,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible svg,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible svg{color:var(--color-accent-primary)!important;translate:3px -50%!important}
+@media (prefers-reduced-motion:reduce){html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{transition:none!important}html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg{transition:none!important}}
+html:not(.light) .snav-zona .snav-mm-list.snav-mm-list{border-color:#334155!important;background:#0f172a!important}
+html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{color:#cbd5e1!important}
+html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible{background:var(--color-accent-soft)!important;color:var(--color-accent-primary)!important}
+/* ZAMERGE-END */
+/* ZAFIX-START */
+html .snav-menu.snav-menu.snav-zona,html.light .snav-menu.snav-menu.snav-zona,html:not(.light) .snav-menu.snav-menu.snav-zona{grid-template-columns:230px 1px minmax(0,1fr) 300px!important;column-gap:24px!important;width:920px!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box!important}
+html .snav-zona.snav-zona .snav-mm-side.snav-mm-side,html.light .snav-zona.snav-zona .snav-mm-side.snav-mm-side,html:not(.light) .snav-zona.snav-zona .snav-mm-side.snav-mm-side{min-width:230px!important;width:230px!important;max-width:230px!important}
+html .snav-zona.snav-zona .snav-mm-list.snav-mm-list,html.light .snav-zona.snav-zona .snav-mm-list.snav-mm-list,html:not(.light) .snav-zona.snav-zona .snav-mm-list.snav-mm-list{min-width:230px!important;width:230px!important;max-width:230px!important;box-sizing:border-box!important}
+@media (prefers-reduced-motion:reduce){html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{transition:none!important}
+}html:not(.light) .snav-zona.snav-zona .snav-mm-list.snav-mm-list{border-color:#334155!important;background:#0f172a!important}
+html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{color:#cbd5e1!important}
+html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover{background:var(--color-accent-soft)!important;color:var(--color-accent-primary)!important}
+/* ZAFIX-END */
+/* ZALOCK2-START */
+html .snav-zona.snav-zona .snav-mm-list.snav-mm-list,html.light .snav-zona.snav-zona .snav-mm-list.snav-mm-list,html:not(.light) .snav-zona.snav-zona .snav-mm-list.snav-mm-list{display:flex!important;flex-direction:column!important;gap:0!important;border:0!important;border-top:0!important;border-right:0!important;border-bottom:0!important;border-left:0!important;border-radius:0!important;background:transparent!important;border-block:0!important;box-shadow:none!important;background-image:none!important;padding:0!important;margin:0!important;min-width:230px!important;width:230px!important;max-width:230px!important;box-sizing:border-box!important;overflow:visible!important;align-self:start!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{display:flex!important;align-items:center!important;justify-content:flex-start!important;position:relative!important;min-height:52px!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-top:0!important;border-right:0!important;border-bottom:0!important;border-left:0!important;border-block:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;background-image:none!important;color:#94a3b8!important;font-size:22px!important;font-weight:600!important;line-height:1.2!important;white-space:nowrap!important;text-decoration:none!important;gap:0!important;box-sizing:border-box!important;transition:color 160ms ease-out!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover{color:#0f172a!important;background:transparent!important;border-color:transparent!important;border-top:0!important;border-bottom:0!important;border-block:0!important;box-shadow:none!important;background-image:none!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:4px!important}
+html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item svg{display:none!important;width:0!important;height:0!important;min-width:0!important;max-width:0!important;overflow:hidden!important}
+@media (prefers-reduced-motion:reduce){html .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html.light .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{transition:none!important}
+}html:not(.light) .snav-zona.snav-zona .snav-mm-list.snav-mm-list{border-color:transparent!important;background:transparent!important;box-shadow:none!important;background-image:none!important}
+html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item{color:#64748b!important}
+html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item.is-hover,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:focus-visible,html:not(.light) .snav-zona .snav-mm-list .snav-mm-item.snav-mm-item:hover{color:#f1f5f9!important;background:transparent!important;border-top:0!important;border-bottom:0!important;border-block:0!important;box-shadow:none!important;background-image:none!important}
+/* ZALOCK2-END */
+/* ZAARROW-START */
+html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title svg,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title svg,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title svg{color:inherit!important;stroke:currentColor!important}
+html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title.active svg,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title.active svg,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title.active svg,html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title.is-active svg,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title.is-active svg,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title.is-active svg,html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title:hover svg,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title:hover svg,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title:hover svg,html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title:focus-visible svg,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title:focus-visible svg,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-title.snav-mm-title:focus-visible svg{color:inherit!important;stroke:currentColor!important}
+/* ZAARROW-END */
+/* NAVCLICK-START */
+html .snav-dd>.snav-link.snav-link,html.light .snav-dd>.snav-link.snav-link,html:not(.light) .snav-dd>.snav-link.snav-link{cursor:pointer!important;transition:color 160ms ease-out!important}
+html .snav-dd.is-open>.snav-link.snav-link,html.light .snav-dd.is-open>.snav-link.snav-link,html:not(.light) .snav-dd.is-open>.snav-link.snav-link{color:var(--color-accent-primary)!important}
+html .snav-dd>.snav-link.snav-link:focus-visible,html.light .snav-dd>.snav-link.snav-link:focus-visible,html:not(.light) .snav-dd>.snav-link.snav-link:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:4px!important}
+@media (prefers-reduced-motion:reduce){html .snav-dd>.snav-link.snav-link,html.light .snav-dd>.snav-link.snav-link,html:not(.light) .snav-dd>.snav-link.snav-link{transition:none!important}}
+/* NAVCLICK-END */
+/* NAVANIM2-START */
+html .snav-dd>.snav-link.snav-link,html.light .snav-dd>.snav-link.snav-link,html:not(.light) .snav-dd>.snav-link.snav-link{transition:color 200ms cubic-bezier(0.22,1,0.36,1)!important}
+html .snav-dd>.snav-menu.snav-menu,html.light .snav-dd>.snav-menu.snav-menu,html:not(.light) .snav-dd>.snav-menu.snav-menu{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;translate:0 -20px!important;animation:none!important;transition:opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),translate 360ms cubic-bezier(0.4, 0, 0.2, 1),visibility 0s linear 360ms!important;will-change:auto!important}
+html .snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.is-open>.snav-menu.snav-menu{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;translate:0 0!important;animation:none!important;transition:opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,translate 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,visibility 0s linear 0s!important;will-change:opacity,translate!important}
+@media (prefers-reduced-motion:reduce){html .snav-dd>.snav-link.snav-link,html.light .snav-dd>.snav-link.snav-link,html:not(.light) .snav-dd>.snav-link.snav-link{transition:none!important}html .snav-dd>.snav-menu.snav-menu,html.light .snav-dd>.snav-menu.snav-menu,html:not(.light) .snav-dd>.snav-menu.snav-menu{transition:none!important;translate:0 -20px!important;visibility:hidden!important;will-change:auto!important}html .snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.is-open>.snav-menu.snav-menu{opacity:1!important;visibility:visible!important;translate:0 0!important;will-change:auto!important}}
+@media (hover:none){html .snav-dd>.snav-menu.snav-menu,html.light .snav-dd>.snav-menu.snav-menu,html:not(.light) .snav-dd>.snav-menu.snav-menu{transition:opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),translate 360ms cubic-bezier(0.4, 0, 0.2, 1),visibility 0s linear 360ms!important}html .snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.is-open>.snav-menu.snav-menu{transition:opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,translate 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,visibility 0s linear 0s!important}}
+/* NAVANIM2-END */
+/* NAVSLIDE-START */
+@keyframes snav-switch-content-in{from{opacity:0}to{opacity:1}}
+html .snav-dd.snav-dd>.snav-menu.snav-menu,html.light .snav-dd.snav-dd>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd>.snav-menu.snav-menu{opacity:1!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(-24px)!important;translate:0 0!important;clip-path:inset(0 0 100% 0 round var(--snav-radius,8px))!important;animation:none!important;transition:transform 360ms cubic-bezier(0.4,0,1,1),clip-path 360ms cubic-bezier(0.4,0,1,1),visibility 0s linear 360ms!important;will-change:transform,clip-path!important;z-index:59!important}
+html .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important;translate:0 0!important;clip-path:inset(0 0 0 0 round var(--snav-radius,8px))!important;animation:none!important;transition:transform 480ms cubic-bezier(0.22,1,0.36,1) 80ms,clip-path 480ms cubic-bezier(0.22,1,0.36,1) 80ms,visibility 0s linear 0s!important;will-change:transform,clip-path!important;z-index:60!important}
+html nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu{opacity:1!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(0)!important;translate:0 0!important;clip-path:inset(0 0 0 0 round var(--snav-radius,8px))!important;animation:none!important;transition:none!important;will-change:auto!important;z-index:59!important}
+html nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important;translate:0 0!important;clip-path:inset(0 0 0 0 round var(--snav-radius,8px))!important;animation:none!important;transition:none!important;will-change:auto!important;z-index:60!important}
+html nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu>*,html.light nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu>*,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu>*{animation:snav-switch-content-in 150ms linear both!important;transition:none!important}
+html nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu>*,html.light nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu>*,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu>*{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce),(hover:none){html .snav-dd.snav-dd>.snav-menu.snav-menu,html.light .snav-dd.snav-dd>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd>.snav-menu.snav-menu{opacity:1!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;translate:0 0!important;clip-path:none!important;animation:none!important;transition:none!important;will-change:auto!important;z-index:59!important}html .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;translate:0 0!important;clip-path:none!important;animation:none!important;transition:none!important;will-change:auto!important;z-index:60!important}html nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu>*,html.light nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu>*,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu>*{animation:none!important;transition:none!important}}
+/* NAVSLIDE-END */
+/* ZAFADE-START */
+html .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img,html.light .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img,html:not(.light) .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;filter:saturate(.8)!important;animation:none!important;opacity:0!important;pointer-events:none!important;will-change:opacity!important;transition:opacity 260ms cubic-bezier(0.22,1,0.36,1)!important}
+html .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img.is-active,html.light .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img.is-active,html:not(.light) .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img.is-active{opacity:1!important;pointer-events:auto!important}
+html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;grid-auto-flow:row!important;align-items:stretch!important;justify-items:stretch!important;width:100%!important;min-width:0!important;flex:1 1 auto!important}
+html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item{grid-area:1/1!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;align-self:stretch!important;min-width:0!important;height:100%!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity 120ms ease-out,visibility 0s linear 120ms!important}
+html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item.is-active,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item.is-active,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item.is-active{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:opacity 200ms ease-out 60ms,visibility 0s linear 0s!important}
+@media (prefers-reduced-motion:reduce),(hover:none){html .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img,html.light .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img,html:not(.light) .snav-zona.snav-zona .snav-mm-img.snav-mm-img .snav-zona-img.snav-zona-img{transition:none!important}html .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item,html.light .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item,html:not(.light) .snav-zona.snav-zona .snav-mm-body.snav-mm-body .snav-mm-preview.snav-mm-preview .snav-mm-preview-item.snav-mm-preview-item{transition:none!important}}
+/* ZAFADE-END */
+/* NAVHOVLOCK-START */
+html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link{position:relative!important;isolation:isolate!important;background:transparent!important;border-radius:0!important;color:#334155!important;opacity:1!important;transition:color 200ms cubic-bezier(0.22,1,0.36,1),opacity 200ms cubic-bezier(0.22,1,0.36,1)!important}
+html .snav-nav.snav-nav .snav-dd.snav-dd:not(:hover):not(:focus-visible):not(.is-open)>.snav-link.snav-link,html.light .snav-nav.snav-nav .snav-dd.snav-dd:not(:hover):not(:focus-visible):not(.is-open)>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd:not(:hover):not(:focus-visible):not(.is-open)>.snav-link.snav-link{color:#334155!important;opacity:1!important}
+html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::before,html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::before,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::before,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after{content:""!important;position:absolute!important;display:block!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:0!important;height:0!important;background:transparent!important;border-radius:0!important;opacity:0!important;scale:1 1!important;translate:0 0!important;transform:none!important;z-index:-1!important;pointer-events:none!important;box-shadow:none!important;transition:none!important}
+@media (hover:hover){html .snav-nav.snav-nav:has(.snav-dd.snav-dd:hover) .snav-dd.snav-dd:not(:hover):not(:focus-visible):not(.is-open):not([aria-expanded="true"])>.snav-link.snav-link,html.light .snav-nav.snav-nav:has(.snav-dd.snav-dd:hover) .snav-dd.snav-dd:not(:hover):not(:focus-visible):not(.is-open):not([aria-expanded="true"])>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav:has(.snav-dd.snav-dd:hover) .snav-dd.snav-dd:not(:hover):not(:focus-visible):not(.is-open):not([aria-expanded="true"])>.snav-link.snav-link{opacity:0.45!important}}
+html .snav-nav.snav-nav:has(.snav-dd.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open):not(:hover):not(:focus-visible):not([aria-expanded="true"])>.snav-link.snav-link,html.light .snav-nav.snav-nav:has(.snav-dd.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open):not(:hover):not(:focus-visible):not([aria-expanded="true"])>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav:has(.snav-dd.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open):not(:hover):not(:focus-visible):not([aria-expanded="true"])>.snav-link.snav-link{opacity:0.45!important}
+@media (hover:hover){html .snav-nav.snav-nav .snav-dd.snav-dd:hover>.snav-link.snav-link,html.light .snav-nav.snav-nav .snav-dd.snav-dd:hover>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd:hover>.snav-link.snav-link{color:#0f172a!important;opacity:1!important}html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd:hover>.snav-link.snav-link{color:#f1f5f9!important}}
+html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html.light .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible{color:#0f172a!important;opacity:1!important}
+html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible{color:#f1f5f9!important}
+@media (hover:none){html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html.light .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible{color:#0f172a!important;opacity:1!important}html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link[aria-expanded="true"],html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link:focus-visible{color:#f1f5f9!important}}
+@media (prefers-reduced-motion:reduce){html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link{transition:none!important}}
+/* NAVHOVLOCK-END */
+/* NAVGAP-START */
+@media (min-width:950px){html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after{content:""!important;position:absolute!important;display:block!important;inset:auto!important;top:0!important;right:-12px!important;bottom:auto!important;left:-12px!important;width:auto!important;height:100%!important;min-height:0!important;max-height:100%!important;background:transparent!important;border:0!important;border-radius:0!important;opacity:0!important;scale:1 1!important;translate:0 0!important;transform:none!important;z-index:0!important;pointer-events:auto!important;transition:none!important}}
+@media (min-width:1200px){html .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after,html.light .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd>.snav-link.snav-link::after{right:-14px!important;left:-14px!important}}
+/* NAVGAP-END */
+/* NAVHOVERFIX-START */
+html .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html.light .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu{pointer-events:none!important}
+html .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu::before,html .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu::after,html.light .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu::before,html.light .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu::after,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu::before,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu::after{content:none!important;pointer-events:none!important}
+html .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-menu.snav-menu::after,html.light .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-menu.snav-menu::after,html:not(.light) .snav-nav.snav-nav .snav-dd.snav-dd.is-open>.snav-menu.snav-menu::after{content:""!important;position:absolute!important;display:block!important;inset:auto!important;top:-28px!important;right:0!important;bottom:auto!important;left:0!important;width:auto!important;height:28px!important;min-height:0!important;max-height:28px!important;background:transparent!important;border:0!important;border-radius:0!important;opacity:0!important;scale:1 1!important;translate:0 0!important;transform:none!important;pointer-events:auto!important;transition:none!important;z-index:1!important}
+/* NAVHOVERFIX-END */
+  /* TNLOCK-START */
+html .snav-menu.snav-about-panel.snav-about-panel,html.light .snav-menu.snav-about-panel.snav-about-panel,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel{box-sizing:border-box!important;width:700px!important;max-width:calc(100vw - 24px)!important;overflow-x:hidden!important;overflow-y:visible!important;display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;gap:24px!important;align-items:stretch!important;padding:20px!important;border:1px solid #cbd5e1!important;border-radius:var(--snav-radius,8px)!important;background:#ffffff!important;box-shadow:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-media.snav-about-media,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-media.snav-about-media,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-media.snav-about-media{min-height:240px!important;overflow:hidden!important;border:1px solid #e2e8f0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-media img,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-media img,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-media img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;transform:none!important;transition:transform 170ms ease-out!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-body.snav-about-body,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-body.snav-about-body,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-body.snav-about-body{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-auto-flow:row!important;gap:0!important;min-width:0!important;box-shadow:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-label.snav-about-label,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-label.snav-about-label,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-label.snav-about-label{order:0!important;grid-column:auto!important;grid-row:auto!important;margin-bottom:8px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#64748b!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row{order:0!important;grid-column:auto!important;grid-row:auto!important;grid-template-columns:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box!important;position:relative!important;margin:0!important;padding:10px 28px 10px 0!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:#0f172a!important;text-decoration:none!important;transition:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:last-child,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:last-child,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:last-child{border-bottom:0!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-text.snav-about-text,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-text.snav-about-text,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-text.snav-about-text{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;min-width:0!important;padding-right:0!important;transform:none!important;translate:0 0!important;transition:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon{display:grid!important;place-items:center!important;box-sizing:border-box!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;margin-top:0!important;padding:10px!important;border:0!important;border-radius:10px!important;background:#f1f5f9!important;color:#334155!important;transform:none!important;translate:0 0!important;transition:background-color 180ms ease-out,color 180ms ease-out,translate 220ms cubic-bezier(0.22,1,0.36,1)!important;will-change:background-color,color,translate!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-copy.snav-about-copy,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-copy.snav-about-copy,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-copy.snav-about-copy{display:flex!important;flex-direction:column!important;min-width:0!important;flex:1 1 auto!important;transform:none!important;translate:0 0!important;transition:translate 220ms cubic-bezier(0.22,1,0.36,1)!important;will-change:translate!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title{display:block!important;font-size:16px!important;font-weight:600!important;line-height:1.3!important;color:#0f172a!important;white-space:normal!important;transform:none!important;transition:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc{display:block!important;max-height:none!important;overflow:visible!important;opacity:1!important;font-size:13.5px!important;font-weight:400!important;line-height:1.45!important;color:#64748b!important;white-space:normal!important;text-align:left!important;transform:none!important;transition:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{display:block!important;position:absolute!important;right:4px!important;top:50%!important;margin-top:0!important;width:16px!important;height:16px!important;color:#0f172a!important;pointer-events:none!important;opacity:0!important;transform:none!important;rotate:-45deg!important;translate:0 -50%!important;will-change:opacity,rotate,translate!important;transition:opacity 160ms ease-out,rotate 220ms cubic-bezier(0.22,1,0.36,1),translate 220ms cubic-bezier(0.22,1,0.36,1)!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:2px!important}
+@media (hover:hover){html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon{translate:4px 0!important;background:#0f172a!important;color:#fff!important}html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-copy.snav-about-copy,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-copy.snav-about-copy,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-copy.snav-about-copy,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-about-copy.snav-about-copy,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-about-copy.snav-about-copy,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-about-copy.snav-about-copy{translate:4px 0!important}html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow{opacity:1!important;rotate:0deg!important;translate:4px -50%!important}}
+@media (hover:none){html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{opacity:0!important;rotate:0deg!important;translate:0 -50%!important}}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel{background:var(--snav-dark-bg,var(--snav-bg,#0f172a))!important;border-color:#334155!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-media.snav-about-media{border-color:#1e293b!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-label.snav-about-label{color:#94a3b8!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row{color:#f1f5f9!important;border-color:#1e293b!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title{color:#f1f5f9!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc{color:#94a3b8!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon{color:#cbd5e1!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{color:#f1f5f9!important;transform:none!important}
+@media (hover:hover){html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon{background:#e2e8f0!important;color:#0f172a!important}}
+@media (prefers-reduced-motion:reduce){html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-text.snav-about-text,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-text.snav-about-text,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-text.snav-about-text,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-copy.snav-about-copy,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-copy.snav-about-copy,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-copy.snav-about-copy,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc,html .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon,html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{transition:none!important}}
+  /* TNLOCK-END */
+  /* TNICON-START */
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-icon.snav-about-icon{transition:none!important;will-change:auto!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,.snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,.snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,.snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon{background:#f1f5f9!important;color:#334155!important;transform:none!important;translate:0 0!important;transition:none!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-icon.snav-about-icon,.snav-about-row.snav-about-row:focus-visible .snav-about-icon.snav-about-icon{color:#cbd5e1!important;background:#f1f5f9!important;transform:none!important;translate:0 0!important;transition:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-text.snav-about-text,.snav-about-row.snav-about-row:focus-visible .snav-about-text.snav-about-text,.snav-about-row.snav-about-row:hover .snav-about-copy.snav-about-copy,.snav-about-row.snav-about-row:focus-visible .snav-about-copy.snav-about-copy,.snav-about-row.snav-about-row:hover .snav-about-title.snav-about-title,.snav-about-row.snav-about-row:focus-visible .snav-about-title.snav-about-title,.snav-about-row.snav-about-row:hover .snav-about-desc.snav-about-desc,.snav-about-row.snav-about-row:focus-visible .snav-about-desc.snav-about-desc,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-text.snav-about-text,.snav-about-row.snav-about-row:focus-visible .snav-about-text.snav-about-text,.snav-about-row.snav-about-row:hover .snav-about-copy.snav-about-copy,.snav-about-row.snav-about-row:focus-visible .snav-about-copy.snav-about-copy,.snav-about-row.snav-about-row:hover .snav-about-title.snav-about-title,.snav-about-row.snav-about-row:focus-visible .snav-about-title.snav-about-title,.snav-about-row.snav-about-row:hover .snav-about-desc.snav-about-desc,.snav-about-row.snav-about-row:focus-visible .snav-about-desc.snav-about-desc,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-about-text.snav-about-text,.snav-about-row.snav-about-row:focus-visible .snav-about-text.snav-about-text,.snav-about-row.snav-about-row:hover .snav-about-copy.snav-about-copy,.snav-about-row.snav-about-row:focus-visible .snav-about-copy.snav-about-copy,.snav-about-row.snav-about-row:hover .snav-about-title.snav-about-title,.snav-about-row.snav-about-row:focus-visible .snav-about-title.snav-about-title,.snav-about-row.snav-about-row:hover .snav-about-desc.snav-about-desc,.snav-about-row.snav-about-row:focus-visible .snav-about-desc.snav-about-desc{transform:none!important;translate:0 0!important;transition:none!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{opacity:0!important;transform:none!important;rotate:-45deg!important;translate:0 -50%!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,.snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,.snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,.snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow{opacity:0!important;transform:none!important;rotate:-45deg!important;translate:0 -50%!important}
+@media (hover:none){html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{opacity:0!important;rotate:-45deg!important;translate:0 -50%!important}}
+  /* TNICON-END */
+  /* TNFINAL-START */
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-body.snav-about-body,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-body.snav-about-body,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-body.snav-about-body{isolation:isolate!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row{position:relative!important;isolation:isolate!important;padding:10px 28px 10px 0!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row::before,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row::before,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row::before{content:""!important;position:absolute!important;inset:0 -12px!important;background:#f8fafc!important;opacity:0!important;z-index:-1!important;border-radius:0!important;transition:opacity 160ms ease-out!important;pointer-events:none!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row::before{background:#1e293b!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title{color:#0f172a!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc{color:#64748b!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-title.snav-about-title{color:#f1f5f9!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-desc.snav-about-desc{color:#94a3b8!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{display:block!important;position:absolute!important;right:4px!important;top:50%!important;margin-top:0!important;width:16px!important;height:16px!important;color:#0f172a!important;opacity:0!important;pointer-events:none!important;transform:none!important;rotate:0deg!important;translate:0 -50%!important;transition:opacity 160ms ease-out,translate 220ms cubic-bezier(0.22,1,0.36,1)!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{color:#f1f5f9!important}
+@media (hover:hover){
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover::before,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover::before,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover::before{opacity:1!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:hover .snav-tn-arrow.snav-tn-arrow{opacity:1!important;rotate:0deg!important;translate:4px -50%!important}
+}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible::before,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible::before,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible::before{opacity:1!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible .snav-tn-arrow.snav-tn-arrow{opacity:1!important;rotate:0deg!important;translate:4px -50%!important}
+html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row:focus-visible{outline:2px solid var(--color-accent-primary)!important;outline-offset:2px!important}
+@media (hover:none){
+html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{opacity:0!important;rotate:0deg!important;translate:0 -50%!important;transition:none!important}
+}
+@media (prefers-reduced-motion:reduce){html .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row::before,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row::before,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-about-row.snav-about-row::before{transition:none!important}html .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html.light .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel .snav-tn-arrow.snav-tn-arrow{transition:none!important}}
+  /* TNFINAL-END */
+  /* TNCARET-START */
+html .snav-menu.snav-about-panel.snav-about-panel,html.light .snav-menu.snav-about-panel.snav-about-panel,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important}
+html .snav-menu.snav-about-panel.snav-about-panel::before,html.light .snav-menu.snav-about-panel.snav-about-panel::before,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel::before{content:""!important;display:block!important;position:absolute!important;top:-8px!important;left:var(--caret,50%)!important;width:14px!important;height:14px!important;background:#ffffff!important;border-left:1px solid var(--snav-bd)!important;border-top:1px solid var(--snav-bd)!important;border-radius:3px 0 0 0!important;transform:translateX(-50%) rotate(45deg)!important;pointer-events:none!important}
+html:not(.light) .snav-menu.snav-about-panel.snav-about-panel::before{background:var(--snav-bg)!important;border-left-color:var(--snav-bd)!important;border-top-color:var(--snav-bd)!important}
+  /* TNCARET-END */
+ 
+/* NAVRADIUS-START */
+html .snav-nav.snav-nav,html.light .snav-nav.snav-nav,html:not(.light) .snav-nav.snav-nav{--snav-radius:8px!important}
+html .snav-dd.snav-dd>.snav-menu.snav-menu.snav-menu,html.light .snav-dd.snav-dd>.snav-menu.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd>.snav-menu.snav-menu.snav-menu{--snav-radius:8px!important;border-radius:var(--snav-radius,8px)!important}
+html .snav-menu.snav-menu--mega.snav-menu--mega,html.light .snav-menu.snav-menu--mega.snav-menu--mega,html:not(.light) .snav-menu.snav-menu--mega.snav-menu--mega{border-radius:var(--snav-radius,8px)!important}
+html .snav-menu.snav-preview-panel.snav-preview-panel,html.light .snav-menu.snav-preview-panel.snav-preview-panel,html:not(.light) .snav-menu.snav-preview-panel.snav-preview-panel{border-radius:var(--snav-radius,8px)!important}
+html .snav-menu.snav-pn-panel.snav-pn-panel,html.light .snav-menu.snav-pn-panel.snav-pn-panel,html:not(.light) .snav-menu.snav-pn-panel.snav-pn-panel{border-radius:var(--snav-radius,8px)!important}
+html .snav-menu.snav-zona.snav-zona,html.light .snav-menu.snav-zona.snav-zona,html:not(.light) .snav-menu.snav-zona.snav-zona{border-radius:var(--snav-radius,8px)!important}
+html .snav-menu.snav-duo-panel.snav-duo-panel,html.light .snav-menu.snav-duo-panel.snav-duo-panel,html:not(.light) .snav-menu.snav-duo-panel.snav-duo-panel{border-radius:var(--snav-radius,8px)!important}
+html .snav-menu.snav-about-panel.snav-about-panel,html.light .snav-menu.snav-about-panel.snav-about-panel,html:not(.light) .snav-menu.snav-about-panel.snav-about-panel{border-radius:var(--snav-radius,8px)!important}
+html .snav-menu.snav-duo-panel.snav-duo-panel .snav-duo-shell.snav-duo-shell,html.light .snav-menu.snav-duo-panel.snav-duo-panel .snav-duo-shell.snav-duo-shell,html:not(.light) .snav-menu.snav-duo-panel.snav-duo-panel .snav-duo-shell.snav-duo-shell{border-radius:var(--snav-radius,8px)!important}
+html .snav-dd.snav-dd>.snav-menu.snav-menu,html.light .snav-dd.snav-dd>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd>.snav-menu.snav-menu{clip-path:inset(0 0 100% 0 round var(--snav-radius,8px))!important}
+html .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{clip-path:inset(0 0 0 0 round var(--snav-radius,8px))!important}
+html nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu{clip-path:inset(0 0 0 0 round var(--snav-radius,8px))!important}
+html nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{clip-path:inset(0 0 0 0 round var(--snav-radius,8px))!important}
+@media (prefers-reduced-motion:reduce),(hover:none){html .snav-dd.snav-dd>.snav-menu.snav-menu,html.light .snav-dd.snav-dd>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd>.snav-menu.snav-menu{clip-path:none!important}html .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{clip-path:none!important}html nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu{clip-path:none!important}html nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{clip-path:none!important}}
+/* NAVRADIUS-END */
+  /* CARETFIX-START */
+  html .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{clip-path:inset(-14px 0 0 0 round var(--snav-radius,8px))!important}
+  html nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu{clip-path:inset(-14px 0 0 0 round var(--snav-radius,8px))!important}
+  html nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{clip-path:inset(-14px 0 0 0 round var(--snav-radius,8px))!important}
+  @media (prefers-reduced-motion:reduce),(hover:none){html .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu,html nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd.snav-dd.is-open>.snav-menu.snav-menu{clip-path:none!important}}
+  html nav[data-switch="true"] .snav-dd[data-leaving="true"]>.snav-menu.snav-menu,html.light nav[data-switch="true"] .snav-dd[data-leaving="true"]>.snav-menu.snav-menu,html:not(.light) nav[data-switch="true"] .snav-dd[data-leaving="true"]>.snav-menu.snav-menu{visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:none!important}
+  /* CARETFIX-END */
+/* NAVGHOST-START */
+html .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *,html .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::before,html .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::after,html.light .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *,html.light .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::before,html.light .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::after,html:not(.light) .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *,html:not(.light) .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::before,html:not(.light) .snav-nav.snav-nav:has(.snav-dd.is-open) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::after{visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important;transition:none!important}
+html .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *,html .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::before,html .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::after,html.light .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *,html.light .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::before,html.light .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::after,html:not(.light) .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *,html:not(.light) .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::before,html:not(.light) .snav-nav.snav-nav:not(:has(.snav-dd.is-open)) .snav-dd.snav-dd:not(.is-open)>.snav-menu.snav-menu.snav-menu *::after{visibility:hidden!important;pointer-events:none!important;animation:none!important;transition:visibility 0s linear 360ms!important}
+/* NAVGHOST-END */
+
 `;
+
+
 
 let navInkMemo = null;
 let navInkMemoAt = 0;
@@ -590,6 +979,7 @@ function NavImg({ item, className, Icon, imgStyle }) {
 }
 
 let navTimer = null;
+let navClickLocked = false;
 
 function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate }) {
   const isMega = Array.isArray(groups);
@@ -600,14 +990,25 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
   const [karyaHover, setKaryaHover] = useState(null);
   const [penelitianAktif, setPenelitianAktif] = useState(0);
   const [tabPenelitian, setTabPenelitian] = useState(() => 0); // lazy initializer
+  const [clickLocked, setClickLocked] = useState(false);
+  const suppressFocusOpenRef = useRef(false);
   const rootRef = useRef(null);
   const btnRef = useRef(null);
   const menuRef = useRef(null);
+  const openedAtRef = useRef(0);
+  const wasOpenRef = useRef(open);
+  const leavingTimerRef = useRef(null);
+  // ROUTEKARYA-START
   const activeIdx = isMega
     ? -1
-    : items.findIndex(
-        (i) => pathname === i.to || pathname.startsWith(i.to + "/"),
-      );
+    : variant === "preview"
+      ? items.findIndex(
+          (i) => pathname === i.href || pathname.startsWith(i.href + "/"),
+        )
+      : items.findIndex(
+          (i) => pathname === i.to || pathname.startsWith(i.to + "/"),
+        );
+  // ROUTEKARYA-END
   const active =
     isMega || variant === "preview"
       ? pathname.startsWith("/karya")
@@ -622,18 +1023,60 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
     }
   };
 
+  useEffect(() => {
+    return () => {
+      if (navTimer) {
+        clearTimeout(navTimer);
+        navTimer = null;
+      }
+      if (leavingTimerRef.current) clearTimeout(leavingTimerRef.current);
+      navClickLocked = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const wasOpen = wasOpenRef.current;
+    const el = document.getElementById(`snav-trigger-${id}`)?.closest(".snav-dd");
+    if (open) {
+      openedAtRef.current = Date.now();
+      if (leavingTimerRef.current) {
+        clearTimeout(leavingTimerRef.current);
+        leavingTimerRef.current = null;
+      }
+      el?.removeAttribute("data-leaving");
+    } else if (
+      wasOpen &&
+      openedAtRef.current &&
+      Date.now() - openedAtRef.current >= 200
+    ) {
+      if (el?.closest("nav")?.hasAttribute("data-switch")) {
+        if (leavingTimerRef.current) clearTimeout(leavingTimerRef.current);
+        el.setAttribute("data-leaving", "true");
+        leavingTimerRef.current = setTimeout(() => {
+          el.removeAttribute("data-leaving");
+          leavingTimerRef.current = null;
+        }, 200);
+      }
+    }
+    wasOpenRef.current = open;
+  }, [open, id]);
+
   const handleEnter = (e) => {
+    if (e && e.currentTarget === menuRef.current && !open) return;
     clearNavTimer();
-    // DEBUG SEMENTARA
+    const locked = navClickLocked;
+    setClickLocked(locked);
     if (e && e.currentTarget && !e.currentTarget.matches(":hover")) return;
     const target = rootRef.current;
-    const delay = activeMenu === null || activeMenu === id ? 100 : 120;
-    // DEBUG SEMENTARA
+    const delay = locked ? 0 : (activeMenu === null || activeMenu === id ? 100 : 0);
     navTimer = setTimeout(() => {
-      // DEBUG SEMENTARA
       if (!target || !target.matches(":hover")) {
-        // DEBUG SEMENTARA
+        navTimer = null;
         return;
+      }
+      if (locked) {
+        setClickLocked(true);
+        navClickLocked = true;
       }
       onActivate(id);
       navTimer = null;
@@ -641,6 +1084,7 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
   };
 
   const handleLeave = () => {
+    if (clickLocked) return;
     clearNavTimer();
     // DEBUG SEMENTARA
     const target = rootRef.current;
@@ -654,11 +1098,21 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
   };
 
   const handleFocus = (e) => {
+    if (suppressFocusOpenRef.current) return;
+    setClickLocked(navClickLocked);
     // DEBUG SEMENTARA
     if (e.currentTarget.matches(":focus-visible")) {
       clearNavTimer();
       onActivate(id);
     }
+  };
+
+  const handleBlur = (e) => {
+    if (e.currentTarget.contains(e.relatedTarget)) return;
+    navClickLocked = false;
+    setClickLocked(false);
+    clearNavTimer();
+    onActivate(null);
   };
 
   useLayoutEffect(() => {
@@ -681,7 +1135,8 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
       panelLeft = Math.max(0, Math.min(panelLeft, barWidth - panelWidth));
       if (panelWidth >= barWidth) panelLeft = 0;
       let x = center - panelLeft;
-      x = Math.max(20, Math.min(x, panelWidth - 20));
+      const caretInset = variant === "about" ? 24 + Math.ceil(14 * Math.SQRT1_2) : 20;
+      x = Math.max(caretInset, Math.min(x, panelWidth - caretInset));
       m.style.setProperty("--panel-left", `${Math.round(panelLeft)}px`);
       m.style.setProperty("--caret", `${Math.round(x)}px`);
     };
@@ -694,14 +1149,24 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
     if (!open) return;
     const down = (e) => {
       if (rootRef.current && !rootRef.current.contains(e.target)) {
+        const otherTrigger =
+          e.target instanceof Element ? e.target.closest(".snav-dd") : null;
+        if (otherTrigger) return;
+        navClickLocked = false;
+        setClickLocked(false);
         clearNavTimer();
         onActivate(null);
       }
     };
     const key = (e) => {
       if (e.key === "Escape") {
+        navClickLocked = false;
+        setClickLocked(false);
         clearNavTimer();
         onActivate(null);
+        suppressFocusOpenRef.current = true;
+        btnRef.current?.focus();
+        suppressFocusOpenRef.current = false;
       }
     };
     document.addEventListener("pointerdown", down);
@@ -711,31 +1176,40 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
       document.removeEventListener("keydown", key);
     };
   }, [open, onActivate, id]);
+
   return (
     <div
       ref={rootRef}
       className={`snav-dd${open ? " is-open" : ""}`}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
+      onBlur={handleBlur}
     >
       <button
         type="button"
         ref={btnRef}
         className={`snav-link${active ? " is-active" : ""}`}
-        aria-haspopup="menu"
+        id={`snav-trigger-${id}`}
+        aria-haspopup="true"
         aria-expanded={open}
+        aria-controls={`snav-panel-${id}`}
         onFocus={handleFocus}
-        onClick={(e) => {
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+        onClick={() => {
           clearNavTimer();
-          if (e.detail === 0 && open) onActivate(null);
-          else onActivate(open ? null : id);
+          setClickLocked(true);
+          navClickLocked = true;
+          onActivate(id);
         }}
       >
         {label}
-        <ChevronDown className="snav-chev" size={13} />
       </button>
       {isMega ? (
-        <div className="snav-menu snav-menu--mega" role="menu" ref={menuRef}>
+        <div className="snav-menu snav-menu--mega" id={`snav-panel-${id}`}
+          aria-labelledby={`snav-trigger-${id}`}
+          role="menu" ref={menuRef}
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
+        >
           <div className="snav-mega-scroll">
             <div
               className={`snav-mega-layout${karyaPanelImg ? "" : " is-noimg"}`}
@@ -764,11 +1238,11 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
                         {g.prodi.map((p) => (
                           <li key={p.slug}>
                             <NavLink
-                              to={`/karya/${g.slug}?prodi=${p.slug}`}
+                              to={`/karya/produk-unggulan/${g.slug}?prodi=${p.slug}`}
                               role="menuitem"
                               className="snav-mega-link"
                               title={p.label}
-                              onClick={() => { clearNavTimer(); onActivate(null); }}
+                             
                             >
                               {p.label.replace(/^Teknologi\s+/, "")}
                             </NavLink>
@@ -796,18 +1270,23 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
       ) : variant === "preview" ? (
         <div
           className="snav-menu snav-preview-panel"
+          id={`snav-panel-${id}`}
+          aria-labelledby={`snav-trigger-${id}`}
           role="menu"
           ref={menuRef}
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
           style={{
             border: "1px solid #cbd5e1",
-            borderRadius: "14px",
+            borderRadius: "8px",
             boxShadow:
               "0 16px 40px -12px rgba(15,23,42,0.22), 0 2px 6px rgba(15,23,42,0.06)",
           }}
         >
           <div className="snav-kl-list" onMouseLeave={() => setKaryaHover(null)}>
+            {/* ROUTEKARYA */}
             {KARYA_MENU.map((it, i) => {
-              const aktif = i === karyaHover;
+              const aktif = i === (karyaHover ?? activeIdx);
               return (
                 <NavLink
                   key={it.key}
@@ -815,32 +1294,29 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
                   role="menuitem"
                   onMouseEnter={() => { setKaryaAktif(i); setKaryaHover(i); }}
                   onFocus={() => { setKaryaAktif(i); setKaryaHover(i); }}
-                  onClick={() => { clearNavTimer(); onActivate(null); }}
+                 
                   className={`snav-pv-item${aktif ? " is-active" : ""}`}
                   style={{
                     outline: "none",
                     boxShadow: "none",
                   }}
                 >
-                  <ArrowRight
-                    className="snav-karya-arrow"
-                    size={16}
-                    aria-hidden="true"
-                  />
                   <span className="snav-kl-in">
                     <span className="snav-pv-text">
                       <span className="snav-pv-title">{it.title}</span>
                       <span className="snav-pv-desc">{it.desc}</span>
                     </span>
                   </span>
+                  <ArrowRight className="snav-kl-harrow" size={16} strokeWidth={2} aria-hidden="true" />
                 </NavLink>
               );
             })}
+            {/* ROUTEKARYA */}
           </div>
           <Link
             to={KARYA_MENU[karyaAktif].href}
             role="menuitem"
-            onClick={() => { clearNavTimer(); onActivate(null); }}
+           
             className="snav-pv-card"
           >
             <span className="snav-pv-media">
@@ -899,40 +1375,54 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
           </Link>
         </div>
       ) : variant === "about" ? (
-        <div className="snav-menu snav-about-panel" role="menu" ref={menuRef}>
-          <div className="snav-about-media">
-            <NavImg item={NAV_IMG.tentang} />
-          </div>
-          <div className="snav-about-body">
-            <div className="snav-about-label">TENTANG</div>
-            {items.map((it) => (
-              <NavLink
-                key={it.to}
-                to={it.to}
-                role="menuitem"
-                onClick={() => { clearNavTimer(); onActivate(null); }}
-                className={({ isActive }) =>
-                  `snav-about-row${isActive ? " is-active" : ""}`
-                }
-              >
-                <div className="snav-about-text">
-                  <it.ikon size={22} strokeWidth={1.5} aria-hidden="true" className="snav-about-icon" />
-                  <div className="snav-about-copy">
-                    <div className="snav-about-title">{it.label}</div>
-                    <div className="snav-about-desc">{it.desc}</div>
+        <div
+          className="snav-menu snav-about-panel"
+            id={`snav-panel-${id}`}
+          aria-labelledby={`snav-trigger-${id}`}
+          role="menu"
+            ref={menuRef}
+            onMouseEnter={handleEnter}
+            onMouseLeave={handleLeave}
+          >
+            <div className="snav-about-media">
+              <NavImg item={NAV_IMG.tentang} />
+            </div>
+            <div className="snav-about-body">
+              <div className="snav-about-label">TENTANG</div>
+              {items.map((it) => (
+                <NavLink
+                  key={it.to}
+                  to={it.to}
+                  role="menuitem"
+                 
+                  className={({ isActive }) =>
+                    `snav-about-row${isActive ? " is-active" : ""}`
+                  }
+                >
+                  <div className="snav-about-text">
+                    <it.ikon size={22} strokeWidth={1.5} aria-hidden="true" className="snav-about-icon" />
+                    <div className="snav-about-copy">
+                      <div className="snav-about-title">{it.label}</div>
+                      <div className="snav-about-desc">{it.desc}</div>
+                    </div>
                   </div>
-                </div>
-                <ArrowRight
-                  className="snav-about-arrow"
-                  size={16}
-                  aria-hidden="true"
-                />
-              </NavLink>
-            ))}
+                  <ArrowRight
+                    className="snav-tn-arrow"
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                </NavLink>
+              ))}
+            </div>
           </div>
-        </div>
       ) : variant === "duo" ? (
-        <div className="snav-menu snav-duo-panel" role="menu" ref={menuRef}>
+        <div className="snav-menu snav-duo-panel" id={`snav-panel-${id}`}
+          aria-labelledby={`snav-trigger-${id}`}
+          role="menu" ref={menuRef}
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
+        >
           <div className="snav-duo-shell">
             <div className="snav-duo-grid">
               {items.map((it) => (
@@ -940,7 +1430,7 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
                   key={it.to}
                   to={it.to}
                   role="menuitem"
-                  onClick={() => { clearNavTimer(); onActivate(null); }}
+                 
                   className="snav-duo-cell"
                 >
                   <span className="snav-duo-title">{it.label}</span>
@@ -979,112 +1469,105 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
               <NavLink
                 to="/pengajuan-masalah"
                 className="snav-duo-bar-btn"
-                onClick={() => { clearNavTimer(); onActivate(null); }}
+               
               >
-                Ajukan masalah
+                Wujudkan ide<span className="wi-suffix">mu</span>
                 <ArrowRight size={14} strokeWidth={2} aria-hidden="true" className="snav-duo-btn-arrow" />
               </NavLink>
             </div>
           </div>
         </div>
       ) : variant === "kolom-media" ? (
-        <div className="snav-menu snav-pn-panel" role="menu" ref={menuRef}>
-          <div
-            className="snav-pn-main"
-            style={{ gridColumn: "1", gridRow: "1" }}
-          >
-            <div className="snav-pn-tabs">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tabPenelitian === 0 ? "true" : "false"}
-                onClick={() => {
-                  setTabPenelitian(0);
-                  setPenelitianAktif(0);
-                }}
-                className="snav-pn-tab"
-                style={{ outline: "none" }}
-              >
-                <span className="snav-pn-tab-label">Penelitian</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tabPenelitian === 1 ? "true" : "false"}
-                onClick={() => {
-                  setTabPenelitian(1);
-                  setPenelitianAktif(2);
-                }}
-                className="snav-pn-tab"
-                style={{ outline: "none" }}
-              >
-                <span className="snav-pn-tab-label">PkM</span>
-              </button>
-            </div>
-
-            <div className="snav-pn-body">
-              {MENU_PENELITIAN.map((col, ci) => {
-                const aktifTab = ci === tabPenelitian;
-                return (
-                  <div
-                    key={col.judul}
-                    className="snav-pn-sub"
-                    data-active={aktifTab ? "true" : "false"}
-                  >
-                    <div className="snav-pn-list">
-                      {col.items.map((it, ii) => {
-                        const idx = ci === 0 ? ii : ii + 2;
-                        return (
-                          <NavLink
-                            key={it.to}
-                            to={it.to}
-                            role="menuitem"
-                            onMouseEnter={() => setPenelitianAktif(idx)}
-                            onFocus={() => setPenelitianAktif(idx)}
-                            onClick={() => { clearNavTimer(); onActivate(null); }}
-                            className="snav-pn-item"
-                            data-active-item={
-                              penelitianAktif === idx ? "true" : "false"
-                            }
-                            style={{ textDecoration: "none", outline: "none" }}
-                          >
-                            <div className="snav-pn-texts">
-                              {it.ikon && <it.ikon size={22} strokeWidth={1.5} aria-hidden="true" className="snav-pn-icon" />}
-                              <div className="snav-pn-copy">
-                                <span className="snav-pn-title">{it.label}</span>
-                                <span className="snav-pn-desc">{it.desc}</span>
-                              </div>
-                            </div>
-                            <ArrowRight
-                              className="snav-pn-arrow"
-                              size={16}
-                              strokeWidth={2}
-                              aria-hidden="true"
-                            />
-
-                          </NavLink>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+        <div
+          className="snav-menu snav-pn-panel"
+          id={`snav-panel-${id}`}
+          aria-labelledby={`snav-trigger-${id}`}
+          role="menu"
+          ref={menuRef}
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
+        >
+          <div className="snav-pn-tabs">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tabPenelitian === 0 ? "true" : "false"}
+              onClick={() => {
+                setTabPenelitian(0);
+                setPenelitianAktif(0);
+              }}
+              className="snav-pn-tab"
+              style={{ outline: "none" }}
+            >
+              <span className="snav-pn-tab-label">Penelitian</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tabPenelitian === 1 ? "true" : "false"}
+              onClick={() => {
+                setTabPenelitian(1);
+                setPenelitianAktif(2);
+              }}
+              className="snav-pn-tab"
+              style={{ outline: "none" }}
+            >
+              <span className="snav-pn-tab-label">PkM</span>
+            </button>
           </div>
 
-          <div
-            className="snav-pn-figure"
-            style={{ gridColumn: "2", gridRow: "1" }}
-            aria-hidden="true"
-          >
+          <div className="snav-pn-body">
+            {MENU_PENELITIAN.map((col, ci) => {
+              const aktifTab = ci === tabPenelitian;
+              return (
+                <div
+                  key={col.judul}
+                  className="snav-pn-sub"
+                  data-active={aktifTab ? "true" : "false"}
+                >
+                  <div className="snav-pn-list">
+                    {col.items.map((it, ii) => {
+                      const idx = ci === 0 ? ii : ii + 2;
+                      return (
+                        <NavLink
+                          key={it.to}
+                          to={it.to}
+                          role="menuitem"
+                          onMouseEnter={() => setPenelitianAktif(idx)}
+                          onFocus={() => setPenelitianAktif(idx)}
+                         
+                          className="snav-pn-item"
+                          data-active-item={penelitianAktif === idx ? "true" : "false"}
+                          style={{ textDecoration: "none", outline: "none" }}
+                        >
+                          <div className="snav-pn-texts">
+                            <div className="snav-pn-copy">
+                              <span className="snav-pn-title">{it.label}</span>
+                              <span className="snav-pn-desc">{it.desc}</span>
+                            </div>
+                          </div>
+                        </NavLink>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="snav-pn-figure" aria-hidden="true">
             <img src={imgPenelitian} alt="" decoding="async" />
           </div>
         </div>
       ) : (
         <div
           className={`snav-menu${hasImg ? "" : " snav-menu--noimg"}${variant === "zona" ? " snav-zona" : ""}`}
+          id={`snav-panel-${id}`}
+          aria-labelledby={`snav-trigger-${id}`}
           role="menu"
           ref={menuRef}
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
         >
           <div
             className="snav-mm-side"
@@ -1100,8 +1583,13 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
                   className={`snav-mm-item${i === cur ? " is-hover" : ""}`}
                   onMouseEnter={() => setCur(i)}
                   onFocus={() => setCur(i)}
-                  onClick={() => { clearNavTimer(); onActivate(null); }}
+                 
                 >
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
                   {it.label}
                 </NavLink>
               ))}
@@ -1122,21 +1610,52 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
             }}
           >
             <div className="snav-mm-label">JELAJAHI</div>
-            <NavLink
-              to={item.to}
-              className="snav-mm-title"
-              onClick={() => { clearNavTimer(); onActivate(null); }}
-            >
-              {item.label}
-              <ArrowRight size={16} aria-hidden="true" />
-            </NavLink>
-            {item.desc && <p className="snav-mm-desc">{item.desc}</p>}
-            {item.tags && item.tags.length > 0 && (
-              <div className="snav-mm-tags">
-                {item.tags.map((t) => (
-                  <span key={t}>{t}</span>
+            {variant === "zona" ? (
+              <div className="snav-mm-preview">
+                {items.map((it) => (
+                  <div
+                    key={it.to}
+                    className={`snav-mm-preview-item${it.to === item.to ? " is-active" : ""}`}
+                    aria-hidden={it.to === item.to ? undefined : "true"}
+                  >
+                    <NavLink
+                      to={it.to}
+                      className="snav-mm-title"
+                      tabIndex={it.to === item.to ? 0 : -1}
+                    >
+                      {it.label}
+                      <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                    </NavLink>
+                    {it.desc && <p className="snav-mm-desc">{it.desc}</p>}
+                    {it.tags && it.tags.length > 0 && (
+                      <div className="snav-mm-tags">
+                        {it.tags.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 ))}
               </div>
+            ) : (
+              <>
+                <NavLink
+                  to={item.to}
+                  className="snav-mm-title"
+                  
+                >
+                  {item.label}
+                  <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </NavLink>
+                {item.desc && <p className="snav-mm-desc">{item.desc}</p>}
+                {item.tags && item.tags.length > 0 && (
+                  <div className="snav-mm-tags">
+                    {item.tags.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
           </div>
           {hasImg && (
@@ -1148,14 +1667,26 @@ function NavDropdown({ id, label, items, groups, variant, activeMenu, onActivate
                 gridRow: "1",
               }}
             >
-              {item.img && (
-                <img
-                  key={item.to}
-                  src={item.img}
-                  alt=""
-                  decoding="async"
-                  loading="lazy"
-                />
+              {variant === "zona" ? (
+                items.map((it) => (
+                  <img
+                    key={it.to}
+                    className={`snav-zona-img${it.to === item.to ? " is-active" : ""}`}
+                    src={it.img}
+                    alt=""
+                    decoding="async"
+                  />
+                ))
+              ) : (
+                item.img && (
+                  <img
+                    key={item.to}
+                    src={item.img}
+                    alt=""
+                    decoding="async"
+                    loading="lazy"
+                  />
+                )
               )}
             </div>
           )}
@@ -1171,7 +1702,41 @@ function NavbarVisitor() {
   const [accOpen, setAccOpen] = useState(false);
   const [accKaryaOpen, setAccKaryaOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
-  const handleActivateMenu = (id) => setActiveMenu(id);
+
+  const switchTimerRef = useRef(null);
+  const activeMenuRef = useRef(null);
+
+  const handleActivateMenu = (id) => {
+    const prev = activeMenuRef.current;
+      if (prev !== null && prev !== id && id !== null) {
+    // CARETFIX-START
+        listRef.current?.setAttribute("data-switch", "true");
+        document
+          .getElementById(`snav-trigger-${prev}`)
+          ?.closest(".snav-dd")
+          ?.setAttribute("data-leaving", "true");
+    // CARETFIX-END
+        if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
+      switchTimerRef.current = setTimeout(() => {
+        listRef.current?.removeAttribute("data-switch");
+        switchTimerRef.current = null;
+      }, 320);
+    }
+    activeMenuRef.current = id;
+    setActiveMenu(id);
+  };
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      navClickLocked = false;
+      if (navTimer) {
+        clearTimeout(navTimer);
+        navTimer = null;
+      }
+      setActiveMenu(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
   const [accKolabOpen, setAccKolabOpen] = useState(false);
   const [accTentangOpen, setAccTentangOpen] = useState(false);
   const [accPenelitianOpen, setAccPenelitianOpen] = useState(false);
@@ -1180,6 +1745,23 @@ function NavbarVisitor() {
   const barRef = useRef(null);
   const listRef = useRef(null);
   const inkRef = useRef(null);
+  useEffect(() => {
+    const nav = listRef.current;
+    return () => {
+      if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
+      nav?.removeAttribute("data-switch");
+    };
+  }, []);
+  useEffect(() => {
+    activeMenuRef.current = activeMenu;
+    if (activeMenu === null) {
+      if (switchTimerRef.current) {
+        clearTimeout(switchTimerRef.current);
+        switchTimerRef.current = null;
+      }
+      listRef.current?.removeAttribute("data-switch");
+    }
+  }, [activeMenu]);
   useNavInk(barRef, listRef, inkRef, [pathname]);
   useEffect(() => {
     applyNavbarFont();
@@ -1190,7 +1772,6 @@ function NavbarVisitor() {
       imgKerjasama,
       imgPengajuanMasalah,
       imgKaryaUnggulan,
-      imgInovasi,
       imgPublikasi,
       imgPenelitian,
       imgTur,
@@ -1242,7 +1823,7 @@ function NavbarVisitor() {
     },
     {
       to: "/dosen",
-      label: "Daftar Dosen",
+      label: "Dosen & Tendik",
       desc: "Dosen pengampu mata kuliah beserta bidang keahliannya",
       tags: ["Profil", "Bidang keahlian"],
       img: imgDosen,
@@ -1256,7 +1837,7 @@ function NavbarVisitor() {
     },
     {
       to: "/pengajuan-masalah",
-      label: "Pengajuan Masalah",
+      label: "Wujudkan Idemu",
       desc: "Punya persoalan di perusahaan atau instansi? Ajukan di sini",
     },
   ];
@@ -1264,31 +1845,31 @@ function NavbarVisitor() {
     {
       to: "/tentang/profil",
       label: "Profile",
-      desc: "Mengenal prodi dari dekat",
+      desc: "Prodi dalam ringkasan",
       ikon: GraduationCap,
     },
     {
       to: "/tentang/struktur-organisasi",
       label: "Struktur Organisasi",
-      desc: "Bagan jabatan dan tugas di prodi",
+      desc: "Susunan kepengurusan prodi",
       ikon: Network,
     },
     {
       to: "/about",
       label: "Informasi Singgah",
-      desc: "Apa itu Singgah dan untuk siapa",
+      desc: "Mengapa situs ini ada",
       ikon: Compass,
     },
     {
       to: "/berita",
       label: "Pengumuman",
-      desc: "Kabar dan pemberitahuan terbaru",
+      desc: "Info terbaru seputar prodi",
       ikon: Bell,
     },
     {
       to: "/faq",
       label: "FAQ",
-      desc: "Jawaban untuk pertanyaan yang sering diajukan",
+      desc: "Daftar pertanyaan umum",
       ikon: CircleHelp,
     },
   ];
@@ -1349,10 +1930,14 @@ function NavbarVisitor() {
           style={{ paddingLeft: 0, paddingRight: 0 }}
         >
           <div className="flex shrink-0 items-center justify-center">
-            <SmartImage
+            <img
               src={logo}
               alt="Singgah Logo"
-              eager
+              width={512}
+              height={512}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="h-6 w-6 object-contain md:h-[26px] md:w-[26px] 2xl:h-7 2xl:w-7"
             />
           </div>
@@ -1375,7 +1960,7 @@ function NavbarVisitor() {
         </NavLink>
         <nav
           ref={listRef}
-          className="hidden items-center justify-center font-medium min-[950px]:flex min-[950px]:justify-self-center min-[950px]:gap-6 min-[1200px]:gap-7"
+          className="snav-nav hidden items-center justify-center font-medium min-[950px]:flex min-[950px]:justify-self-center min-[950px]:gap-6 min-[1200px]:gap-7"
         >
           <style>{SNAV_CSS}</style>
           <NavDropdown

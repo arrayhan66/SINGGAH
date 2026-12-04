@@ -12,9 +12,6 @@ const rad = (d) => (d * Math.PI) / 180;
 
 const buildLines = (angles) => [90, ...angles.flatMap((a) => [a, 180 - a])];
 
-// Aksen mengikuti tombol "Mulai Eksplorasi": cyan di dark, biru di light.
-const ACCENT_SOFT = "color-mix(in srgb, var(--hero-accent) 28%, transparent)";
-
 export default function HeroRays() {
   const isDesktop = useIsDesktop(640);
   const lines = buildLines(isDesktop ? ANGLES : MOBILE_ANGLES);
@@ -24,17 +21,6 @@ export default function HeroRays() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Sorot kipas: lebar di atas, mengecil ke bawah, tepi dilembutkan blur */}
-      <div className="absolute inset-x-0 bottom-0 h-[70%] blur-2xl">
-        <div
-          className="h-full w-full"
-          style={{
-            clipPath: "polygon(48% 100%, 52% 100%, 66% 0, 34% 0)",
-            background: `linear-gradient(to top, ${ACCENT_SOFT} 0%, transparent 85%)`,
-          }}
-        />
-      </div>
-
       <svg
         className="absolute inset-0 h-full w-full text-slate-600/60 light:text-slate-300/70"
         viewBox="0 0 1600 700"

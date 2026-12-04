@@ -1,7 +1,47 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+function useInView() {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let raf = 0;
+    const show = () => { raf = requestAnimationFrame(() => setInView(true)); };
+    if (typeof IntersectionObserver === "undefined") {
+      show();
+      return () => cancelAnimationFrame(raf);
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      show();
+      return () => cancelAnimationFrame(raf);
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setInView(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
+
+  return [ref, inView];
+}
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import api from "../../services/api";
+import {
+  ambilKategoriProjects,
+  bacaCacheKategori,
+  STATIC_KATEGORI_PROJECTS,
+} from "../../utils/kategoriCache";
 import { cloudinarySrc, isBrokenImage } from "../../utils/imageUrl";
 import "./KategoriPopuler.css";
 import thumbWebsite from "../../assets/images/categories/website.jpg";
@@ -10,6 +50,18 @@ import thumbIot from "../../assets/images/categories/internet-of-things.jpg";
 import thumbMobile from "../../assets/images/categories/mobile-app.jpg";
 import thumbAi from "../../assets/images/categories/ai.jpg";
 import thumbCyber from "../../assets/images/categories/cyber-security.jpg";
+import thumbWebsite317 from "../../assets/images/categories/website-317.webp";
+import thumbWebsite634 from "../../assets/images/categories/website-634.webp";
+import thumbGame317 from "../../assets/images/categories/game-developer-317.webp";
+import thumbGame634 from "../../assets/images/categories/game-developer-634.webp";
+import thumbIot317 from "../../assets/images/categories/internet-of-things-317.webp";
+import thumbIot634 from "../../assets/images/categories/internet-of-things-634.webp";
+import thumbMobile317 from "../../assets/images/categories/mobile-app-317.webp";
+import thumbMobile634 from "../../assets/images/categories/mobile-app-634.webp";
+import thumbAi317 from "../../assets/images/categories/ai-317.webp";
+import thumbAi634 from "../../assets/images/categories/ai-634.webp";
+import thumbCyber317 from "../../assets/images/categories/cyber-security-317.webp";
+import thumbCyber634 from "../../assets/images/categories/cyber-security-634.webp";
 
 // SEMENTARA: ganti dengan thumbnail dari database lalu hapus objek ini
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -27,6 +79,22 @@ const THUMB_SEMENTARA = {
 };
 const thumbFor = (cat) =>
   THUMB_SEMENTARA[norm(cat.slug)] || THUMB_SEMENTARA[norm(cat.name)] || null;
+
+const CARD_SIZES = "(max-width: 767px) min(78vw, 320px), (max-width: 1023px) 280px, 317px";
+const GAMBAR_KATEGORI = {
+  website: { src: thumbWebsite317, src634: thumbWebsite634, placeholder: "#8d9599" },
+  gamedeveloper: { src: thumbGame317, src634: thumbGame634, placeholder: "#adb1af" },
+  gamedevelopment: { src: thumbGame317, src634: thumbGame634, placeholder: "#adb1af" },
+  game: { src: thumbGame317, src634: thumbGame634, placeholder: "#adb1af" },
+  internetofthings: { src: thumbIot317, src634: thumbIot634, placeholder: "#a09e9f" },
+  iot: { src: thumbIot317, src634: thumbIot634, placeholder: "#a09e9f" },
+  mobileapp: { src: thumbMobile317, src634: thumbMobile634, placeholder: "#9ca0a5" },
+  artificialintelligence: { src: thumbAi317, src634: thumbAi634, placeholder: "#909499" },
+  ai: { src: thumbAi317, src634: thumbAi634, placeholder: "#909499" },
+  cybersecurity: { src: thumbCyber317, src634: thumbCyber634, placeholder: "#66686d" },
+};
+const gambarFor = (cat) =>
+  GAMBAR_KATEGORI[norm(cat.slug)] || GAMBAR_KATEGORI[norm(cat.name)] || null;
 
 const HEADING_LIKES = "Kategori yang paling banyak disukai";
 
@@ -135,12 +203,77 @@ function buildCategoryData(projects) {
   return { items: items.slice(0, 8) };
 }
 
+function KategoriGambar({ src, src634, placeholder, eager, priority, onReady }) {
+  const [loaded, setLoaded] = useState(false);
+  const [cached, setCached] = useState(false);
+
+  const tandai = useCallback((img, dariCache) => {
+    if (!img) return;
+    if (typeof img.decode === "function") {
+      try { img.decode().catch(() => {}); } catch (error) { void error; }
+    }
+    if (dariCache) setCached(true);
+    setLoaded(true);
+    onReady?.();
+  }, [onReady]);
+
+  const pasangRef = useCallback((img) => {
+    if (img && img.complete && img.naturalWidth > 0) tandai(img, true);
+  }, [tandai]);
+
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className={`kp-placeholder${loaded ? " is-hidden" : ""}${cached ? " is-cached" : ""}`}
+        style={{ backgroundColor: placeholder || "#cbd5e1" }}
+      />
+      <img
+        ref={pasangRef}
+        className={`kp-img${loaded ? " is-loaded" : ""}${cached ? " is-cached" : ""}`}
+        src={src}
+        srcSet={src634 ? `${src} 317w, ${src634} 634w` : undefined}
+        sizes={src634 ? CARD_SIZES : undefined}
+        alt=""
+        draggable={false}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        width={317}
+        height={428}
+        onLoad={(event) => tandai(event.currentTarget, false)}
+      />
+    </>
+  );
+}
+
 export default function KategoriPopuler() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [fallback, setFallback] = useState(false);
+
+  const [sectionRef, inView] = useInView();
+  const [firstTwoReady, setFirstTwoReady] = useState(false);
+  const [forceReady, setForceReady] = useState(false);
+  const siapRef = useRef(new Set());
+  const tandaiGambarSiap = useCallback((i) => {
+    siapRef.current.add(i);
+    if (siapRef.current.has(0) && siapRef.current.has(1)) {
+      queueMicrotask(() => setFirstTwoReady(true));
+    }
+  }, []);
 
   const [page, setPage] = useState(0);
+  // CATHOVER-START
+  const [catHoverIndex, setCatHoverIndex] = useState(null);
+  const catHoverRef = useRef(null);
+  const catMoveHover = useCallback((next) => {
+    if (catHoverRef.current === next) return;
+    catHoverRef.current = next;
+    setCatHoverIndex(next);
+  }, []);
+  const catClearHover = useCallback(() => catMoveHover(null), [catMoveHover]);
+  // CATHOVER-END
 
   function perView(w) {
     return w >= 1280 ? 5 : w >= 1024 ? 4 : w >= 768 ? 3 : w >= 640 ? 2 : 1;
@@ -168,27 +301,22 @@ export default function KategoriPopuler() {
 
   useEffect(() => {
     let cancelled = false;
+    const cached = bacaCacheKategori();
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      setProjects(cached?.projects || STATIC_KATEGORI_PROJECTS);
+      setFallback(!cached);
+      setLoading(false);
+    });
 
-    (async () => {
-      setLoading(true);
-      setError(false);
-
-      try {
-        const res = await api.get("/projects", {
-          params: { status: "published", limit: 100 },
-        });
-        const data = res.data?.data?.items || res.data?.data || [];
-
+    ambilKategoriProjects()
+      .then((data) => {
         if (cancelled) return;
         setProjects(Array.isArray(data) ? data : []);
-      } catch {
-        if (cancelled) return;
-        setProjects([]);
-        setError(true);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    })();
+        setFallback(false);
+        setLoading(false);
+      })
+      .catch(() => {});
 
     return () => {
       cancelled = true;
@@ -200,12 +328,16 @@ export default function KategoriPopuler() {
     window.addEventListener("resize", handler);
     return () => window.removeEventListener("resize", handler);
   }, []);
+  useEffect(() => {
+    if (!inView || firstTwoReady || forceReady) return undefined;
+    const id = setTimeout(() => setForceReady(true), 350);
+    return () => clearTimeout(id);
+  }, [inView, firstTwoReady, forceReady]);
 
   const { items } = useMemo(
     () => buildCategoryData(projects),
     [projects],
   );
-
   const total = items.length;
   const maxIndex = Math.max(0, total - n);
   const pages = Math.max(1, Math.ceil(total / n));
@@ -384,8 +516,12 @@ export default function KategoriPopuler() {
     };
   }, []);
 
-  if (error) return null;
   if (!loading && items.length === 0) return null;
+
+  const entered = inView && (firstTwoReady || forceReady);
+  const selesaiReveal = (event) => {
+    if (event.propertyName === "translate") event.currentTarget.classList.add("is-settled");
+  };
 
   return (
     <>
@@ -467,12 +603,7 @@ export default function KategoriPopuler() {
               --kp-n: 1;
             }
           }
-          .kp-card {
-            flex: 0 0 calc((100% - (var(--kp-n) - 1) * var(--kp-gap)) / var(--kp-n)) !important;
-            width: auto !important;
-            min-width: 0 !important;
-            max-width: none !important;
-          }
+
           .kp-lihat {
             transition: background-color 200ms ease;
           }
@@ -563,7 +694,14 @@ export default function KategoriPopuler() {
           }
         `}
       </style>
-      <section className="kp" aria-labelledby="kp-title" style={{ paddingTop: 0, paddingBottom: 24 }}>
+      <section
+        ref={sectionRef}
+        className={`kp${entered ? " is-in" : ""}`}
+        aria-labelledby="kp-title"
+        style={{ paddingTop: 0, paddingBottom: 24 }}
+        onMouseLeave={catClearHover}
+      >
+        {/* CATHOVER */}
         <div className="kp-wrap">
           <div
             className="kp-head"
@@ -579,35 +717,47 @@ export default function KategoriPopuler() {
              }}
            >
              <div>
-              <span
-                style={{
-                  display: "inline-block",
-                  backgroundColor: "#f1f5f9",
-                  border: "1px solid #e2e8f0",
-                  borderRadius: "999px",
-                  fontSize: 13,
-                  fontWeight: 500,
-                  color: "#334155",
-                  padding: "4px 12px",
-                  marginBottom: 16,
-                }}
+                            <div
+                className="kp-reveal"
+                style={{ "--d": "0ms" }}
+                onTransitionEnd={selesaiReveal}
               >
-                Kategori Unggulan
-              </span>
-              <h2
-                id="kp-title"
-                className="kp-title"
-                style={{
-                  fontWeight: 500,
-                  letterSpacing: "-0.02em",
-                  lineHeight: 1.1,
-                  color: "#0f172a",
-                  fontSize: 36,
-                }}
+                <span
+                  style={{
+                    display: "inline-block",
+                    backgroundColor: "#f1f5f9",
+                    border: "1px solid #e2e8f0",
+                    borderRadius: "999px",
+                    fontSize: 13,
+                    fontWeight: 500,
+                    color: "#334155",
+                    padding: "4px 12px",
+                    marginBottom: 16,
+                  }}
+                >
+                  Kategori Unggulan
+                </span>
+              </div>
+                            <div
+                className="kp-reveal"
+                style={{ "--d": "0ms" }}
+                onTransitionEnd={selesaiReveal}
               >
-                Buka karya dari kategori{" "}
-                <span style={{ color: "var(--color-accent-primary)" }}>favoritmu</span>
-              </h2>
+                <h2
+                  id="kp-title"
+                  className="kp-title"
+                  style={{
+                    fontWeight: 500,
+                    letterSpacing: "-0.02em",
+                    lineHeight: 1.1,
+                    color: "#0f172a",
+                    fontSize: 36,
+                  }}
+                >
+                  Buka karya dari kategori{" "}
+                  <span style={{ color: "var(--color-accent-primary)" }}>favoritmu</span>
+                </h2>
+              </div>
             </div>
             <div
               className="kp-head-right"
@@ -621,19 +771,25 @@ export default function KategoriPopuler() {
                 textAlign: "right",
               }}
             >
-              <p
-                className="kp-geser"
-                style={{
-                  margin: 0,
-                  fontSize: 14,
-                  lineHeight: 1.5,
-                  color: "#64748b",
-                  textAlign: "right",
-                  whiteSpace: "nowrap",
-                }}
+                            <div
+                className="kp-reveal"
+                style={{ "--d": "80ms" }}
+                onTransitionEnd={selesaiReveal}
               >
-                Geser untuk melihat kategori lainnya dan klik untuk membuka karyanya.
-              </p>
+                <p
+                  className="kp-geser"
+                  style={{
+                    margin: 0,
+                    fontSize: 14,
+                    lineHeight: 1.5,
+                    color: "#64748b",
+                    textAlign: "right",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Geser untuk melihat kategori lainnya dan klik untuk membuka karyanya.
+                </p>
+              </div>
             </div>
           </div>
         <div
@@ -669,30 +825,74 @@ export default function KategoriPopuler() {
             }}
           >
             {loading
-              ? Array.from({ length: 4 }, (_, i) => (
-                  <div
-                    className="kp-card"
-                    aria-hidden="true"
-                    key={`kp-placeholder-${i}`}
-                  />
-                ))
-              : items.map((category) => (
+              ? Array.from({ length: n }, (_, i) => {
+                  const warna =
+                    GAMBAR_KATEGORI[
+                      norm(STATIC_KATEGORI_PROJECTS[i]?.Category?.slug)
+                    ]?.placeholder || "#cbd5e1";
+                  return (
+                    <div
+                      className="kp-reveal kp-card-reveal"
+                      style={{
+                        "--d": `${i < Math.min(n, 5) ? 120 + 80 * i : 0}ms`,
+                      }}
+                      onTransitionEnd={selesaiReveal}
+                      key={`kp-placeholder-${i}`}
+                    >
+                      <div
+                        className="kp-card"
+                        aria-hidden="true"
+                        style={{ "--kp-placeholder": warna }}
+                      >
+                        <span
+                          className="kp-placeholder"
+                          style={{ backgroundColor: warna }}
+                        />
+                        <span className="kp-sk-copy">
+                          <span className="kp-sk-name" />
+                          <span className="kp-sk-sub" />
+                        </span>
+                        <span className="kp-sk-visits" />
+                        <span className="kp-sk-arrow" />
+                      </div>
+                    </div>
+                  );
+                })
+              : items.map((category, i) => {
+                  const gambar = gambarFor(category);
+                  const placeholder = gambar?.placeholder || "#cbd5e1";
+                  return (
+                    <div
+                      className="kp-reveal kp-card-reveal"
+                      style={{ "--d": `${i < Math.min(n, 5) ? 120 + 80 * i : 0}ms` }}
+                      onTransitionEnd={selesaiReveal}
+                      key={category.key}
+                    >
                   <Link
+                    onMouseEnter={() => catMoveHover(i)}
+                    data-cathover-dim={catHoverIndex !== null && catHoverIndex !== i ? "true" : undefined}
                     className="kp-card"
-                    to={`/karya/${category.slug}`}
+                      style={{
+                        flex: "1 1 auto",
+                        width: "100%",
+                        minWidth: 0,
+                        maxWidth: "none",
+                        "--kp-placeholder": placeholder,
+                      }}
+                    to={`/karya/produk-unggulan/${category.slug}`}
                     aria-label={category.name}
-                    key={category.key}
                     draggable={false}
                   >
+                    {/* CATHOVER */}
                   {category.img ? (
-                    <img
-                      className="kp-img"
-                      src={thumbFor(category) ?? category.img}
-                      alt=""
-                      draggable={false}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                      <KategoriGambar
+                        src={(gambar?.src || thumbFor(category)) ?? category.img}
+                        src634={gambar?.src634}
+                        placeholder={placeholder}
+                        eager={i < 5}
+                        priority={i < 2}
+                        onReady={() => tandaiGambarSiap(i)}
+                      />
                   ) : null}
                   <span
                     className="kp-scrim"
@@ -711,9 +911,13 @@ export default function KategoriPopuler() {
                       <span className="kp-sub">{category.desc}</span>
                     ) : null}
                   </span>
-                  <span className="kp-visits">
-                    {Number(category.visits) || 0} kunjungan
-                  </span>
+                  {fallback ? (
+                    <span className="kp-sk-visits" />
+                  ) : (
+                    <span className="kp-visits">
+                      {Number(category.visits) || 0} kunjungan
+                    </span>
+                  )}
                   <span
                     className="kp-arrow"
                     style={{
@@ -743,7 +947,9 @@ export default function KategoriPopuler() {
                     />
                   </span>
                 </Link>
-              ))}
+                    </div>
+                  );
+                })}
           </div>
         </div>
         {pages > 1 ? (

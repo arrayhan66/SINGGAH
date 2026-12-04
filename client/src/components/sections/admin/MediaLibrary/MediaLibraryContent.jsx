@@ -57,9 +57,7 @@ export default function MediaLibraryContent({
         </div>
       )}
 
-      {loading ? (
-        <AdminMediaSkeleton view={view} />
-      ) : filtered.length === 0 ? (
+      {loading ? null : filtered.length === 0 ? (
         <div className="admin-empty-news animate-fade-in-up flex flex-col items-center gap-4 rounded-2xl border border-dashed border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] py-16 text-center">
           <div className="rounded-full bg-slate-800/50 p-4 ring-1 ring-slate-700/50">
             <Image className="h-8 w-8 text-slate-500" />

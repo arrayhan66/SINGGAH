@@ -96,7 +96,7 @@ function NotificationDetailModal({ notif, onClose, onNavigate }) {
             subtitle: d.category ? `Karya • ${d.category}` : "Karya",
             path: isAdmin
               ? `/admin/karya/edit/${d.slug || d.id}`
-              : `/karya/${d.category || ""}/${d.slug || d.id}`,
+              : `/karya/produk-unggulan/${d.category || ""}/${d.slug || d.id}`,
           });
         } else if (referenceType === "news") {
           setReference({
@@ -152,7 +152,7 @@ function NotificationDetailModal({ notif, onClose, onNavigate }) {
     : referenceType === "project"
       ? isAdmin
         ? "/admin/karya"
-        : "/karya"
+        : "/karya/produk-unggulan"
       : referenceType === "news"
         ? isAdmin
           ? "/admin/berita"

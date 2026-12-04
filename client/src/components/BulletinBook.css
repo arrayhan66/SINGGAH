@@ -490,8 +490,8 @@
 /* panah samping */
 .bk-nav {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 50% !important;
+  transform: translateY(-50%) !important;
   width: 48px;
   height: 72px;
   display: grid;
@@ -779,3 +779,89 @@
 .bk.is-fs .bk-controls .bk-btn {
   display: none;
 }
+
+/* BKVIEW-START */
+.bk.is-fs {
+  background-color: transparent !important;
+  background-image: var(--bk-view-bg, none) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  padding: 24px !important;
+}
+.bk.is-fs .bk-player .bk-stage {
+  align-items: flex-start !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.bk.is-fs .bk-host {
+  width: min(calc(100vw - 176px), calc((100vh - 108px) * var(--bk-ar) * var(--bk-zoom, 1)), calc(100% * var(--bk-zoom, 1))) !important;
+}
+.bk.is-fs .bk-stage .bk-nav {
+  --fs-half: min(calc(50vw - 88px), calc((100vh - 108px) * var(--bk-view-ar, 1.4166) * var(--bk-zoom, 1) * 0.5));
+  top: calc((100vh - 108px) / 2) !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+.bk.is-fs .bk-stage .bk-nav-prev {
+  left: max(8px, calc(50% - var(--fs-half) - 52px)) !important;
+  right: auto !important;
+}
+.bk.is-fs .bk-stage .bk-nav-next,
+.bk.is-fs .bk-stage .bk-host[data-edge="start"] ~ .bk-nav-next,
+.bk.is-fs .bk-stage .bk-host[data-edge="end"] ~ .bk-nav-next {
+  right: max(8px, calc(50% - var(--fs-half) - 52px)) !important;
+  left: auto !important;
+}
+.bk.is-fs .bk-stage .bk-host[data-edge="start"] ~ .bk-nav-prev,
+.bk.is-fs .bk-stage .bk-host[data-edge="end"] ~ .bk-nav-prev {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  .bk.is-fs {
+    padding: 12px 8px !important;
+  }
+  .bk.is-fs .bk-host {
+    width: min(92vw, calc((100vh - 140px) * var(--bk-ar) * var(--bk-zoom, 1)), calc(100% * var(--bk-zoom, 1))) !important;
+  }
+  .bk.is-fs .bk-stage .bk-nav {
+    top: 66% !important;
+  }
+  .bk.is-fs .bk-stage .bk-nav-prev,
+  .bk.is-fs .bk-stage .bk-nav-next {
+    display: block !important;
+  }
+}
+/* BKVIEW-END */
+/* BKARROW-START */
+html body .bl-card-stage .bk .bk-host {
+  position: relative;
+}
+html body .bl-card-stage .bk .bk-arrow-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+html body .bl-card-stage .bk .bk-host .bk-arrow-wrap .bk-nav {
+  position: absolute;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  pointer-events: auto !important;
+}
+html body .bl-card-stage .bk .bk-host .bk-arrow-wrap .bk-nav-prev {
+  right: calc(100% + 8px) !important;
+  left: auto !important;
+}
+html body .bl-card-stage .bk .bk-host .bk-arrow-wrap .bk-nav-next {
+  left: calc(100% + 8px) !important;
+  right: auto !important;
+}
+html body .bl-card-stage .bk .bk-host[data-edge="start"] .bk-arrow-wrap .bk-nav-prev {
+  display: none !important;
+}
+html body .bl-card-stage .bk .bk-host[data-edge="end"] .bk-arrow-wrap .bk-nav-next {
+  display: none !important;
+}
+/* BKARROW-END */

@@ -44,7 +44,7 @@ function NavbarUser() {
 
   const menuItems = [
     { to: "/", label: "Beranda", icon: Home },
-    { to: "/karya", label: "Karya", icon: LayoutGrid },
+    { to: "/karya/produk-unggulan", label: "Karya", icon: LayoutGrid },
     ...(tipe !== "umum"
       ? [{ to: "/upload", label: "Upload Karya", icon: UploadCloud }]
       : []),

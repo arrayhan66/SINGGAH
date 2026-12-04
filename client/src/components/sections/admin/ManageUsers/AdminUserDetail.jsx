@@ -62,7 +62,7 @@ function AdminUserDetail() {
   }
 
   if (loading) {
-    return <AdminUserDetailSkeleton />
+    return null
   }
 
   if (!user && !deletedName) {

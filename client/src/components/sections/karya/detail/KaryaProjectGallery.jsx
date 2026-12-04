@@ -37,7 +37,7 @@ function KaryaProjectGallery({
     if (location.key !== "default") {
       navigate(-1);
     } else {
-      navigate(`/karya/${slug}`);
+      navigate(`/karya/produk-unggulan/${slug}`);
     }
   }
 

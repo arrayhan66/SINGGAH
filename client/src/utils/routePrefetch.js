@@ -1,6 +1,5 @@
 const loaders = {
-  "/": () => import("../pages/Home/Home"),
-  "/karya": () => import("../pages/Karya/Karya"),
+  "/karya/produk-unggulan": () => import("../pages/Karya/Karya"),
   "/upload": () => import("../pages/user/Upload/Upload"),
   "/about": () => import("../pages/About/About"),
   "/berita": () => import("../pages/News/News"),

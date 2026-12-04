@@ -68,7 +68,7 @@ export default function SettingsForm({
               />
             )}
             {loading
-              ? "Memuat..."
+              ? null
               : saving
                 ? "Menyimpan..."
                 : "Simpan Pengaturan"}

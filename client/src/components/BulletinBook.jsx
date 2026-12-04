@@ -4,6 +4,9 @@ import * as pdfjsLib from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import pdfUrl from "../assets/pdf-files/bulletin-terbaru.pdf?url";
 import "./BulletinBook.css";
+// BKVIEW-START
+import bkViewBg from "../assets/images/bg-cover/background-flipbook.jpg";
+// BKVIEW-END
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -14,6 +17,10 @@ const ZOOM_MIN = 1;
 const ZOOM_MAX = 2;
 const ZOOM_STEP = 0.25;
 const IS_DEV = import.meta.env.DEV;
+
+// BKARROW-START
+// Panah sekarang diposisikan oleh pembungkus .bk-arrow-wrap di dalam host.
+// BKARROW-END
 
 async function probe(url) {
   try {
@@ -82,6 +89,10 @@ export default function BulletinBook() {
     const imgs = [];
     const tried = new Set();
 
+    // BKVIEW-START
+    if (rootRef.current) rootRef.current.style.setProperty("--bk-view-bg", `url("${bkViewBg}")`);
+    // BKVIEW-END
+
     const applyLayout = () => {
       const stage = stageRef.current;
       const host = hostRef.current;
@@ -91,8 +102,12 @@ export default function BulletinBook() {
         stage.clientWidth - parseFloat(cs.paddingLeft || "0") - parseFloat(cs.paddingRight || "0");
       const portrait = inner * zoomRef.current < MIN_W * 2;
       host.style.setProperty("--bk-ar", String(portrait ? ratio : ratio * 2));
+      // BKVIEW-START
+      if (rootRef.current) rootRef.current.style.setProperty("--bk-view-ar", String(portrait ? ratio : ratio * 2));
+      // BKVIEW-END
       host.classList.toggle("bk-portrait", portrait);
     };
+
 
     const relayout = () => {
       applyLayout();
@@ -237,14 +252,20 @@ export default function BulletinBook() {
           document.querySelectorAll(".bk-host").forEach(function(h){ h.style.setProperty("--bk-prog", String(last > 0 ? Math.min(1, Math.max(0, idx / last)) : 0)); });
         };
         syncEdgeRef.current = syncEdge;
+        pf.on("init", () => {
+        });
         pf.on("flip", (e) => {
           setPageInput(String(e.data + 1));
           setCurPage(e.data + 1);
           want(e.data);
+          syncEdge(e.data);
+        });
+        pf.on("changeState", () => {
           syncEdge();
         });
-        pf.on("changeState", syncEdge);
-        pf.on("changeOrientation", syncEdge);
+        pf.on("changeOrientation", () => {
+          syncEdge();
+        });
         syncEdge();
 
         apiRef.current = {
@@ -332,7 +353,7 @@ export default function BulletinBook() {
           : `Halaman ${curPage}–${Math.min(curPage + 1, total)} dari ${total}`;
 
   return (
-    <div ref={rootRef} className={`bk${isFs ? " is-fs" : ""}`}>
+    <div ref={rootRef} className={`bk${isFs ? " is-fs" : ""}`} data-bk-edge={edge}>
       <div className="bk-player">
         <div className="bk-top">
           <span className="bk-title">Buletin terbaru</span>
@@ -347,33 +368,36 @@ export default function BulletinBook() {
           onKeyDown={onKey}
           aria-label="Buku buletin interaktif"
         >
-          <div ref={hostRef} className="bk-host" data-edge={edge} />
-          {status === "ready" && (
-            <>
-              <button
-                type="button"
-                className="bk-nav bk-nav-prev"
-                aria-label="Halaman sebelumnya"
-                disabled={atStart}
-                onClick={() => apiRef.current && apiRef.current.prev()}
-              >
-                <Icon>
-                  <path d="M15 18l-6-6 6-6" />
-                </Icon>
-              </button>
-              <button
-                type="button"
-                className="bk-nav bk-nav-next"
-                aria-label="Halaman berikutnya"
-                disabled={atEnd}
-                onClick={() => apiRef.current && apiRef.current.next()}
-              >
-                <Icon>
-                  <path d="M9 18l-6-6-6-6" />
-                </Icon>
-              </button>
-            </>
-          )}
+          <div ref={hostRef} className="bk-host" data-edge={edge}>
+            {/* BKARROW-START */}
+            {status === "ready" && (
+              <div className="bk-arrow-wrap">
+                <button
+                  type="button"
+                  className="bk-nav bk-nav-prev"
+                  aria-label="Halaman sebelumnya"
+                  disabled={atStart}
+                  onClick={() => apiRef.current && apiRef.current.prev()}
+                >
+                  <Icon>
+                    <path d="M15 18l-6-6 6-6" />
+                  </Icon>
+                </button>
+                <button
+                  type="button"
+                  className="bk-nav bk-nav-next"
+                  aria-label="Halaman berikutnya"
+                  disabled={atEnd}
+                  onClick={() => apiRef.current && apiRef.current.next()}
+                >
+                  <Icon>
+                    <path d="M9 18l-6-6-6-6" />
+                  </Icon>
+                </button>
+              </div>
+            )}
+            {/* BKARROW-END */}
+          </div>
           {status === "loading" && (
             <div className="bk-overlay" role="status">
               Memuat buletin…

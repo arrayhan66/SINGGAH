@@ -92,16 +92,7 @@ function DashboardActivityFeed() {
         </h2>
       </div>
 
-      {loading ? (
-        <div className="flex flex-col gap-3">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-[64px] animate-pulse rounded-xl border border-white/[0.06] bg-white/[0.04]"
-            />
-          ))}
-        </div>
-      ) : visibleActivities.length === 0 ? (
+      {loading ? null : visibleActivities.length === 0 ? (
         <div className="mt-6 flex flex-col items-center gap-2 py-6 text-center">
           <Activity className="h-8 w-8 text-slate-500" />
           <p className="text-sm text-slate-400">

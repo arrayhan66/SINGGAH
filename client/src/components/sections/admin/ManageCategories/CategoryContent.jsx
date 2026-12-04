@@ -19,7 +19,7 @@ export default function CategoryContent({
   activeCount,
 }) {
   if (loading) {
-    return <AdminCategoriesSkeleton />
+    return null
   }
 
   if (filtered.length === 0) {

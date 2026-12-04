@@ -111,9 +111,7 @@ function MyKaryaSection() {
           <MyKaryaHero />
 
           <div className="mt-8 sm:mt-10 md:mt-12 2xl:mt-14 3xl:mt-16 4xl:mt-20">
-            {loading ? (
-              <MyKaryaFilterSkeleton />
-            ) : (
+            {loading ? null : (
               <MyKaryaFilter
                 search={search}
                 onSearchChange={handleSearchChange}
@@ -133,9 +131,7 @@ function MyKaryaSection() {
         <DustBackground />
 
         <div className="mx-auto max-w-7xl px-5 sm:px-8 relative 2xl:max-w-[1440px] 2xl:px-12 3xl:max-w-[1800px] 3xl:px-16 4xl:max-w-[2200px] 4xl:px-20">
-          {loading ? (
-            <MyKaryaPageSkeleton />
-          ) : (
+          {loading ? null : (
             <>
               {filteredData.length === 0 ? (
                 <div className="mt-4 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700/60 bg-slate-800/20 py-16 sm:mt-6 sm:py-24 2xl:mt-8 2xl:py-32 3xl:mt-10 3xl:py-40 4xl:mt-12 4xl:py-48">

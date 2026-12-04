@@ -80,20 +80,7 @@ function AdminBeritaPreview() {
   }, [item?.image])
 
   if (!detailLoaded) {
-    return (
-      <section className="relative min-h-screen bg-brand-dark pt-16 pb-16">
-        <div className="relative z-10 mx-auto max-w-2xl px-4">
-          <div className="h-4 w-24 animate-pulse rounded bg-slate-700/60" />
-          <div className="mt-4 h-9 w-3/4 animate-pulse rounded bg-slate-700/60" />
-          <div className="mt-6 h-56 w-full animate-pulse rounded-2xl bg-slate-700/40" />
-          <div className="mt-6 space-y-3">
-            <div className="h-4 w-full animate-pulse rounded bg-slate-700/50" />
-            <div className="h-4 w-full animate-pulse rounded bg-slate-700/50" />
-            <div className="h-4 w-2/3 animate-pulse rounded bg-slate-700/50" />
-          </div>
-        </div>
-      </section>
-    )
+    return null
   }
 
   if (!item) {

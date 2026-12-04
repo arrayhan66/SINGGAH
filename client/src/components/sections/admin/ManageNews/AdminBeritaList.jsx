@@ -73,7 +73,7 @@ function AdminBeritaList({ search, statusFilter }) {
     <div className="px-4 md:px-6 lg:px-8 pt-6 md:pt-8 pb-12 md:pb-16">
       <div className="flex flex-col gap-5">
         {loading && beritaList.length === 0 ? (
-          <AdminNewsListSkeleton />
+          null
         ) : filteredBerita.length === 0 ? (
           <div className="admin-empty-news animate-fade-in-up flex flex-col items-center gap-4 rounded-2xl border border-dashed border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] py-16 text-center">
             <div className="rounded-full bg-slate-800/50 p-4 ring-1 ring-slate-700/50">

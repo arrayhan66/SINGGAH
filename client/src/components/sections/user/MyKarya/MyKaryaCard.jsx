@@ -68,7 +68,7 @@ function MyKaryaCard({ karya, onDeleteClick, isDosen = false, isDeleting = false
   function handleDetail(e) {
     if (e) e.stopPropagation();
     if (projectSlug) {
-      navigate(`/karya/${categorySlug}/${projectSlug}`);
+      navigate(`/karya/produk-unggulan/${categorySlug}/${projectSlug}`);
     }
   }
 

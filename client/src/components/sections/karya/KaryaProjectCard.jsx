@@ -192,7 +192,7 @@ function KaryaProjectCard({ project }) {
           </button>
 
           <Link
-            to={`/karya/${categorySlug}/${projectKey}`}
+            to={`/karya/produk-unggulan/${categorySlug}/${projectKey}`}
             onClick={(e) => e.stopPropagation()}
             className="flex cursor-pointer items-center gap-1.5 transition-colors hover:text-cyan-400"
           >
@@ -215,7 +215,7 @@ function KaryaProjectCard({ project }) {
         {/* Button */}
         <div className="mt-auto pt-4 sm:pt-5 md:pt-6 lg:pt-7 3xl:pt-8 4xl:pt-10">
           <Link
-            to={`/karya/${categorySlug}/${projectKey}`}
+            to={`/karya/produk-unggulan/${categorySlug}/${projectKey}`}
             className="group/btn flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-xs font-semibold text-slate-900 transition-colors duration-300 hover:bg-slate-200 sm:py-3 sm:text-sm md:text-sm lg:py-3.5 lg:text-base 3xl:py-4 3xl:text-base 4xl:py-5 4xl:text-lg"
           >
             Lihat Detail

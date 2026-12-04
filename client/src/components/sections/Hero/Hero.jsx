@@ -1,12 +1,13 @@
-import { lazy, Suspense } from "react";
+/* NOENTER2-START */
 import HeroStats from "./HeroStats";
 import HeroRays from "./HeroRays";
 import HeroIntro from "./HeroIntro";
 import KategoriPopuler from "../KategoriPopuler";
 import PenelitianPkmPanel from "../PenelitianPkmPanel";
 import Bulletin from "../../Bulletin";
-const DosenCarousel = lazy(() => import("../DosenCarousel"));
-const FaqSection = lazy(() => import("../FaqSection"));
+import DosenCarousel from "../DosenCarousel";
+import FaqSection from "../FaqSection";
+/* NOENTER2-END */
 
 function Hero() {
   return (
@@ -74,10 +75,10 @@ function Hero() {
 
       <PenelitianPkmPanel />
       <Bulletin />
-      <Suspense fallback={null}>
-        <DosenCarousel />
-        <FaqSection />
-      </Suspense>
+      {/* NOENTER2-START */}
+      <DosenCarousel />
+      <FaqSection />
+      {/* NOENTER2-END */}
     </section>
   );
 }

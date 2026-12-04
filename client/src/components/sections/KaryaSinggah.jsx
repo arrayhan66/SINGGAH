@@ -82,14 +82,14 @@ function coverOf(project) {
 }
 
 function projectHref(project) {
-  if (!project) return "/karya";
+  if (!project) return "/karya/produk-unggulan";
   const category =
     project.Category?.slug ||
     (typeof project.category === "string"
       ? project.category
       : project.category?.slug);
   const key = project.slug || project.id;
-  return category && key ? `/karya/${category}/${key}` : "/karya";
+  return category && key ? `/karya/produk-unggulan/${category}/${key}` : "/karya/produk-unggulan";
 }
 
 function slideOffset(i, index, total) {

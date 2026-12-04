@@ -123,9 +123,7 @@ function AdminUserList({ search, statusFilter }) {
   return (
     <div className="px-4 md:px-6 lg:px-8 pt-4 pb-12">
       <div className="flex flex-col gap-5">
-        {loading ? (
-          <AdminUsersSkeleton />
-        ) : filteredUsers.length === 0 ? (
+        {loading ? null : filteredUsers.length === 0 ? (
           <div className="admin-empty-users animate-fade-in-up flex flex-col items-center gap-4 rounded-2xl border border-dashed border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] py-20 text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-slate-800/50 ring-1 ring-slate-700/50">
               <UserSearch className="h-7 w-7 text-slate-400" />

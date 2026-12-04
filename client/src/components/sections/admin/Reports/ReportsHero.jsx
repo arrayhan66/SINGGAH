@@ -23,9 +23,7 @@ export default function ReportsHero({ stats, loading, viewYear, years, onYearCha
           </div>
 
           <div className="flex items-center gap-3">
-            {loading && (
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-cyan-400/30 border-t-cyan-400" />
-            )}
+            {null}
             <label className="flex items-center gap-2 text-xs font-medium text-slate-400">
               Tahun
               <select

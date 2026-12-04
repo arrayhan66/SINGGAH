@@ -241,7 +241,7 @@ function HeroKaryaShowcase() {
 
   const openDetail = () => {
     if (!preview) return;
-    navigate(`/karya/${preview.categorySlug}/${preview.slug || preview.id}`);
+    navigate(`/karya/produk-unggulan/${preview.categorySlug}/${preview.slug || preview.id}`);
   };
 
   const handleCardClick = (off) => {

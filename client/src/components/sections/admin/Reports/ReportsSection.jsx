@@ -15,7 +15,7 @@ export default function ReportsSection() {
   } = useReports()
 
   if (loading) {
-    return <AdminReportsSkeleton />
+    return null
   }
 
   return (

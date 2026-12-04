@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect } from "react"
-import { Routes, Route } from "react-router-dom"
+// ROUTEKARYA-START
+import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom"
+// ROUTEKARYA-END
 import { useTheme } from "../context/ThemeContext"
 import { ProtectedRoute } from "./ProtectedRoute"
 import { GuestRoute } from "./GuestRoute"
@@ -8,8 +10,8 @@ import RoleSplit from "./RoleSplit"
 import ScrollToTop from "../components/layout/ScrolltoTop"
 import { prefetch } from "../utils/prefetch"
 
+import Home from "../pages/Home/Home"
 const Hall = lazy(() => import("../pages/Hall/Hall"))
-const Home = lazy(() => import("../pages/Home/Home"))
 const News = lazy(() => import("../pages/News/News"))
 const NewsDetail = lazy(() => import("../pages/News/NewsDetail"))
 const About = lazy(() => import("../pages/About/About"))
@@ -18,10 +20,26 @@ const Faq = lazy(() => import("../pages/Faq/Faq"))
 const Dosen = lazy(() => import("../pages/Dosen/DaftarDosen"))
 const Visitasi = lazy(() => import("../pages/Visitasi/Visitasi"))
 const TurVirtual = lazy(() => import("../pages/Akademik/TurVirtual"))
+const PenelitianKegiatan = lazy(() => import("../pages/Penelitian/Kegiatan"))
 const NotFound = lazy(() => import("../pages/NotFound/NotFound"))
 const Karya = lazy(() => import("../pages/Karya/Karya"))
 const KaryaDetail = lazy(() => import("../pages/Karya/KaryaDetail"))
 const KaryaProjectDetail = lazy(() => import("../pages/Karya/KaryaProjectDetail"))
+// ROUTEKARYA-START
+const PublikasiIlmiah = lazy(() => import("../pages/Karya/PublikasiIlmiah"))
+
+function RedirectKarya() {
+  const { slug, projectSlug } = useParams()
+  const { search, hash } = useLocation()
+  if (slug === "publikasi-ilmiah") return <NotFound />
+  const to = projectSlug
+    ? `/karya/produk-unggulan/${slug}/${projectSlug}${search}${hash}`
+    : slug
+      ? `/karya/produk-unggulan/${slug}${search}${hash}`
+      : `/karya/produk-unggulan${search}${hash}`
+  return <Navigate to={to} replace />
+}
+// ROUTEKARYA-END
 const Login = lazy(() => import("../pages/auth/Login/Login"))
 const ForgotPassword = lazy(() => import("../pages/auth/ForgotPassword/ForgotPassword"))
 const Register = lazy(() => import("../pages/auth/Register/Register"))
@@ -55,7 +73,6 @@ function AppRouter() {
 
   useEffect(() => {
     prefetch(
-      () => import("../pages/Home/Home"),
       () => import("../pages/Karya/Karya"),
       () => import("../pages/News/News"),
       () => import("../pages/About/About"),
@@ -87,12 +104,18 @@ function AppRouter() {
         <Routes>
         {/* === VISITOR ROUTES === */}
         <Route path="/" element={<Home />} />
-        <Route path="/karya" element={<Karya />} />
-        <Route path="/karya/:slug" element={<KaryaDetail />} />
+        {/* ROUTEKARYA */}
+        <Route path="/karya" element={<RedirectKarya />} />
+        <Route path="/karya/produk-unggulan" element={<Karya />} />
+        <Route path="/karya/produk-unggulan/:slug" element={<KaryaDetail />} />
         <Route
-          path="/karya/:slug/:projectSlug"
+          path="/karya/produk-unggulan/:slug/:projectSlug"
           element={<KaryaProjectDetail />}
         />
+        <Route path="/karya/publikasi-ilmiah" element={<PublikasiIlmiah />} />
+        <Route path="/karya/:slug" element={<RedirectKarya />} />
+        <Route path="/karya/:slug/:projectSlug" element={<RedirectKarya />} />
+        {/* ROUTEKARYA */}
         <Route path="/about" element={<About />} />
         <Route path="/kebanggaan" element={<Kebanggaan />} />
         <Route path="/faq" element={<Faq />} />
@@ -100,6 +123,7 @@ function AppRouter() {
         <Route path="/visitasi" element={<Visitasi />} />
         <Route path="/akademik/tur-virtual" element={<TurVirtual />} />
         <Route path="/akademik/dosen" element={<Dosen />} />
+        <Route path="/penelitian/kegiatan" element={<PenelitianKegiatan />} />
         <Route
           path="/hall"
           element={

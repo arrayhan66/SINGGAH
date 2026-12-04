@@ -52,7 +52,7 @@ function ProjectDetailModal({ project, categoryTitle, onClose }) {
     ]),
   ).filter(Boolean)
 
-  const detailPath = `/karya/${categorySlug}/${project.slug || project.id}`
+  const detailPath = `/karya/produk-unggulan/${categorySlug}/${project.slug || project.id}`
   const shareLink = `${window.location.origin}${detailPath}`
   const shareImage = imageUrl(gallery[0] || project.thumbnail)
 

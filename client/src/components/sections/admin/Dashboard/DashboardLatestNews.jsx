@@ -79,23 +79,7 @@ function DashboardLatestNews() {
         </button>
       </div>
 
-      {loading ? (
-        <div className="mt-4 flex flex-col gap-3">
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
-              className="flex flex-col gap-3 rounded-[14px] border border-white/10 bg-white/[0.04] p-3 sm:flex-row sm:items-center"
-              style={{ minHeight: 90 }}
-            >
-              <div className="aspect-video w-full shrink-0 animate-pulse rounded-lg bg-white/10 sm:h-[84px] sm:w-[150px]" />
-              <div className="min-w-0 flex-1 space-y-2">
-                <div className="h-4 w-2/3 animate-pulse rounded bg-white/10" />
-                <div className="h-3 w-1/3 animate-pulse rounded bg-white/10" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : latestNews.length === 0 ? (
+      {loading ? null : latestNews.length === 0 ? (
         <div className="mt-6 flex flex-col items-center gap-2 py-6 text-center">
           <BookOpen className="h-8 w-8 text-slate-500" />
           <p className="text-sm text-slate-400">

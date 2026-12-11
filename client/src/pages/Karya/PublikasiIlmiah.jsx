@@ -6,13 +6,11 @@ import { Search } from "lucide-react"
 import MainLayout from "../../layouts/MainLayout"
 import "../../styles/karya-light.css"
 import "./PublikasiIlmiah.css"
+import PUB_HERO_BG from "../../assets/images/bg-cover/bg-header_publikasi-ilmiah.png"
 
 const PUB_UNGGAH_HREF = "#"; // ISI NANTI
 const PUB_JELAJAH_HREF = "#daftar-publikasi"; // anchor ke daftar
 
-// PUBHDR-START
-const PUBHDR_NAMA = ["Kartu Sorotan","Rantai Angka","Editorial Terbelah","Panel Navy","Tumpukan Sampul","Indeks Isi","Kisi Blueprint","Band Biru","Kartu Tunggal","Tipografi Murni"];
-// PUBHDR-END
 
 const pubMitraModul = import.meta.glob("../../assets/images/mitra/*.{png,svg,webp,jpg,jpeg}", {
   eager: true,
@@ -35,46 +33,50 @@ const PUB_MITRA = Object.entries(pubMitraModul)
 // PUBLIST-START
 const PUB_PER_PAGE = 5;
 const PUB_ITEMS = [
-  { id: 1, judul: "Penerapan Machine Learning untuk Deteksi Dini Penyakit pada Daun Padi", kategori: "Jurnal", tanggal: "24 Okt 2026", penulis: "Rina Safitri, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1240, unduhan: 86 },
-  { id: 2, judul: "Sistem Monitoring Kualitas Air Tambak Berbasis Internet of Things", kategori: "Prosiding", tanggal: "12 Sep 2026", penulis: "Ahmad Fauzi, S.T.", gambar: "", cover: "", href: "#", dibaca: 980, unduhan: 54 },
-  { id: 3, judul: "Analisis Keamanan Jaringan pada Infrastruktur Kampus Cerdas", kategori: "Artikel", tanggal: "05 Agu 2026", penulis: "Dewi Lestari, M.T.", gambar: "", cover: "", href: "#", dibaca: 2110, unduhan: 143 },
-  { id: 4, judul: "Rancang Bangun Aplikasi Arsip Digital untuk Layanan Administrasi", kategori: "Jurnal", tanggal: "18 Jul 2026", penulis: "Budi Hartono, S.Kom", gambar: "", cover: "", href: "#", dibaca: 765, unduhan: 41 },
-  { id: 5, judul: "Optimalisasi Rute Distribusi Logistik Menggunakan Algoritma Genetika", kategori: "Prosiding", tanggal: "30 Jun 2026", penulis: "Siti Nurhaliza, M.Cs", gambar: "", cover: "", href: "#", dibaca: 1532, unduhan: 97 },
-  { id: 6, judul: "Kajian Pengalaman Pengguna pada Platform Pembelajaran Hybrid", kategori: "Artikel", tanggal: "14 Mei 2026", penulis: "Muhammad Rizky, M.M.", gambar: "", cover: "", href: "#", dibaca: 1890, unduhan: 120 },
-  { id: 7, judul: "Pemanfaatan Citra Satelit untuk Pemetaan Area Rawan Banjir", kategori: "Jurnal", tanggal: "02 Mei 2026", penulis: "Nadia Putri, M.Si", gambar: "", cover: "", href: "#", dibaca: 642, unduhan: 38 },
-  { id: 8, judul: "Implementasi Blockchain pada Sistem Verifikasi Ijazah Digital", kategori: "Prosiding", tanggal: "21 Apr 2026", penulis: "Fajar Pratama, S.Kom", gambar: "", cover: "", href: "#", dibaca: 2305, unduhan: 167 },
-  { id: 9, judul: "Strategi Pengelolaan Data Penelitian dengan Repositori Terbuka", kategori: "Artikel", tanggal: "09 Apr 2026", penulis: "Laila Rahma, M.I.Kom", gambar: "", cover: "", href: "#", dibaca: 1104, unduhan: 72 },
-  { id: 10, judul: "Model Prediksi Curah Hujan Menggunakan Long Short-Term Memory", kategori: "Jurnal", tanggal: "28 Mar 2026", penulis: "Yusuf Maulana, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1756, unduhan: 109 },
-  { id: 11, judul: "Desain Sistem Informasi Pelacakan Limbah Medis Rumah Sakit", kategori: "Prosiding", tanggal: "15 Mar 2026", penulis: "Anisa Wulandari, S.T.", gambar: "", cover: "", href: "#", dibaca: 834, unduhan: 49 },
-  { id: 12, judul: "Evaluasi Aksesibilitas Website Layanan Publik Daerah", kategori: "Artikel", tanggal: "03 Mar 2026", penulis: "Hendra Saputra, M.T.I", gambar: "", cover: "", href: "#", dibaca: 1420, unduhan: 88 },
-  { id: 13, judul: "Klasifikasi Sentimen Ulasan Mahasiswa pada Aplikasi E-Learning", kategori: "Jurnal", tanggal: "20 Feb 2026", penulis: "Putri Amelia, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1988, unduhan: 131 },
-  { id: 14, judul: "Prototipe Alat Pendeteksi Kebocoran Gas Berbasis Mikrokontroler", kategori: "Prosiding", tanggal: "08 Feb 2026", penulis: "Rizal Akbar, S.T.", gambar: "", cover: "", href: "#", dibaca: 701, unduhan: 35 },
-  { id: 15, judul: "Dampak Literasi Digital terhadap Produktivitas UMKM Lokal", kategori: "Artikel", tanggal: "27 Jan 2026", penulis: "Maya Sari, M.M.", gambar: "", cover: "", href: "#", dibaca: 2560, unduhan: 184 },
-  { id: 16, judul: "Segmentasi Citra Medis Menggunakan Arsitektur U-Net", kategori: "Jurnal", tanggal: "14 Jan 2026", penulis: "Arif Nugroho, M.Cs", gambar: "", cover: "", href: "#", dibaca: 1633, unduhan: 102 },
-  { id: 17, judul: "Sistem Rekomendasi Buku Perpustakaan dengan Collaborative Filtering", kategori: "Prosiding", tanggal: "02 Jan 2026", penulis: "Dina Kurnia, S.Kom", gambar: "", cover: "", href: "#", dibaca: 1195, unduhan: 76 },
-  { id: 18, judul: "Tantangan Etika Penggunaan Kecerdasan Buatan di Perguruan Tinggi", kategori: "Artikel", tanggal: "20 Des 2025", penulis: "Farhan Hidayat, M.Hum", gambar: "", cover: "", href: "#", dibaca: 2874, unduhan: 201 },
-  { id: 19, judul: "Deteksi Anomali Transaksi Keuangan dengan Isolation Forest", kategori: "Jurnal", tanggal: "08 Des 2025", penulis: "Salsa Nabila, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1348, unduhan: 91 },
-  { id: 20, judul: "Perancangan Dashboard Monitoring Energi Gedung Kampus", kategori: "Prosiding", tanggal: "25 Nov 2025", penulis: "Taufik Ramadhan, S.T.", gambar: "", cover: "", href: "#", dibaca: 922, unduhan: 58 },
-  { id: 21, judul: "Peran Metadata dalam Peningkatan Temu Kembali Publikasi Ilmiah", kategori: "Artikel", tanggal: "13 Nov 2025", penulis: "Indah Permata, M.I.P", gambar: "", cover: "", href: "#", dibaca: 1477, unduhan: 95 },
-  { id: 22, judul: "Pengembangan Chatbot Layanan Akademik Berbasis Natural Language Processing", kategori: "Jurnal", tanggal: "01 Nov 2025", penulis: "Dimas Setiawan, M.Kom", gambar: "", cover: "", href: "#", dibaca: 3012, unduhan: 224 },
-  { id: 23, judul: "Penerapan RFID untuk Pelacakan Aset Laboratorium", kategori: "Prosiding", tanggal: "19 Okt 2025", penulis: "Rani Oktavia, S.T.", gambar: "", cover: "", href: "#", dibaca: 688, unduhan: 33 },
-  { id: 24, judul: "Analisis Bibliometrik Tren Penelitian Energi Terbarukan di Indonesia", kategori: "Artikel", tanggal: "07 Okt 2025", penulis: "Bagus Prakoso, M.Sc", gambar: "", cover: "", href: "#", dibaca: 2043, unduhan: 156 },
-  { id: 25, judul: "Optimasi Penjadwalan Kuliah Menggunakan Constraint Satisfaction Problem", kategori: "Jurnal", tanggal: "24 Sep 2025", penulis: "Eka Fitriani, M.Cs", gambar: "", cover: "", href: "#", dibaca: 1159, unduhan: 79 },
-  { id: 26, judul: "Sistem Peringatan Dini Longsor dengan Sensor Kelembaban Tanah", kategori: "Prosiding", tanggal: "11 Sep 2025", penulis: "Wahyu Adi, S.T.", gambar: "", cover: "", href: "#", dibaca: 873, unduhan: 52 },
-  { id: 27, judul: "Penguatan Budaya Publikasi Ilmiah di Kalangan Mahasiswa Vokasi", kategori: "Artikel", tanggal: "30 Agu 2025", penulis: "Citra Dewi, M.Pd", gambar: "", cover: "", href: "#", dibaca: 1665, unduhan: 112 },
+  { id: 1, judul: "Penerapan Machine Learning untuk Deteksi Dini Penyakit pada Daun Padi", kategori: "Jurnal", tanggal: "24 Okt 2026", topik: "AI & Machine Learning", penulis: "Rina Safitri, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1240, unduhan: 86 },
+  { id: 2, judul: "Sistem Monitoring Kualitas Air Tambak Berbasis Internet of Things", kategori: "Prosiding", tanggal: "12 Sep 2026", topik: "Internet of Things", penulis: "Ahmad Fauzi, S.T.", gambar: "", cover: "", href: "#", dibaca: 980, unduhan: 54 },
+  { id: 3, judul: "Analisis Keamanan Jaringan pada Infrastruktur Kampus Cerdas", kategori: "Artikel", tanggal: "05 Agu 2026", topik: "Sistem Informasi", penulis: "Dewi Lestari, M.T.", gambar: "", cover: "", href: "#", dibaca: 2110, unduhan: 143 },
+  { id: 4, judul: "Rancang Bangun Aplikasi Arsip Digital untuk Layanan Administrasi", kategori: "Jurnal", tanggal: "18 Jul 2026", topik: "Sistem Informasi", penulis: "Budi Hartono, S.Kom", gambar: "", cover: "", href: "#", dibaca: 765, unduhan: 41 },
+  { id: 5, judul: "Optimalisasi Rute Distribusi Logistik Menggunakan Algoritma Genetika", kategori: "Prosiding", tanggal: "30 Jun 2026", topik: "AI & Machine Learning", penulis: "Siti Nurhaliza, M.Cs", gambar: "", cover: "", href: "#", dibaca: 1532, unduhan: 97 },
+  { id: 6, judul: "Kajian Pengalaman Pengguna pada Platform Pembelajaran Hybrid", kategori: "Artikel", tanggal: "14 Mei 2026", topik: "Pendidikan", penulis: "Muhammad Rizky, M.M.", gambar: "", cover: "", href: "#", dibaca: 1890, unduhan: 120 },
+  { id: 7, judul: "Pemanfaatan Citra Satelit untuk Pemetaan Area Rawan Banjir", kategori: "Jurnal", tanggal: "02 Mei 2026", topik: "Teknik Sipil", penulis: "Nadia Putri, M.Si", gambar: "", cover: "", href: "#", dibaca: 642, unduhan: 38 },
+  { id: 8, judul: "Implementasi Blockchain pada Sistem Verifikasi Ijazah Digital", kategori: "Prosiding", tanggal: "21 Apr 2026", topik: "Sistem Informasi", penulis: "Fajar Pratama, S.Kom", gambar: "", cover: "", href: "#", dibaca: 2305, unduhan: 167 },
+  { id: 9, judul: "Strategi Pengelolaan Data Penelitian dengan Repositori Terbuka", kategori: "Artikel", tanggal: "09 Apr 2026", topik: "Sistem Informasi", penulis: "Laila Rahma, M.I.Kom", gambar: "", cover: "", href: "#", dibaca: 1104, unduhan: 72 },
+  { id: 10, judul: "Model Prediksi Curah Hujan Menggunakan Long Short-Term Memory", kategori: "Jurnal", tanggal: "28 Mar 2026", topik: "AI & Machine Learning", penulis: "Yusuf Maulana, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1756, unduhan: 109 },
+  { id: 11, judul: "Desain Sistem Informasi Pelacakan Limbah Medis Rumah Sakit", kategori: "Prosiding", tanggal: "15 Mar 2026", topik: "Sistem Informasi", penulis: "Anisa Wulandari, S.T.", gambar: "", cover: "", href: "#", dibaca: 834, unduhan: 49 },
+  { id: 12, judul: "Evaluasi Aksesibilitas Website Layanan Publik Daerah", kategori: "Artikel", tanggal: "03 Mar 2026", topik: "Sistem Informasi", penulis: "Hendra Saputra, M.T.I", gambar: "", cover: "", href: "#", dibaca: 1420, unduhan: 88 },
+  { id: 13, judul: "Klasifikasi Sentimen Ulasan Mahasiswa pada Aplikasi E-Learning", kategori: "Jurnal", tanggal: "20 Feb 2026", topik: "AI & Machine Learning", penulis: "Putri Amelia, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1988, unduhan: 131 },
+  { id: 14, judul: "Prototipe Alat Pendeteksi Kebocoran Gas Berbasis Mikrokontroler", kategori: "Prosiding", tanggal: "08 Feb 2026", topik: "Internet of Things", penulis: "Rizal Akbar, S.T.", gambar: "", cover: "", href: "#", dibaca: 701, unduhan: 35 },
+  { id: 15, judul: "Dampak Literasi Digital terhadap Produktivitas UMKM Lokal", kategori: "Artikel", tanggal: "27 Jan 2026", topik: "Ekonomi & Bisnis", penulis: "Maya Sari, M.M.", gambar: "", cover: "", href: "#", dibaca: 2560, unduhan: 184 },
+  { id: 16, judul: "Segmentasi Citra Medis Menggunakan Arsitektur U-Net", kategori: "Jurnal", tanggal: "14 Jan 2026", topik: "AI & Machine Learning", penulis: "Arif Nugroho, M.Cs", gambar: "", cover: "", href: "#", dibaca: 1633, unduhan: 102 },
+  { id: 17, judul: "Sistem Rekomendasi Buku Perpustakaan dengan Collaborative Filtering", kategori: "Prosiding", tanggal: "02 Jan 2026", topik: "AI & Machine Learning", penulis: "Dina Kurnia, S.Kom", gambar: "", cover: "", href: "#", dibaca: 1195, unduhan: 76 },
+  { id: 18, judul: "Tantangan Etika Penggunaan Kecerdasan Buatan di Perguruan Tinggi", kategori: "Artikel", tanggal: "20 Des 2025", topik: "Pendidikan", penulis: "Farhan Hidayat, M.Hum", gambar: "", cover: "", href: "#", dibaca: 2874, unduhan: 201 },
+  { id: 19, judul: "Deteksi Anomali Transaksi Keuangan dengan Isolation Forest", kategori: "Jurnal", tanggal: "08 Des 2025", topik: "AI & Machine Learning", penulis: "Salsa Nabila, M.Kom", gambar: "", cover: "", href: "#", dibaca: 1348, unduhan: 91 },
+  { id: 20, judul: "Perancangan Dashboard Monitoring Energi Gedung Kampus", kategori: "Prosiding", tanggal: "25 Nov 2025", topik: "Energi Terbarukan", penulis: "Taufik Ramadhan, S.T.", gambar: "", cover: "", href: "#", dibaca: 922, unduhan: 58 },
+  { id: 21, judul: "Peran Metadata dalam Peningkatan Temu Kembali Publikasi Ilmiah", kategori: "Artikel", tanggal: "13 Nov 2025", topik: "Sistem Informasi", penulis: "Indah Permata, M.I.P", gambar: "", cover: "", href: "#", dibaca: 1477, unduhan: 95 },
+  { id: 22, judul: "Pengembangan Chatbot Layanan Akademik Berbasis Natural Language Processing", kategori: "Jurnal", tanggal: "01 Nov 2025", topik: "AI & Machine Learning", penulis: "Dimas Setiawan, M.Kom", gambar: "", cover: "", href: "#", dibaca: 3012, unduhan: 224 },
+  { id: 23, judul: "Penerapan RFID untuk Pelacakan Aset Laboratorium", kategori: "Prosiding", tanggal: "19 Okt 2025", topik: "Internet of Things", penulis: "Rani Oktavia, S.T.", gambar: "", cover: "", href: "#", dibaca: 688, unduhan: 33 },
+  { id: 24, judul: "Analisis Bibliometrik Tren Penelitian Energi Terbarukan di Indonesia", kategori: "Artikel", tanggal: "07 Okt 2025", topik: "Energi Terbarukan", penulis: "Bagus Prakoso, M.Sc", gambar: "", cover: "", href: "#", dibaca: 2043, unduhan: 156 },
+  { id: 25, judul: "Optimasi Penjadwalan Kuliah Menggunakan Constraint Satisfaction Problem", kategori: "Jurnal", tanggal: "24 Sep 2025", topik: "Sistem Informasi", penulis: "Eka Fitriani, M.Cs", gambar: "", cover: "", href: "#", dibaca: 1159, unduhan: 79 },
+  { id: 26, judul: "Sistem Peringatan Dini Longsor dengan Sensor Kelembaban Tanah", kategori: "Prosiding", tanggal: "11 Sep 2025", topik: "Internet of Things", penulis: "Wahyu Adi, S.T.", gambar: "", cover: "", href: "#", dibaca: 873, unduhan: 52 },
+  { id: 27, judul: "Penguatan Budaya Publikasi Ilmiah di Kalangan Mahasiswa Vokasi", kategori: "Artikel", tanggal: "30 Agu 2025", topik: "Pendidikan", penulis: "Citra Dewi, M.Pd", gambar: "", cover: "", href: "#", dibaca: 1665, unduhan: 112 },
 ];
 // PUBLIST-END
+
+// PUBTOP-START
+const PUB_TOPIK = ["AI & Machine Learning","Internet of Things","Sistem Informasi","Pertanian","Energi Terbarukan","Teknik Sipil","Ekonomi & Bisnis","Pendidikan"];
+const pubAngka = (v) => Number(String(v ?? 0).replace(/[^0-9]/g, "")) || 0;
+// PUBTOP-END
 
 export default function PublikasiIlmiah() {
   const [pubQuery, setPubQuery] = useState("")
   const [pubPage, setPubPage] = useState(1)
 
-  // PUBHDR-START
-  const [hdrStyle, setHdrStyle] = useState("1"); // PUBHDR-TEMP dropdown sementara
-  const hdrTotal = PUB_ITEMS.length;
-  const hdrCount = (k) => PUB_ITEMS.filter((p) => p.kategori === k).length;
-  const hdrTop = PUB_ITEMS[0] || {}; // PUBHDR
-  // PUBHDR-END
+  // PUBTOP-START
+  const topRows = PUB_TOPIK.map((t) => { const items = PUB_ITEMS.filter((p) => p.topik === t); return { t, n: items.length, baca: items.reduce((s, p) => s + pubAngka(p.dibaca), 0) }; }).filter((r) => r.n > 0).sort((a, b) => b.n - a.n || b.baca - a.baca);
+  const pilihTopik = (t) => { setPubQuery(t); setPubPage(1); const el = document.getElementById("daftar-publikasi"); if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+  // PUBTOP-END
+
 
   const handlePubSubmit = (event) => {
     event.preventDefault()
@@ -89,7 +91,7 @@ export default function PublikasiIlmiah() {
   const q = pubQuery.trim().toLowerCase()
   const pubItemsTampil = PUB_ITEMS.filter((item) => {
     if (!q) return true
-    const haystack = `${item.judul} ${item.penulis} ${item.kategori}`.toLowerCase()
+    const haystack = `${item.judul} ${item.penulis} ${item.kategori} ${item.topik || ""}`.toLowerCase()
     return haystack.includes(q)
   })
   const pubTotalPages = Math.max(1, Math.ceil(pubItemsTampil.length / PUB_PER_PAGE))
@@ -120,69 +122,35 @@ export default function PublikasiIlmiah() {
       <MainLayout>
         <section id="karya" className="before:hidden! before:bg-none! bg-none! relative min-h-screen overflow-hidden">
           {/* PUBHEADER */}
-          {/* PUBHDR-START */}
-          <div className="pubh" data-pubh={hdrStyle}>
-            {/* PUBHDR-TEMP */}
-            <div className="pubh-pick" role="group" aria-label="Pilih gaya header (sementara)">
-              <span className="pubh-pick-lbl">Gaya header</span>
-              <div className="pubh-pick-row">
-                {PUBHDR_NAMA.map((n, i) => (
-                  <button key={n} type="button" className={"pubh-pick-b" + (hdrStyle === String(i + 1) ? " is-on" : "")} aria-pressed={hdrStyle === String(i + 1)} title={n} onClick={() => setHdrStyle(String(i + 1))}>{i + 1}</button>
-                ))}
-              </div>
-              <span className="pubh-pick-name">{PUBHDR_NAMA[Number(hdrStyle) - 1]}</span>
-            </div>
-            <div className="ph" data-ph={hdrStyle}>
-              <div className="ph-head">
-                <p className="ph-kicker">Politeknik Negeri Banjarmasin</p>
-                <h1 className="ph-title">Publikasi <em>Ilmiah</em></h1>
-                <p className="ph-desc">Tempat dosen dan mahasiswa menemukan, membaca, dan membagikan karya ilmiah dari seluruh kampus.</p>
-                <div className="ph-actions">
-                  <a className="ph-btn ph-btn-main" href={PUB_UNGGAH_HREF}>Unggah Publikasi</a>
-                  <a className="ph-btn ph-btn-alt" href={PUB_JELAJAH_HREF}>Jelajahi Publikasi</a>
-                </div>
-              </div>
-              <aside className="ph-side">
-                <div className="ph-new">
-                  <p className="ph-side-lbl">Terbitan terbaru</p>
-                  <a className="ph-latest" href={hdrTop.href || "#daftar-publikasi"}>
-                    <span className="ph-latest-cover" aria-hidden="true">{(hdrTop.kategori || "P").charAt(0)}</span>
-                    <span className="ph-latest-body">
-                      <span className="ph-latest-meta">{hdrTop.kategori} · {hdrTop.tanggal}</span>
-                      <span className="ph-latest-title">{hdrTop.judul}</span>
-                      <span className="ph-latest-by">{hdrTop.penulis}</span>
-                    </span>
-                  </a>
-                </div>
-                <p className="ph-count">
-                  <span className="ph-c"><b>{hdrTotal}</b><i>terbitan</i></span>
-                  <span className="ph-c"><b>{hdrCount("Jurnal")}</b><i>jurnal</i></span>
-                  <span className="ph-c"><b>{hdrCount("Prosiding")}</b><i>prosiding</i></span>
-                  <span className="ph-c"><b>{hdrCount("Artikel")}</b><i>artikel</i></span>
-                </p>
-              </aside>
-              <div className="ph-spines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
+          {/* PUBBG-START */}
+<div className="pb" style={{ "--pb-img": "url(" + PUB_HERO_BG + ")" }}>
+  <div className="pb-in">
+    <div className="pb-copy">
+      <h1 className="pb-title">Publikasi Ilmiah</h1>
+      <p className="pb-desc">Tempat dosen dan mahasiswa menemukan, membaca, dan membagikan karya ilmiah dari seluruh kampus.</p>
+      <div className="pb-actions">
+          <a className="pb-btn pb-btn-solid" href={PUB_JELAJAH_HREF}>Lihat Daftar Publikasi</a>
+          <a className="pb-btn pb-btn-line" href={PUB_UNGGAH_HREF}>Untuk Penulis</a>
+        </div>
+    </div>
+    <div className="pub-header-partners-label-wrap pb-strip">
+      <p className="pub-header-partners-label">DIPERCAYA OLEH MITRA KAMI</p>
+      <div className="pub-header-partners-card">
+        {PUB_MITRA.map((mitra) => (
+          <div className="pub-header-partner" key={mitra.nama}>
+            <img
+              className="pub-header-partner-logo"
+              src={mitra.src}
+              alt={mitra.nama}
+              draggable="false"
+            />
           </div>
-          {/* PUBHDR-END */}
-            <div className="pub-header-partners-label-wrap">
-              <p className="pub-header-partners-label">DIPERCAYA OLEH MITRA KAMI</p>
-            </div>
-
-          <div className="pub-header-partners">
-            <div className="pub-header-partners-card">
-              {PUB_MITRA.map((mitra) => (
-                <div className="pub-header-partner" key={mitra.nama}>
-                  <img
-                    className="pub-header-partner-logo"
-                    src={mitra.src}
-                    alt={mitra.nama}
-                    draggable="false"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+{/* PUBBG-END */}
 
           <div className="pub-header-search">
             <form className="pub-header-search-form" onSubmit={handlePubSubmit}>
@@ -207,6 +175,10 @@ export default function PublikasiIlmiah() {
           {/* PUBSTYLE */}
           <div id="daftar-publikasi" className="pub-list">
             <div className="pub-list-inner">
+          {/* PUBTOP-LAYOUT-START */}
+          <div className="pt-layout">
+            <div className="pt-main">
+
               {pubItemsTampil.length > 0 ? (
                 <>
                   <div className="pub-list-rows">
@@ -286,8 +258,36 @@ export default function PublikasiIlmiah() {
                 <p className="pub-list-empty">Publikasi tidak ditemukan.</p>
               )}
             </div>
+              </div>
+              {topRows.length ? (
+                <aside className="pt-side" aria-labelledby="pt-title">
+                  <h2 id="pt-title" className="pt-title">Topik terpopuler</h2>
+                  <table className="pt-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Topik</th>
+                        <th scope="col" className="pt-num">Publikasi</th>
+                        <th scope="col" className="pt-num">Dibaca</th>
+                        <th scope="col" className="pt-go"><span className="pt-sr">Buka</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {topRows.map((r, i) => (
+                        <tr key={r.t}>
+                          <td><button type="button" className="pt-link" onClick={() => pilihTopik(r.t)}><span className="pt-rank">{i + 1}.</span>{r.t}</button></td>
+                          <td className="pt-num">{r.n}</td>
+                          <td className="pt-num">{r.baca.toLocaleString("id-ID")}</td>
+                          <td className="pt-go"><button type="button" className="pt-arrow" tabIndex={-1} aria-hidden="true" onClick={() => pilihTopik(r.t)}>→</button></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </aside>
+              ) : null}
+            </div>
           </div>
-        </section>
+          {/* PUBTOP-LAYOUT-END */}
+</section>
       </MainLayout>
     </div>
   )

@@ -27,7 +27,6 @@ const KEG_ITEMS = [
 ]
 
 const KEG_PER_PAGE = 6
-const KEG_KATEGORI = ["Semua", "Seminar", "Pelatihan", "Kunjungan Lapangan"]
 // KEGLIST-END
 
 // KEGHEADER-START
@@ -45,14 +44,9 @@ export default function Kegiatan() {
   const [gagalMuat, setGagalMuat] = useState(false)
 
   // KEGLIST-START
-  const [kegKategori, setKegKategori] = useState("Semua")
   const [kegQuery, setKegQuery] = useState("")
   const [kegPage, setKegPage] = useState(1)
   const kegSearchRef = useRef(null)
-  // KEGTB-START
-  const [tbStyle, setTbStyle] = useState("1") // KEGTB-TEMP
-  const KEGTB_NAMA = ["Garis Bawah","Kapsul Navy","Label Atas","Garis Editorial","Blok Ikon","Bayangan Keras","Kertas","Tombol Menyatu","Garis Putus","Command Bar"]
-  // KEGTB-END
 
   useEffect(() => {
     function onSlash(e) {
@@ -69,11 +63,10 @@ export default function Kegiatan() {
   const kegFiltered = useMemo(() => {
     const q = kegQuery.trim().toLowerCase()
     return KEG_ITEMS.filter((it) => {
-      const okKat = kegKategori === "Semua" || it.kategori === kegKategori
       const okQ = !q || it.judul.toLowerCase().includes(q) || it.kategori.toLowerCase().includes(q)
-      return okKat && okQ
+      return okQ
     })
-  }, [kegKategori, kegQuery])
+  }, [kegQuery])
 
   const kegTotal = Math.max(1, Math.ceil(kegFiltered.length / KEG_PER_PAGE))
   const kegPageSafe = Math.min(kegPage, kegTotal)
@@ -126,35 +119,22 @@ export default function Kegiatan() {
             </div>
             {/* KEGLIST */}
             <section id="daftar-kegiatan" className="keg-list">
-              {/* KEGTB-START */}
-              <div className="kt-pick" role="group" aria-label="Pilih gaya pencarian (sementara)">
-                <span className="kt-pick-lbl">Gaya pencarian</span>
-                <div className="kt-pick-row">
-                  {KEGTB_NAMA.map((n, i) => (
-                    <button key={n} type="button" className={"kt-pick-b" + (tbStyle === String(i + 1) ? " is-on" : "")} aria-pressed={tbStyle === String(i + 1)} title={n} onClick={() => setTbStyle(String(i + 1))}>{i + 1}</button>
-                  ))}
+              <div className="kt" data-kegs="4" data-kq="final" data-ks="4">
+                {/* KL-LABEL-START */}
+                <div className="kl" data-kl="1">
+                  <p className="kl-text">Daftar <em>kegiatan</em></p>
+                  <p className="kt-count" aria-live="polite"><span className="kt-num" aria-hidden="true">{kegFiltered.length}</span><span className="kt-sr">{kegFiltered.length} kegiatan{kegQuery ? ' untuk "' + kegQuery + '"' : ""}</span></p>
+                  <span className="kl-rule" aria-hidden="true"></span>
                 </div>
-                <span className="kt-pick-name">{KEGTB_NAMA[Number(tbStyle) - 1]}</span>
-              </div>
-              <div className="kt" data-kegs={tbStyle}>
-                <div className="kt-tabs" role="group" aria-label="Filter kategori">
-                  {KEG_KATEGORI.map((k) => (
-                    <button key={k} type="button" className={"kt-tab" + (kegKategori === k ? " is-on" : "")} aria-pressed={kegKategori === k} onClick={() => { setKegKategori(k); setKegPage(1) }}>{k}</button>
-                  ))}
-                </div>
+                {/* KL-LABEL-END */}
                 <div className="kt-search">
-                  <label className="kt-lbl" htmlFor="kt-q">Cari</label>
                   <div className="kt-field">
                     <span className="kt-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-                    <input id="kt-q" ref={kegSearchRef} className="kt-input" type="text" inputMode="search" autoComplete="off" placeholder="Cari judul kegiatan" value={kegQuery} onChange={(e) => { setKegQuery(e.target.value); setKegPage(1) }} onKeyDown={(e) => { if (e.key === "Escape") setKegQuery("") }} />
-                    <kbd className="kt-kbd" aria-hidden="true">/</kbd>
+                    <input id="kt-q" aria-label="Cari judul kegiatan" ref={kegSearchRef} className="kt-input" type="text" inputMode="search" autoComplete="off" placeholder="Cari judul kegiatan" value={kegQuery} onChange={(e) => { setKegQuery(e.target.value); setKegPage(1) }} onKeyDown={(e) => { if (e.key === "Escape") setKegQuery("") }} />
                     {kegQuery ? (<button type="button" className="kt-x" aria-label="Hapus pencarian" onClick={() => { setKegQuery(""); kegSearchRef.current?.focus() }}>×</button>) : null}
-                    <span className="kt-go" aria-hidden="true">Cari</span>
                   </div>
                 </div>
               </div>
-              <p className="kt-count" aria-live="polite">{kegFiltered.length} kegiatan{kegQuery ? ' untuk "' + kegQuery + '"' : ""}</p>
-              {/* KEGTB-END */}
 
               {kegPageItems.length > 0 ? (
                 <div className="keg-list-grid">

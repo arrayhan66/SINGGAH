@@ -150,9 +150,7 @@ html{--snav-font:"Google Sans Flex","Plus Jakarta Sans",-apple-system,BlinkMacSy
 .snav-dd.is-open>.snav-link.snav-link{color:var(--snav-a)}
 .snav-link.snav-link:focus-visible{outline:2px solid var(--snav-a);outline-offset:4px;border-radius:6px}
 .snav-ink{position:absolute;left:0;bottom:-1px;height:2px;pointer-events:none;z-index:0;opacity:0;will-change:transform,width,opacity}
-.snav-ink::before{content:"";position:absolute;left:10%;right:10%;top:0;height:10px;border-radius:50%;filter:blur(6px);pointer-events:none;z-index:0;background:color-mix(in srgb,var(--snav-a) 45%,transparent)}
 .snav-ink::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:0;z-index:1;background:linear-gradient(90deg,transparent 0%,var(--snav-a) 22%,var(--snav-a) 78%,transparent 100%)}
-html.light .snav-ink::before{background:color-mix(in srgb,var(--snav-a) 35%,transparent)}
 .snav-chev{margin-left:5px;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .snav-dd{position:static}
 .snav-dd>.snav-link::after{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:44px}

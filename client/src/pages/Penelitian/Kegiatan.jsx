@@ -2,28 +2,46 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import MainLayout from "../../layouts/MainLayout"
 import FaqSection from "../../components/sections/FaqSection"
 import heroKegiatan from "../../assets/images/penelitian-pkm/penelitian.jpg"
+import fotoKeg1 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-1.jpg"
+import fotoKeg2 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitan2.avif"
+import fotoKeg3 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitan-3.webp"
+import fotoKeg4 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-4.jpg"
+import fotoKeg5 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-5.jpeg"
+import fotoKeg6 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-6.jpg"
+import fotoKeg7 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-7.jpg"
+import fotoKeg8 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-8.jpg"
+import fotoKeg9 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-9.jpeg"
+import fotoKeg10 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-10.jpg"
+import fotoKeg11 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-11.webp"
+import fotoKeg12 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-12.webp"
+import fotoKeg13 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-13.webp"
+import fotoKeg14 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-14.jpg"
+import fotoKeg15 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-15.jpg"
+import fotoKeg16 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-16.jpeg"
+import fotoKeg17 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-17.jpg"
+import fotoKeg18 from "../../assets/images/penelitian-pkm/menu-penelitian-dummy/penelitian-18.jpg"
 import "./Kegiatan.css"
 
 // KEGLIST-START
 const KEG_ITEMS = [
-  { id: 1, judul: "Seminar Riset Terapan Energi Terbarukan", kategori: "Seminar", tanggal: "24 Okt 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 2, judul: "Pelatihan Penulisan Jurnal Ilmiah Bereputasi", kategori: "Pelatihan", tanggal: "18 Okt 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 3, judul: "Kunjungan Lapangan ke Kawasan Industri Banjarbaru", kategori: "Kunjungan Lapangan", tanggal: "12 Okt 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 4, judul: "Seminar Nasional Teknologi Elektro Hijau", kategori: "Seminar", tanggal: "05 Okt 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 5, judul: "Pelatihan Pengolahan Data Penelitian dengan Python", kategori: "Pelatihan", tanggal: "28 Sep 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 6, judul: "Kunjungan Lapangan ke PLTS Kalimantan Selatan", kategori: "Kunjungan Lapangan", tanggal: "21 Sep 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 7, judul: "Seminar Inovasi Sistem Kendali Otomasi", kategori: "Seminar", tanggal: "14 Sep 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 8, judul: "Pelatihan Metodologi Penelitian Kuantitatif", kategori: "Pelatihan", tanggal: "07 Sep 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 9, judul: "Kunjungan Lapangan ke Laboratorium Mitra Industri", kategori: "Kunjungan Lapangan", tanggal: "31 Agu 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 10, judul: "Seminar Publikasi dan Etika Akademik Peneliti", kategori: "Seminar", tanggal: "24 Agu 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 11, judul: "Pelatihan Desain Eksperimen untuk Mahasiswa", kategori: "Pelatihan", tanggal: "17 Agu 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 12, judul: "Kunjungan Lapangan ke Pembangkit Mikrohidro", kategori: "Kunjungan Lapangan", tanggal: "10 Agu 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 13, judul: "Seminar Kolaborasi Riset Perguruan Tinggi Vokasi", kategori: "Seminar", tanggal: "03 Agu 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 14, judul: "Pelatihan Penyusunan Proposal Hibah Penelitian", kategori: "Pelatihan", tanggal: "27 Jul 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 15, judul: "Kunjungan Lapangan ke Sentra UMKM Binaan PkM", kategori: "Kunjungan Lapangan", tanggal: "20 Jul 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 16, judul: "Seminar Hasil Penelitian Dosen Teknik Elektro", kategori: "Seminar", tanggal: "13 Jul 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 17, judul: "Pelatihan Penggunaan Instrumen Laboratorium", kategori: "Pelatihan", tanggal: "06 Jul 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
-  { id: 18, judul: "Kunjungan Lapangan ke Proyek Smart Grid Daerah", kategori: "Kunjungan Lapangan", tanggal: "29 Jun 2026", gambar: "", href: "" }, // ISI NANTI: foto asli
+  { id: 1, judul: "Seminar Riset Terapan Energi Terbarukan", kategori: "Seminar", tanggal: "24 Okt 2026", gambar: fotoKeg1, href: "" },
+  { id: 2, judul: "Pelatihan Penulisan Jurnal Ilmiah Bereputasi", kategori: "Pelatihan", tanggal: "18 Okt 2026", gambar: fotoKeg2, href: "" },
+  { id: 3, judul: "Kunjungan Lapangan ke Kawasan Industri Banjarbaru", kategori: "Kunjungan Lapangan", tanggal: "12 Okt 2026", gambar: fotoKeg3, href: "" },
+  { id: 4, judul: "Seminar Nasional Teknologi Elektro Hijau", kategori: "Seminar", tanggal: "05 Okt 2026", gambar: fotoKeg4, href: "" },
+  { id: 5, judul: "Pelatihan Pengolahan Data Penelitian dengan Python", kategori: "Pelatihan", tanggal: "28 Sep 2026", gambar: fotoKeg5, href: "" },
+  { id: 6, judul: "Kunjungan Lapangan ke PLTS Kalimantan Selatan", kategori: "Kunjungan Lapangan", tanggal: "21 Sep 2026", gambar: fotoKeg6, href: "" },
+  { id: 7, judul: "Seminar Inovasi Sistem Kendali Otomasi", kategori: "Seminar", tanggal: "14 Sep 2026", gambar: fotoKeg7, href: "" },
+  { id: 8, judul: "Pelatihan Metodologi Penelitian Kuantitatif", kategori: "Pelatihan", tanggal: "07 Sep 2026", gambar: fotoKeg8, href: "" },
+  { id: 9, judul: "Kunjungan Lapangan ke Laboratorium Mitra Industri", kategori: "Kunjungan Lapangan", tanggal: "31 Agu 2026", gambar: fotoKeg9, href: "" },
+  { id: 10, judul: "Seminar Publikasi dan Etika Akademik Peneliti", kategori: "Seminar", tanggal: "24 Agu 2026", gambar: fotoKeg10, href: "" },
+  { id: 11, judul: "Pelatihan Desain Eksperimen untuk Mahasiswa", kategori: "Pelatihan", tanggal: "17 Agu 2026", gambar: fotoKeg11, href: "" },
+  { id: 12, judul: "Kunjungan Lapangan ke Pembangkit Mikrohidro", kategori: "Kunjungan Lapangan", tanggal: "10 Agu 2026", gambar: fotoKeg12, href: "" },
+  { id: 13, judul: "Seminar Kolaborasi Riset Perguruan Tinggi Vokasi", kategori: "Seminar", tanggal: "03 Agu 2026", gambar: fotoKeg13, href: "" },
+  { id: 14, judul: "Pelatihan Penyusunan Proposal Hibah Penelitian", kategori: "Pelatihan", tanggal: "27 Jul 2026", gambar: fotoKeg14, href: "" },
+  { id: 15, judul: "Kunjungan Lapangan ke Sentra UMKM Binaan PkM", kategori: "Kunjungan Lapangan", tanggal: "20 Jul 2026", gambar: fotoKeg15, href: "" },
+  { id: 16, judul: "Seminar Hasil Penelitian Dosen Teknik Elektro", kategori: "Seminar", tanggal: "13 Jul 2026", gambar: fotoKeg16, href: "" },
+  { id: 17, judul: "Pelatihan Penggunaan Instrumen Laboratorium", kategori: "Pelatihan", tanggal: "06 Jul 2026", gambar: fotoKeg17, href: "" },
+  { id: 18, judul: "Kunjungan Lapangan ke Proyek Smart Grid Daerah", kategori: "Kunjungan Lapangan", tanggal: "29 Jun 2026", gambar: fotoKeg18, href: "" },
 ]
 
 const KEG_PER_PAGE = 6
@@ -93,8 +111,7 @@ export default function Kegiatan() {
                 Kegiatan Penelitian
               </h1>
               <p className="keg-header-desc">
-                Kumpulan kegiatan penelitian dan pengabdian, dari seminar dan
-                pelatihan sampai kunjungan lapangan.
+                Seminar, pelatihan, dan kunjungan lapangan yang sudah kami jalankan untuk penelitian di Poliban.
               </p>
             </div>
             <hr className="keg-header-divider" />
@@ -139,21 +156,20 @@ export default function Kegiatan() {
               {kegPageItems.length > 0 ? (
                 <div className="keg-list-grid">
                   {kegPageItems.map((it) => {
+                    const jenisKeg = it.kategori || it.jenis || it.judul.split(" ")[0]
                     const inner = (
                       <>
                         {it.gambar ? (
                           <img
-                            className="keg-list-img"
+                            className="kf-img"
                             src={it.gambar}
                             alt=""
                             loading="lazy"
-                            decoding="async"
-                            draggable={false}
-                          />
+                            />
                         ) : null}
-                        <span className="keg-list-content">
-                          <span className="keg-list-meta">{it.tanggal}</span>
-                          <span className="keg-list-title">{it.judul}</span>
+                        <span className="kf-body">
+                          <span className="kf-meta">{it.tanggal} • {jenisKeg}</span>
+                          <span className="kf-title">{it.judul}</span>
                         </span>
                       </>
                     )

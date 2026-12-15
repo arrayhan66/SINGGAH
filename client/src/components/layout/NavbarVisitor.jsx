@@ -79,7 +79,7 @@ const KARYA_MENU = [
     key: "unggulan",
     icon: Star,
     title: "Produk Unggulan & Inovasi",
-    desc: "Karya yang sudah siap ditampilkan",
+    desc: "Karya untuk yang terbaik",
     href: "/karya/produk-unggulan",
     preview: {
       label: "Produk Unggulan",

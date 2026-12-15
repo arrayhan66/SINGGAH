@@ -4,9 +4,12 @@
 import { useState } from "react"
 import { Search } from "lucide-react"
 import MainLayout from "../../layouts/MainLayout"
+import FaqSection from "../../components/sections/FaqSection"
+import { fotoUntukIndex, namaFotoUntukIndex } from "./pubFoto"
 import "../../styles/karya-light.css"
 import "./PublikasiIlmiah.css"
 import PUB_HERO_BG from "../../assets/images/bg-cover/bg-header_publikasi-ilmiah.png"
+import PUB_AJAKAN_BG from "../../assets/images/bg-cover/pub-ilmiah-bg.png"
 
 const PUB_UNGGAH_HREF = "#"; // ISI NANTI
 const PUB_JELAJAH_HREF = "#daftar-publikasi"; // anchor ke daftar
@@ -60,7 +63,7 @@ const PUB_ITEMS = [
   { id: 25, judul: "Optimasi Penjadwalan Kuliah Menggunakan Constraint Satisfaction Problem", kategori: "Jurnal", tanggal: "24 Sep 2025", topik: "Sistem Informasi", penulis: "Eka Fitriani, M.Cs", gambar: "", cover: "", href: "#", dibaca: 1159, unduhan: 79 },
   { id: 26, judul: "Sistem Peringatan Dini Longsor dengan Sensor Kelembaban Tanah", kategori: "Prosiding", tanggal: "11 Sep 2025", topik: "Internet of Things", penulis: "Wahyu Adi, S.T.", gambar: "", cover: "", href: "#", dibaca: 873, unduhan: 52 },
   { id: 27, judul: "Penguatan Budaya Publikasi Ilmiah di Kalangan Mahasiswa Vokasi", kategori: "Artikel", tanggal: "30 Agu 2025", topik: "Pendidikan", penulis: "Citra Dewi, M.Pd", gambar: "", cover: "", href: "#", dibaca: 1665, unduhan: 112 },
-];
+].map((item, i) => ({ ...item, foto: fotoUntukIndex(i), fotoNama: namaFotoUntukIndex(i) }));
 // PUBLIST-END
 
 // PUBTOP-START
@@ -73,9 +76,13 @@ export default function PublikasiIlmiah() {
   const [pubPage, setPubPage] = useState(1)
 
   // PUBTOP-START
-  const topRows = PUB_TOPIK.map((t) => { const items = PUB_ITEMS.filter((p) => p.topik === t); return { t, n: items.length, baca: items.reduce((s, p) => s + pubAngka(p.dibaca), 0) }; }).filter((r) => r.n > 0).sort((a, b) => b.n - a.n || b.baca - a.baca);
+  const topRows = PUB_TOPIK.map((t) => { const items = PUB_ITEMS.filter((p) => p.topik === t); return { t, n: items.length, baca: items.reduce((s, p) => s + pubAngka(p.dibaca), 0) }; }).filter((r) => r.n > 0).sort((a, b) => b.baca - a.baca || b.n - a.n);
   const pilihTopik = (t) => { setPubQuery(t); setPubPage(1); const el = document.getElementById("daftar-publikasi"); if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
   // PUBTOP-END
+
+  // PQ-START
+  const pqTotal = PUB_ITEMS.reduce((s, p) => s + pubAngka(p.dibaca), 0);
+  // PQ-END
 
 
   const handlePubSubmit = (event) => {
@@ -185,23 +192,27 @@ export default function PublikasiIlmiah() {
                     {pubItemsPaginasi.map((item) => (
                       <a key={item.id} href={item.href} className="pub-list-row">
                         <span className="pub-list-cover">
-                          {item.cover ? (
-                            <img className="pub-list-cover-img" src={item.cover} alt={item.judul} loading="lazy" />
-                          ) : (
-                            <span className="pub-list-cover-fallback" aria-hidden="true">
-                              <span className="pub-list-cover-spine" />
-                              <span className="pub-list-cover-initial">{item.kategori.charAt(0)}</span>
-                            </span>
-                          )}
+                          <img className="pub-list-cover-img" src={item.foto} alt="" loading="lazy" />
                         </span>
                         <span className="pub-list-info">
                           <span className="pub-list-title">{item.judul}</span>
                           <span className="pub-list-tags">
                             <span className="pub-list-tag">{item.kategori}</span>
-                            <span className="pub-list-date">{item.tanggal}</span>
+                            <span className="pub-list-date">
+                              <svg className="pub-list-date-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                              </svg>
+                              <span>{item.tanggal}</span>
+                            </span>
                           </span>
                           <span className="pub-list-author">{item.penulis}</span>
-                          <span className="pub-list-stats"><b>{item.dibaca.toLocaleString("id-ID")}</b> dibaca&nbsp;&nbsp;<b>{item.unduhan.toLocaleString("id-ID")}</b> unduhan</span>
+                          <span className="pub-list-stats">
+                            <span className="pub-list-stat"><b>{item.dibaca.toLocaleString("id-ID")}</b> <span className="pub-list-stat-label">dibaca</span></span>
+                            <span className="pub-list-stat"><b>{item.unduhan.toLocaleString("id-ID")}</b> <span className="pub-list-stat-label">unduhan</span></span>
+                          </span>
                         </span>
                         <span className="pub-list-arrow" aria-hidden="true">
                           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
@@ -212,82 +223,102 @@ export default function PublikasiIlmiah() {
                       </a>
                     ))}
                   </div>
-                  {pubTotalPages > 1 && (
-                    <nav className="pub-list-pagination" aria-label="Navigasi halaman publikasi">
-                      <button
-                        type="button"
-                        className="pub-list-pagination-btn"
-                        onClick={() => handlePubPageChange(pubPageAman - 1)}
-                        disabled={pubPageAman === 1}
-                        aria-label="Halaman sebelumnya"
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <polyline points="15 18 9 12 15 6"></polyline>
-                        </svg>
-                      </button>
-                      {getPubPages().map((page, i) =>
-                        page === "..." ? (
-                          <span key={`dots-${i}`} className="pub-list-pagination-dots" aria-hidden="true">…</span>
-                        ) : (
-                          <button
-                            key={page}
-                            type="button"
-                            className={`pub-list-pagination-btn${page === pubPageAman ? " is-active" : ""}`}
-                            onClick={() => handlePubPageChange(page)}
-                            aria-current={page === pubPageAman ? "page" : undefined}
-                          >
-                            {page}
-                          </button>
-                        )
-                      )}
-                      <button
-                        type="button"
-                        className="pub-list-pagination-btn"
-                        onClick={() => handlePubPageChange(pubPageAman + 1)}
-                        disabled={pubPageAman === pubTotalPages}
-                        aria-label="Halaman berikutnya"
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                      </button>
-                    </nav>
-                  )}
+                  
                 </>
               ) : (
                 <p className="pub-list-empty">Publikasi tidak ditemukan.</p>
               )}
             </div>
-              </div>
-              {topRows.length ? (
-                <aside className="pt-side" aria-labelledby="pt-title">
-                  <h2 id="pt-title" className="pt-title">Topik terpopuler</h2>
-                  <table className="pt-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Topik</th>
-                        <th scope="col" className="pt-num">Publikasi</th>
-                        <th scope="col" className="pt-num">Dibaca</th>
-                        <th scope="col" className="pt-go"><span className="pt-sr">Buka</span></th>
+            {topRows.length ? (
+              <aside className="pt-side" data-pq="3" aria-labelledby="pt-title">
+                <h2 id="pt-title" className="pt-title">Topik terpopuler</h2>
+                <p className="pt-note">Porsi dari total {pqTotal.toLocaleString("id-ID")} kali dibaca</p>
+                <table className="pt-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Topik</th>
+                      <th scope="col" className="pt-num">Publikasi</th>
+                      <th scope="col" className="pt-num">Dibaca</th>
+                      <th scope="col" className="pt-go"><span className="pt-sr">Buka</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {topRows.map((r, i) => (
+                      <tr key={r.t} style={{ "--r": pqTotal > 0 ? r.baca / pqTotal : 0 }}>
+                        <td><button type="button" className="pt-link" onClick={() => pilihTopik(r.t)}><span className="pt-rank">{i + 1}.</span>{r.t}</button><span className="pt-bar" aria-hidden="true"></span></td>
+                        <td className="pt-num">{r.n}</td>
+                        <td className="pt-num">{r.baca.toLocaleString("id-ID")}<span className="pt-pct"> · {(pqTotal>0?((r.baca/pqTotal)*100).toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:1}):"0,0")}%</span></td>
+                        <td className="pt-go"><button type="button" className="pt-arrow" tabIndex={-1} aria-hidden="true" onClick={() => pilihTopik(r.t)}>→</button></td>
                       </tr>
-                    </thead>
-                    <tbody>
-                      {topRows.map((r, i) => (
-                        <tr key={r.t}>
-                          <td><button type="button" className="pt-link" onClick={() => pilihTopik(r.t)}><span className="pt-rank">{i + 1}.</span>{r.t}</button></td>
-                          <td className="pt-num">{r.n}</td>
-                          <td className="pt-num">{r.baca.toLocaleString("id-ID")}</td>
-                          <td className="pt-go"><button type="button" className="pt-arrow" tabIndex={-1} aria-hidden="true" onClick={() => pilihTopik(r.t)}>→</button></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </aside>
-              ) : null}
-            </div>
+                    ))}
+                  </tbody>
+                </table>
+                <a className="pp-cta" href={PUB_UNGGAH_HREF} aria-label="Untuk Penulis: kirim publikasi atau baca panduan">
+                  <img className="pp-cta-bg" src={PUB_AJAKAN_BG} alt="" loading="lazy" />
+                  <span className="pp-cta-overlay" aria-hidden="true"></span>
+                  <span className="pp-cta-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17L17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </span>
+                  <span className="pp-cta-body">
+                    <span className="pp-cta-pill">Untuk Penulis</span>
+                    <span className="pp-cta-title">Punya publikasi yang belum tampil?</span>
+                    <span className="pp-cta-desc">Kirim ke admin prodi, atau baca panduan penulis.</span>
+                  </span>
+                </a>
+              </aside>
+            ) : null}
           </div>
-          {/* PUBTOP-LAYOUT-END */}
-</section>
+
+          {pubTotalPages > 1 && (
+            <nav className="pub-list-pagination" aria-label="Navigasi halaman publikasi">
+              <button
+                type="button"
+                className="pub-list-pagination-btn"
+                onClick={() => handlePubPageChange(pubPageAman - 1)}
+                disabled={pubPageAman === 1}
+                aria-label="Halaman sebelumnya"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              {getPubPages().map((page, i) =>
+                page === "..." ? (
+                  <span key={`dots-${i}`} className="pub-list-pagination-dots" aria-hidden="true">…</span>
+                ) : (
+                  <button
+                    key={page}
+                    type="button"
+                    className={`pub-list-pagination-btn${page === pubPageAman ? " is-active" : ""}`}
+                    onClick={() => handlePubPageChange(page)}
+                    aria-current={page === pubPageAman ? "page" : undefined}
+                  >
+                    {page}
+                  </button>
+                )
+              )}
+              <button
+                type="button"
+                className="pub-list-pagination-btn"
+                onClick={() => handlePubPageChange(pubPageAman + 1)}
+                disabled={pubPageAman === pubTotalPages}
+                aria-label="Halaman berikutnya"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </nav>
+          )}
+        </div>
+      </div>
+      <div className="pub-faq-wrap">
+        <FaqSection />
+      </div>
+    </section>
       </MainLayout>
     </div>
   )
